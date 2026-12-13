@@ -1,0 +1,23 @@
+package com.fitsense.api.http;
+
+import com.fitsense.api.localization.Messages;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.stereotype.Component;
+
+/** Reads the AuthContext attached by FirebaseAuthFilter or fails with 401. */
+@Component
+public class AuthContextResolver {
+
+    private final Messages messages;
+
+    public AuthContextResolver(Messages messages) {
+        this.messages = messages;
+    }
+
+    public AuthContext resolve(HttpServletRequest request) {
+        if (request.getAttribute(AuthContext.ATTRIBUTE) instanceof AuthContext context) {
+            return context;
+        }
+        throw ApiException.unauthenticated(messages.get("auth_missing_token", request));
+    }
+}

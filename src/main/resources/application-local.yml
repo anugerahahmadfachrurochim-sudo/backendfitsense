@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/fitsense_spring
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:}
+
+server:
+  port: 8081
+
+fitsense:
+  seed:
+    enabled: false
+  firebase:
+    auth-skip-verification: true
+  ml:
+    base-url: http://127.0.0.1:8090

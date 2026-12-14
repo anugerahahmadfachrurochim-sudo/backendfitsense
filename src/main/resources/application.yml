@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: backendfitsense
+  datasource:
+    url: ${JDBC_DATABASE_URL:jdbc:postgresql://127.0.0.1:5432/fitsense}
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    # The Laravel-Rust backend already applied 20 migrations. When Spring Boot
+    # adopts that database, Flyway baselines there and only runs newer ones.
+    baseline-version: 20
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+
+fitsense:
+  version: 0.1.0
+  ml:
+    base-url: ${ML_BASE_URL:http://127.0.0.1:8090}
+    timeout: ${ML_TIMEOUT:10s}
+  seed:
+    enabled: ${SEED_DATABASE:true}
+  firebase:
+    project-id: ${FIREBASE_PROJECT_ID:fitsense-f94a6}
+    jwks-url: ${FIREBASE_JWKS_URL:}
+    issuer: ${FIREBASE_ISSUER:}
+    auth-skip-verification: ${AUTH_SKIP_VERIFICATION:false}
+    auth-dev-uid: ${AUTH_DEV_UID:dev-user}
+  activity-sync:
+    client-id: ${ACTIVITY_SYNC_CLIENT_ID:}
+    client-secret: ${ACTIVITY_SYNC_CLIENT_SECRET:}
+    redirect-uri: ${ACTIVITY_SYNC_REDIRECT_URI:fitsense://activity-sync}

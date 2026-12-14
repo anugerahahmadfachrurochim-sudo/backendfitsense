@@ -1,0 +1,53 @@
+package com.anugerahahmadfachrurochim.backendfitsense.ml;
+
+import com.anugerahahmadfachrurochim.backendfitsense.config.MlProperties;
+import java.util.Map;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+
+/** HTTP adapter between Spring Boot and the Python ML intelligence API. */
+@Component
+public class MlClient {
+
+    private static final ParameterizedTypeReference<Map<String, Object>> MAP_TYPE =
+            new ParameterizedTypeReference<>() {};
+
+    private final RestClient restClient;
+
+    public MlClient(MlProperties properties) {
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        int timeoutMillis = (int) properties.timeout().toMillis();
+        factory.setConnectTimeout(timeoutMillis);
+        factory.setReadTimeout(timeoutMillis);
+        this.restClient = RestClient.builder()
+                .baseUrl(properties.baseUrl())
+                .requestFactory(factory)
+                .build();
+    }
+
+    public Map<String, Object> analyze(Map<String, Object> observation, String locale) {
+        try {
+            Map<String, Object> response = restClient
+                    .post()
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/analyze")
+                            .queryParam("locale", locale)
+                            .build())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(observation)
+                    .retrieve()
+                    .body(MAP_TYPE);
+            if (response == null) {
+                throw new MlUnavailableException("The ML service returned an empty body.", null);
+            }
+            return response;
+        } catch (RestClientException exception) {
+            throw new MlUnavailableException(
+                    "The ML intelligence service is unavailable.", exception);
+        }
+    }
+}

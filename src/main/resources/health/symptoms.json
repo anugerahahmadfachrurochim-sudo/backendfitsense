@@ -1,0 +1,519 @@
+{
+  "symptoms": [
+    {
+      "id": "fever",
+      "label": "Demam",
+      "system": "Imun",
+      "organ": "Sistem imun",
+      "redFlag": false
+    },
+    {
+      "id": "fatigue",
+      "label": "Kelelahan",
+      "system": "Umum",
+      "organ": "Seluruh tubuh",
+      "redFlag": false
+    },
+    {
+      "id": "headache",
+      "label": "Sakit kepala",
+      "system": "Saraf",
+      "organ": "Otak",
+      "redFlag": false
+    },
+    {
+      "id": "dizziness",
+      "label": "Pusing",
+      "system": "Saraf",
+      "organ": "Otak & telinga dalam",
+      "redFlag": false
+    },
+    {
+      "id": "confusion",
+      "label": "Kebingungan",
+      "system": "Saraf",
+      "organ": "Otak",
+      "redFlag": true
+    },
+    {
+      "id": "seizure",
+      "label": "Kejang",
+      "system": "Saraf",
+      "organ": "Otak",
+      "redFlag": true
+    },
+    {
+      "id": "vision_changes",
+      "label": "Perubahan penglihatan",
+      "system": "Saraf",
+      "organ": "Mata",
+      "redFlag": false
+    },
+    {
+      "id": "numbness",
+      "label": "Kesemutan / mati rasa",
+      "system": "Saraf",
+      "organ": "Saraf tepi",
+      "redFlag": false
+    },
+    {
+      "id": "chest_pain",
+      "label": "Nyeri dada",
+      "system": "Kardiovaskular",
+      "organ": "Jantung",
+      "redFlag": true
+    },
+    {
+      "id": "palpitations",
+      "label": "Jantung berdebar",
+      "system": "Kardiovaskular",
+      "organ": "Jantung",
+      "redFlag": false
+    },
+    {
+      "id": "shortness_of_breath",
+      "label": "Sesak napas",
+      "system": "Pernapasan",
+      "organ": "Paru-paru",
+      "redFlag": true
+    },
+    {
+      "id": "fainting",
+      "label": "Pingsan",
+      "system": "Kardiovaskular",
+      "organ": "Jantung & otak",
+      "redFlag": true
+    },
+    {
+      "id": "leg_swelling",
+      "label": "Bengkak kaki",
+      "system": "Kardiovaskular",
+      "organ": "Jantung & ginjal",
+      "redFlag": false
+    },
+    {
+      "id": "cough",
+      "label": "Batuk",
+      "system": "Pernapasan",
+      "organ": "Paru-paru",
+      "redFlag": false
+    },
+    {
+      "id": "sore_throat",
+      "label": "Sakit tenggorokan",
+      "system": "Pernapasan",
+      "organ": "Tenggorokan",
+      "redFlag": false
+    },
+    {
+      "id": "runny_nose",
+      "label": "Hidung berair",
+      "system": "Pernapasan",
+      "organ": "Hidung",
+      "redFlag": false
+    },
+    {
+      "id": "wheezing",
+      "label": "Mengi",
+      "system": "Pernapasan",
+      "organ": "Paru-paru",
+      "redFlag": false
+    },
+    {
+      "id": "nausea",
+      "label": "Mual",
+      "system": "Pencernaan",
+      "organ": "Lambung",
+      "redFlag": false
+    },
+    {
+      "id": "vomiting",
+      "label": "Muntah",
+      "system": "Pencernaan",
+      "organ": "Lambung",
+      "redFlag": false
+    },
+    {
+      "id": "diarrhea",
+      "label": "Diare",
+      "system": "Pencernaan",
+      "organ": "Usus",
+      "redFlag": false
+    },
+    {
+      "id": "constipation",
+      "label": "Sembelit",
+      "system": "Pencernaan",
+      "organ": "Usus",
+      "redFlag": false
+    },
+    {
+      "id": "abdominal_pain",
+      "label": "Nyeri perut",
+      "system": "Pencernaan",
+      "organ": "Perut",
+      "redFlag": false
+    },
+    {
+      "id": "joint_pain",
+      "label": "Nyeri sendi",
+      "system": "Muskuloskeletal",
+      "organ": "Sendi",
+      "redFlag": false
+    },
+    {
+      "id": "back_pain",
+      "label": "Nyeri punggung",
+      "system": "Muskuloskeletal",
+      "organ": "Tulang belakang",
+      "redFlag": false
+    },
+    {
+      "id": "muscle_weakness",
+      "label": "Kelemahan otot",
+      "system": "Muskuloskeletal",
+      "organ": "Otot",
+      "redFlag": false
+    },
+    {
+      "id": "rash",
+      "label": "Ruam kulit",
+      "system": "Kulit",
+      "organ": "Kulit",
+      "redFlag": false
+    },
+    {
+      "id": "itching",
+      "label": "Gatal",
+      "system": "Kulit",
+      "organ": "Kulit",
+      "redFlag": false
+    },
+    {
+      "id": "burning_urination",
+      "label": "Nyeri saat kencing",
+      "system": "Urinaria",
+      "organ": "Kandung kemih",
+      "redFlag": false
+    },
+    {
+      "id": "frequent_urination",
+      "label": "Sering kencing",
+      "system": "Urinaria",
+      "organ": "Ginjal & kandung kemih",
+      "redFlag": false
+    },
+    {
+      "id": "excessive_thirst",
+      "label": "Haus berlebihan",
+      "system": "Endokrin",
+      "organ": "Pankreas & ginjal",
+      "redFlag": false
+    },
+    {
+      "id": "weight_loss",
+      "label": "Turun berat badan",
+      "system": "Endokrin",
+      "organ": "Metabolisme",
+      "redFlag": false
+    },
+    {
+      "id": "slow_healing",
+      "label": "Luka sulit sembuh",
+      "system": "Endokrin",
+      "organ": "Metabolisme",
+      "redFlag": false
+    },
+    {
+      "id": "anxiety",
+      "label": "Cemas",
+      "system": "Mental",
+      "organ": "Otak",
+      "redFlag": false
+    },
+    {
+      "id": "insomnia",
+      "label": "Susah tidur",
+      "system": "Mental",
+      "organ": "Otak",
+      "redFlag": false
+    }
+  ],
+  "conditions": [
+    {
+      "id": "influenza",
+      "name": "Influenza",
+      "severity": "moderate",
+      "note": "Infeksi virus; biasanya membaik 1-2 minggu dengan istirahat.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "fever": 3.0,
+        "cough": 2.0,
+        "sore_throat": 2.0,
+        "fatigue": 1.5,
+        "headache": 1.0
+      }
+    },
+    {
+      "id": "common_cold",
+      "name": "Pilek",
+      "severity": "mild",
+      "note": "Pilek ringan sering sembuh sendiri dalam beberapa hari.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "runny_nose": 3.0,
+        "sore_throat": 2.0,
+        "cough": 2.0,
+        "fever": 1.0
+      }
+    },
+    {
+      "id": "acute_coronary",
+      "name": "Gangguan jantung akut",
+      "severity": "severe",
+      "note": "Nyeri dada dengan sesak atau pingsan butuh penanganan darurat.",
+      "redFlagCondition": true,
+      "symptoms": {
+        "chest_pain": 5.0,
+        "shortness_of_breath": 3.0,
+        "fainting": 2.0,
+        "palpitations": 1.5
+      }
+    },
+    {
+      "id": "gastroenteritis",
+      "name": "Gastroenteritis",
+      "severity": "moderate",
+      "note": "Pastikan hidrasi; waspadai tanda dehidrasi.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "diarrhea": 3.0,
+        "vomiting": 2.0,
+        "abdominal_pain": 2.0,
+        "nausea": 2.0,
+        "fever": 1.0
+      }
+    },
+    {
+      "id": "migraine",
+      "name": "Migrain",
+      "severity": "moderate",
+      "note": "Sakit kepala berdenyut, bisa disertai mual dan sensitif cahaya.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "headache": 4.0,
+        "vision_changes": 2.0,
+        "nausea": 1.5,
+        "dizziness": 1.0
+      }
+    },
+    {
+      "id": "hypertensive_symptoms",
+      "name": "Keluhan tekanan darah tinggi",
+      "severity": "moderate",
+      "note": "Tekanan darah tinggi sering tanpa gejala; ukur secara rutin.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "headache": 2.0,
+        "dizziness": 2.0,
+        "vision_changes": 1.5,
+        "palpitations": 1.0
+      }
+    },
+    {
+      "id": "anemia",
+      "name": "Anemia",
+      "severity": "moderate",
+      "note": "Kelelahan, pusing, dan sesak ringan perlu cek darah.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "fatigue": 3.0,
+        "dizziness": 2.0,
+        "shortness_of_breath": 1.5,
+        "headache": 1.0
+      }
+    },
+    {
+      "id": "anxiety_disorder",
+      "name": "Kecemasan",
+      "severity": "mild",
+      "note": "Cemas dengan jantung berdebar bisa mereda dengan teknik relaksasi.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "anxiety": 3.0,
+        "palpitations": 2.0,
+        "insomnia": 1.5,
+        "dizziness": 1.0
+      }
+    },
+    {
+      "id": "uti",
+      "name": "Infeksi saluran kemih",
+      "severity": "moderate",
+      "note": "Nyeri saat kencing dengan frekuensi meningkat perlu evaluasi.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "burning_urination": 4.0,
+        "frequent_urination": 3.0,
+        "abdominal_pain": 1.0,
+        "fever": 1.0
+      }
+    },
+    {
+      "id": "muscle_strain",
+      "name": "Ketegangan otot",
+      "severity": "mild",
+      "note": "Istirahatkan area yang nyeri, lalu gerakkan perlahan.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "back_pain": 2.5,
+        "joint_pain": 2.0,
+        "muscle_weakness": 1.0
+      }
+    },
+    {
+      "id": "dehydration",
+      "name": "Dehidrasi",
+      "severity": "moderate",
+      "note": "Minum air bertahap; waspadai pusing berat atau jarang kencing.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "excessive_thirst": 3.0,
+        "dizziness": 2.0,
+        "fatigue": 2.0,
+        "headache": 1.0
+      }
+    },
+    {
+      "id": "diabetes_concern",
+      "name": "Kecurigaan gangguan metabolik/gula darah",
+      "severity": "moderate",
+      "note": "Haus berlebihan dan sering kencing perlu pemeriksaan gula darah.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "excessive_thirst": 3.0,
+        "frequent_urination": 3.0,
+        "weight_loss": 2.0,
+        "slow_healing": 2.0,
+        "fatigue": 1.0
+      }
+    },
+    {
+      "id": "asthma_like",
+      "name": "Gangguan saluran napas",
+      "severity": "moderate",
+      "note": "Mengi dan batuk berulang perlu dievaluasi fungsi paru.",
+      "redFlagCondition": false,
+      "symptoms": {
+        "wheezing": 3.0,
+        "shortness_of_breath": 2.5,
+        "cough": 2.0
+      }
+    }
+  ],
+  "labels": {
+    "symptomEn": {
+      "fever": "Fever",
+      "fatigue": "Fatigue",
+      "headache": "Headache",
+      "dizziness": "Dizziness",
+      "confusion": "Confusion",
+      "seizure": "Seizure",
+      "vision_changes": "Vision changes",
+      "numbness": "Numbness / tingling",
+      "chest_pain": "Chest pain",
+      "palpitations": "Palpitations",
+      "shortness_of_breath": "Shortness of breath",
+      "fainting": "Fainting",
+      "leg_swelling": "Leg swelling",
+      "cough": "Cough",
+      "sore_throat": "Sore throat",
+      "runny_nose": "Runny nose",
+      "wheezing": "Wheezing",
+      "nausea": "Nausea",
+      "vomiting": "Vomiting",
+      "diarrhea": "Diarrhea",
+      "constipation": "Constipation",
+      "abdominal_pain": "Abdominal pain",
+      "joint_pain": "Joint pain",
+      "back_pain": "Back pain",
+      "muscle_weakness": "Muscle weakness",
+      "rash": "Rash",
+      "itching": "Itching",
+      "burning_urination": "Burning when urinating",
+      "frequent_urination": "Frequent urination",
+      "excessive_thirst": "Excessive thirst",
+      "weight_loss": "Weight loss",
+      "slow_healing": "Slow-healing wounds",
+      "anxiety": "Anxiety",
+      "insomnia": "Insomnia"
+    },
+    "systemEn": {
+      "Imun": "Immune",
+      "Umum": "General",
+      "Saraf": "Nervous",
+      "Kardiovaskular": "Cardiovascular",
+      "Pernapasan": "Respiratory",
+      "Pencernaan": "Digestive",
+      "Muskuloskeletal": "Musculoskeletal",
+      "Kulit": "Skin",
+      "Urinaria": "Urinary",
+      "Endokrin": "Endocrine",
+      "Mental": "Mental"
+    },
+    "organEn": {
+      "Sistem imun": "Immune system",
+      "Seluruh tubuh": "Whole body",
+      "Otak": "Brain",
+      "Otak & telinga dalam": "Brain & inner ear",
+      "Mata": "Eyes",
+      "Jantung": "Heart",
+      "Paru-paru": "Lungs",
+      "Jantung & otak": "Heart & brain",
+      "Jantung & ginjal": "Heart & kidneys",
+      "Tenggorokan": "Throat",
+      "Hidung": "Nose",
+      "Lambung": "Stomach",
+      "Usus": "Intestines",
+      "Perut": "Abdomen",
+      "Sendi": "Joints",
+      "Tulang belakang": "Spine",
+      "Otot": "Muscles",
+      "Kulit": "Skin",
+      "Kandung kemih": "Bladder",
+      "Ginjal & kandung kemih": "Kidneys & bladder",
+      "Pankreas & ginjal": "Pancreas & kidneys",
+      "Metabolisme": "Metabolism"
+    },
+    "conditionNameEn": {
+      "influenza": "Influenza",
+      "common_cold": "Common cold",
+      "acute_coronary": "Acute cardiac concern",
+      "gastroenteritis": "Gastroenteritis",
+      "migraine": "Migraine",
+      "hypertensive_symptoms": "High blood pressure symptoms",
+      "anemia": "Anemia",
+      "anxiety_disorder": "Anxiety",
+      "uti": "Urinary tract infection",
+      "muscle_strain": "Muscle strain",
+      "dehydration": "Dehydration",
+      "diabetes_concern": "Possible metabolic / blood-sugar concern",
+      "asthma_like": "Airway concern"
+    },
+    "conditionNoteEn": {
+      "influenza": "Viral infection; usually improves in 1-2 weeks with rest.",
+      "common_cold": "A mild cold often resolves on its own within days.",
+      "acute_coronary": "Chest pain with breathlessness or fainting needs emergency care.",
+      "gastroenteritis": "Stay hydrated; watch for signs of dehydration.",
+      "migraine": "Throbbing headache, sometimes with nausea and light sensitivity.",
+      "hypertensive_symptoms": "High blood pressure often has no symptoms; measure regularly.",
+      "anemia": "Fatigue, dizziness and mild breathlessness warrant a blood test.",
+      "anxiety_disorder": "Anxiety with palpitations can ease with relaxation techniques.",
+      "uti": "Burning urination with increased frequency needs evaluation.",
+      "muscle_strain": "Rest the sore area, then move it gently.",
+      "dehydration": "Drink water gradually; watch for severe dizziness or infrequent urination.",
+      "diabetes_concern": "Excessive thirst and frequent urination warrant a blood-sugar check.",
+      "asthma_like": "Wheezing and recurring cough warrant a lung-function evaluation."
+    }
+  }
+}

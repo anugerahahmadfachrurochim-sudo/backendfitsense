@@ -14,7 +14,9 @@ import org.springframework.stereotype.Component;
 public class ActivityValidator {
 
     private static final List<String> KINDS = List.of(
-            "walking", "running", "cycling", "swimming", "strength", "yoga", "workout", "other");
+            "walking", "outdoor_walking", "jogging", "running", "outdoor_running",
+            "cycling", "fitness", "gym", "swimming", "strength", "yoga",
+            "workout", "other");
 
     public FieldError validate(ActivityPayload payload) {
         if (payload.title() == null || payload.title().trim().isEmpty()) {

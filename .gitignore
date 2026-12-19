@@ -34,8 +34,5 @@ build/
 .vscode/
 
 ### Build and generated artifacts ###
-effective-pom
 src/main/frontend/generated/
-src/main/resources/static/downloads/*.apk
 
-application-local.properties

@@ -1,0 +1,14 @@
+query Insights($locale: String) {
+    insights(locale: $locale) {
+        id
+        category
+        priority
+        title
+        summary
+        evidence
+        recommendedActions
+        disclaimer
+        modelVersion
+        generatedAt
+    }
+}

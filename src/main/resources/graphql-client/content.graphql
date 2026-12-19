@@ -1,0 +1,37 @@
+query ContentSettings($page: String, $locale: String) {
+    contentSettings(page: $page, locale: $locale) {
+        locale
+        fallback
+        version
+        page
+        items {
+            key
+            page
+            section
+            contentType
+            title
+            subtitle
+            body
+            points {
+                title
+                body
+            }
+            sortOrder
+            version
+        }
+    }
+}
+
+query ContentText($page: String, $locale: String) {
+    contentText(page: $page, locale: $locale) {
+        version
+        page
+        items {
+            key
+            page
+            id
+            en
+            sortOrder
+        }
+    }
+}

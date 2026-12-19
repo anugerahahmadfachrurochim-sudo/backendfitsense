@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FitSense">
+    <rect width="64" height="64" rx="18" fill="#B8F44A"/>
+    <path d="M18 34h8l4-12 6 22 4-10h6" fill="none" stroke="#0D1930" stroke-width="5" stroke-linecap="round"
+          stroke-linejoin="round"/>
+</svg>

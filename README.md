@@ -5,9 +5,21 @@ Base package: `com.anugerahahmadfachrurochim.backendfitsense`.
 
 ## Menjalankan
 
-Dari IDEA: pilih run configuration **FitSenseApplication** (profile `local`).
-Profile itu memakai PostgreSQL `fitsense_spring`, port `8081`, auth skip, dan ML
-di `http://127.0.0.1:8090` (lihat `src/main/resources/application-local.yml`).
+Dari IDEA: pilih run configuration **BackendfitsenseApplication** (profile `local`).
+Profile itu memakai PostgreSQL `fitsense`, port `8081`, auth skip, dan ML
+di `http://127.0.0.1:8082` (lihat `src/main/resources/application-local.properties`).
+
+## Port dan alur
+
+| Komponen | Port |
+|---|---|
+| Mobile (Flutter web/dev) | 8080 |
+| Backend Spring Boot | 8081 |
+| ML service | 8082 |
+
+Alur refresh: **backendfitsense → ml → mobile → backendfitsense → ml → mobile**.
+Backend memanggil ML untuk intelligence, mobile memuat ulang data dari backend,
+lalu siklus berulang saat pengguna me-refresh layar.
 
 Dari terminal:
 
@@ -34,17 +46,17 @@ dan biarkan `AUTH_SKIP_VERIFICATION=false`.
 ## Endpoint yang sudah diporting
 
 - `GET /health`, `GET /version`
-- `GET /api/v1/content/settings`, `GET /api/v1/content/text`
-- `GET /api/v1/users/me`, `PUT /api/v1/users/me`
-- `GET /api/v1/goals`, `PUT /api/v1/goals`
-- `GET /api/v1/home`
-- `GET /api/v1/nutrition`, `POST /api/v1/nutrition`
-- `GET /api/v1/body-metrics`, `POST /api/v1/body-metrics`
-- `GET /api/v1/health/summary`, `GET/POST /api/v1/health/measurements`,
-  `GET /api/v1/health/alerts`
-- `GET /api/v1/health/symptoms/catalog`, `POST /api/v1/health/symptoms/check`,
-  `GET /api/v1/health/symptoms/history`
-- `POST /api/v1/intelligence/analyze` (diteruskan ke ML service)
+- `GET /api/content/settings`, `GET /api/content/text`
+- `GET /api/users/me`, `PUT /api/users/me`
+- `GET /api/goals`, `PUT /api/goals`
+- `GET /api/home`
+- `GET /api/nutrition`, `POST /api/nutrition`
+- `GET /api/body-metrics`, `POST /api/body-metrics`
+- `GET /api/health/summary`, `GET/POST /api/health/measurements`,
+  `GET /api/health/alerts`
+- `GET /api/health/symptoms/catalog`, `POST /api/health/symptoms/check`,
+  `GET /api/health/symptoms/history`
+- `POST /api/intelligence/analyze` (diteruskan ke ML service)
 
 Sisa porting: health assessment, activity, workout, progress, insights,
 integrations, dan Web/Inertia frontend.

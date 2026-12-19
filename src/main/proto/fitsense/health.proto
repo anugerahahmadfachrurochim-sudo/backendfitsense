@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package fitsense.health;
+
+import "fitsense/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.health";
+
+message HealthAlert {
+  string id = 1;
+  string category = 2;
+  string severity = 3;
+  string title = 4;
+  string message = 5;
+  string recommended_action = 6;
+  string disclaimer = 7;
+  optional string detected_at = 8;
+}
+
+message HealthSummary {
+  string date = 1;
+  optional int32 resting_heart_rate = 2;
+  optional int32 average_heart_rate = 3;
+  optional int32 min_heart_rate = 4;
+  optional int32 max_heart_rate = 5;
+  int32 readings_count = 6;
+  string source = 7;
+  optional string last_measured_at = 8;
+  repeated HealthAlert alerts = 9;
+}
+
+message Measurement {
+  string id = 1;
+  string uid = 2;
+  string metric = 3;
+  double value = 4;
+  string unit = 5;
+  string source = 6;
+  optional string recorded_at = 7;
+  optional string created_at = 8;
+}
+
+message MeasurementList {
+  repeated Measurement items = 1;
+}
+
+message CreateMeasurementRequest {
+  optional string metric = 1;
+  optional double value = 2;
+  optional string unit = 3;
+  optional string source = 4;
+  optional string recorded_at = 5;
+  optional string measured_at = 6;
+  optional double heart_rate = 7;
+  optional double resting_heart_rate = 8;
+  optional double weight_kg = 9;
+  optional double sleep_minutes = 10;
+  optional string idempotency_key = 11;
+}
+
+message ListMeasurementsRequest {
+  optional string metric = 1;
+  optional string from = 2;
+  optional string to = 3;
+  optional int32 limit = 4;
+}
+
+service HealthService {
+  rpc GetSummary(fitsense.common.Empty) returns (HealthSummary);
+  rpc ListMeasurements(ListMeasurementsRequest) returns (MeasurementList);
+  rpc CreateMeasurement(CreateMeasurementRequest) returns (Measurement);
+  rpc ListAlerts(fitsense.common.Empty) returns (HealthAlertList);
+}
+
+message HealthAlertList {
+  repeated HealthAlert items = 1;
+}

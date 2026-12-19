@@ -1,0 +1,22 @@
+query BodyMetrics {
+    bodyMetrics {
+        id
+        weightKg
+        bodyFatPercent
+        muscleMassKg
+        waistCm
+        measuredAt
+        source
+    }
+}
+
+mutation CreateBodyMetric($input: CreateBodyMetricInput!) {
+    createBodyMetric(input: $input) {
+        id
+        weightKg
+        bodyFatPercent
+        muscleMassKg
+        waistCm
+        measuredAt
+    }
+}

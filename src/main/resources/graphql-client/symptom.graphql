@@ -1,0 +1,35 @@
+query SymptomCatalog($locale: String) {
+    symptomCatalog(locale: $locale) {
+        id
+        label
+        system
+        organ
+        redFlag
+    }
+}
+
+mutation CheckSymptoms($input: SymptomCheckInput!) {
+    checkSymptoms(input: $input) {
+        reportId
+        createdAt
+        urgency
+        urgencyLabel
+        possibleConditions {
+            id
+            name
+            matchPercent
+            severity
+            matchedSymptoms
+            note
+        }
+        bodySystems {
+            system
+            organs
+            symptoms
+        }
+        redFlags
+        recommendations
+        modelVersion
+        disclaimer
+    }
+}

@@ -1,0 +1,33 @@
+query NutritionDiary($date: String) {
+    nutritionDiary(date: $date) {
+        date
+        totals {
+            calories
+            proteinG
+            carbsG
+            fatG
+        }
+        entries {
+            id
+            mealType
+            name
+            calories
+            proteinG
+            carbsG
+            fatG
+            servingSize
+            consumedAt
+            source
+        }
+    }
+}
+
+mutation CreateMeal($input: CreateMealInput!) {
+    createMeal(input: $input) {
+        id
+        mealType
+        name
+        calories
+        consumedAt
+    }
+}

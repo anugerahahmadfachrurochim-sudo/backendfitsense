@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package fitsense.intelligence;
+
+import "fitsense/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.intelligence";
+
+message AnalyzeRequest {
+  // The observation payload consumed by the ML service.
+  string observation_json = 1;
+  fitsense.common.Locale locale = 2;
+}
+
+message AnalyzeResponse {
+  // Full bilingual envelope returned by the ML service.
+  string envelope_json = 1;
+}
+
+service IntelligenceService {
+  rpc Analyze(AnalyzeRequest) returns (AnalyzeResponse);
+}

@@ -1,0 +1,45 @@
+query HealthSummary {
+    healthSummary {
+        date
+        restingHeartRate
+        averageHeartRate
+        minHeartRate
+        maxHeartRate
+        readingsCount
+        source
+        lastMeasuredAt
+        alerts {
+            id
+            category
+            severity
+            title
+            message
+            recommendedAction
+            disclaimer
+            detectedAt
+        }
+    }
+}
+
+query Measurements($metric: String, $from: String, $to: String, $limit: Int) {
+    measurements(metric: $metric, from: $from, to: $to, limit: $limit) {
+        id
+        uid
+        metric
+        value
+        unit
+        source
+        recordedAt
+        createdAt
+    }
+}
+
+mutation CreateMeasurement($input: MeasurementInput!) {
+    createMeasurement(input: $input) {
+        id
+        metric
+        value
+        unit
+        recordedAt
+    }
+}

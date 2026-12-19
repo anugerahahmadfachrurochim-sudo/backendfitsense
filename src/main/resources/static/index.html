@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>FitSense API</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+    <link rel="manifest" href="/manifest.webmanifest"/>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<main class="shell">
+    <header class="hero">
+        <img src="/favicon.svg" alt="" width="56" height="56"/>
+        <div>
+            <h1>FitSense API</h1>
+            <p>Spring Boot backend for the FitSense mobile app and ML service.</p>
+        </div>
+    </header>
+
+    <section class="card">
+        <h2>Status</h2>
+        <p><span id="status">checking…</span></p>
+        <button id="check" type="button">Check again</button>
+    </section>
+
+    <section class="card">
+        <h2>Public endpoints</h2>
+        <ul>
+            <li><code>GET /health</code></li>
+            <li><code>GET /version</code></li>
+            <li><code>GET /api/content/text</code></li>
+            <li><code>GET /api/content/settings</code></li>
+        </ul>
+    </section>
+
+    <footer>
+        Educational screening only. Not a medical diagnosis.
+    </footer>
+</main>
+<script src="/js/app.js"></script>
+</body>
+</html>

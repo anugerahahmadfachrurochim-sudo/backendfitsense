@@ -1,0 +1,26 @@
+type HomeInsight {
+    id: ID!
+    category: String!
+    priority: String!
+    title: String!
+    summary: String!
+    evidence: JSON
+    recommendedActions: JSON
+    disclaimer: String!
+    modelVersion: String!
+}
+
+type HomeResponse {
+    date: String!
+    activeMinutes: Int!
+    caloriesBurned: Float!
+    completedWorkouts: Int!
+    activeDays: Int!
+    averageHeartRate: Int!
+    consistencyPercent: Int!
+    insights: [HomeInsight!]!
+}
+
+extend type Query {
+    home: HomeResponse!
+}

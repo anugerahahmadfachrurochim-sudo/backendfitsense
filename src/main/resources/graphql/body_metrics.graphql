@@ -1,0 +1,26 @@
+type BodyMetric {
+    id: ID!
+    weightKg: Float
+    bodyFatPercent: Float
+    muscleMassKg: Float
+    waistCm: Float
+    measuredAt: String
+    source: String!
+}
+
+input CreateBodyMetricInput {
+    weightKg: Float
+    bodyFatPercent: Float
+    muscleMassKg: Float
+    waistCm: Float
+    measuredAt: String
+}
+
+extend type Query {
+    bodyMetrics: [BodyMetric!]!
+}
+
+extend type Mutation {
+    createBodyMetric(input: CreateBodyMetricInput!): BodyMetric!
+    deleteBodyMetric(id: ID!): BodyMetric
+}

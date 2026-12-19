@@ -2,9 +2,10 @@
 -- Laravel-Rust migration 3 of 20
 
 -- cache.sql
-CREATE TABLE public.cache (
-    key character varying(255) NOT NULL,
-    value text NOT NULL,
+CREATE TABLE public.cache
+(
+    key        character varying(255) NOT NULL,
+    value      text                   NOT NULL,
     expiration timestamp(6) without time zone NOT NULL
 );
 ALTER TABLE ONLY public.cache
@@ -12,9 +13,10 @@ ALTER TABLE ONLY public.cache
 CREATE INDEX cache_expiration_index ON public.cache USING btree (expiration);
 
 -- cache_locks.sql
-CREATE TABLE public.cache_locks (
-    key character varying(255) NOT NULL,
-    owner character varying(255) NOT NULL,
+CREATE TABLE public.cache_locks
+(
+    key        character varying(255) NOT NULL,
+    owner      character varying(255) NOT NULL,
     expiration timestamp(6) without time zone NOT NULL
 );
 ALTER TABLE ONLY public.cache_locks

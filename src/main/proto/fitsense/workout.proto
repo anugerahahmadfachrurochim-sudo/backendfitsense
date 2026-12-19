@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package fitsense.workout;
+
+import "fitsense/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.workout";
+
+message WorkoutExercise {
+  string id = 1;
+  string name = 2;
+  string instructions = 3;
+  int32 sets = 4;
+  int32 repetitions = 5;
+  optional int32 duration_seconds = 6;
+  int32 rest_seconds = 7;
+}
+
+message WorkoutPlan {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  int32 duration_minutes = 4;
+  string level = 5;
+  bool is_featured = 6;
+  repeated WorkoutExercise exercises = 7;
+}
+
+message WorkoutOverview {
+  int32 completed = 1;
+  int32 planned = 2;
+  repeated WorkoutPlan plans = 3;
+}
+
+message SaveSessionRequest {
+  string plan_id = 1;
+  optional string started_at = 2;
+  optional string completed_at = 3;
+  optional double calories_burned = 4;
+  optional string notes = 5;
+  optional string idempotency_key = 6;
+}
+
+message SaveSessionResponse {
+  string status = 1;
+  string id = 2;
+}
+
+service WorkoutService {
+  rpc Overview(fitsense.common.Empty) returns (WorkoutOverview);
+  rpc SaveSession(SaveSessionRequest) returns (SaveSessionResponse);
+}

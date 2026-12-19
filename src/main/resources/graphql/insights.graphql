@@ -1,0 +1,16 @@
+type InsightItem {
+    id: ID!
+    category: String!
+    priority: String!
+    title: String!
+    summary: String!
+    evidence: JSON
+    recommendedActions: JSON
+    disclaimer: String!
+    modelVersion: String!
+    generatedAt: String
+}
+
+extend type Query {
+    insights(locale: String): [InsightItem!]!
+}

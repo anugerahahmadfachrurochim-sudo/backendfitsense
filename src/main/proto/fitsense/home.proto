@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package fitsense.home;
+
+import "fitsense/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.home";
+
+message HomeInsight {
+  string id = 1;
+  string category = 2;
+  string priority = 3;
+  string title = 4;
+  string summary = 5;
+  string evidence_json = 6;
+  string recommended_actions_json = 7;
+  string disclaimer = 8;
+  string model_version = 9;
+}
+
+message HomeResponse {
+  string date = 1;
+  int32 active_minutes = 2;
+  double calories_burned = 3;
+  int32 completed_workouts = 4;
+  int32 active_days = 5;
+  int32 average_heart_rate = 6;
+  int32 consistency_percent = 7;
+  repeated HomeInsight insights = 8;
+}
+
+service HomeService {
+  rpc Get(fitsense.common.Empty) returns (HomeResponse);
+}

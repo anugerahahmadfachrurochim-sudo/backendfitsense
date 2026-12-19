@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package fitsense.body_metrics;
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.body_metrics";
+
+message BodyMetric {
+  string id = 1;
+  optional double weight_kg = 2;
+  optional double body_fat_percent = 3;
+  optional double muscle_mass_kg = 4;
+  optional double waist_cm = 5;
+  optional string measured_at = 6;
+  string source = 7;
+}
+
+message BodyMetricsList {
+  repeated BodyMetric items = 1;
+}
+
+message CreateBodyMetricRequest {
+  optional double weight_kg = 1;
+  optional double body_fat_percent = 2;
+  optional double muscle_mass_kg = 3;
+  optional double waist_cm = 4;
+  optional string measured_at = 5;
+}
+
+message UpdateBodyMetricRequest {
+  string id = 1;
+  optional double weight_kg = 2;
+  optional double body_fat_percent = 3;
+  optional double muscle_mass_kg = 4;
+  optional double waist_cm = 5;
+}
+
+message DeleteBodyMetricRequest {
+  string id = 1;
+}
+
+service BodyMetricsService {
+  rpc List(EmptyRequest) returns (BodyMetricsList);
+  rpc Create(CreateBodyMetricRequest) returns (BodyMetric);
+  rpc Update(UpdateBodyMetricRequest) returns (BodyMetric);
+  rpc Delete(DeleteBodyMetricRequest) returns (BodyMetric);
+}
+
+message EmptyRequest {}

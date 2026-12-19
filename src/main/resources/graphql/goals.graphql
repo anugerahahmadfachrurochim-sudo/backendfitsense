@@ -1,0 +1,25 @@
+type UserGoals {
+    dailyCalorieTarget: Int!
+    dailyActiveMinutes: Int!
+    dailyStepTarget: Int!
+    weeklyWorkoutTarget: Int!
+    targetWeightKg: Float
+    updatedAt: String
+}
+
+input UpdateGoalsInput {
+    dailyCalorieTarget: Int
+    dailyActiveMinutes: Int
+    dailyStepTarget: Int
+    weeklyWorkoutTarget: Int
+    targetWeightKg: Float
+}
+
+extend type Query {
+    goals: UserGoals!
+}
+
+extend type Mutation {
+    updateGoals(input: UpdateGoalsInput!): UserGoals!
+    deleteGoals: Boolean!
+}

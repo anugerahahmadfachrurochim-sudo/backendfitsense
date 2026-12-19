@@ -1,0 +1,138 @@
+package com.anugerahahmadfachrurochim.backendfitsense.repositories;
+
+import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutExerciseRow;
+import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutPlanRow;
+import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutPlanTitle;
+
+
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class WorkoutRepository {
+
+    private final JdbcClient jdbc;
+
+    public WorkoutRepository(JdbcClient jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    public int completedSessions(String uid) {
+        return jdbc.sql("""
+                        SELECT COUNT(*)::int AS c FROM workout_sessions WHERE uid = :uid
+                        """)
+                .param("uid", uid)
+                .query(Integer.class)
+                .single();
+    }
+
+    public List<WorkoutPlanRow> plans() {
+        return jdbc.sql("""
+                        SELECT id, title, title_en, description, description_en, duration_minutes,
+                               level, is_featured
+                        FROM workout_plans
+                        ORDER BY is_featured DESC, title ASC
+                        LIMIT 50
+                        """)
+                .query((rs, rowNum) -> new WorkoutPlanRow(
+                        rs.getString("id"),
+                        rs.getString("title"),
+                        rs.getString("title_en"),
+                        rs.getString("description"),
+                        rs.getString("description_en"),
+                        rs.getInt("duration_minutes"),
+                        rs.getString("level"),
+                        rs.getBoolean("is_featured")))
+                .list();
+    }
+
+    public List<WorkoutExerciseRow> exercises(String planId) {
+        return jdbc.sql("""
+                        SELECT id, name, name_en, instructions, instructions_en, sets, repetitions,
+                               duration_seconds, rest_seconds
+                        FROM workout_exercises
+                        WHERE plan_id = :planId
+                        ORDER BY sort_order ASC, id ASC
+                        """)
+                .param("planId", planId)
+                .query((rs, rowNum) -> new WorkoutExerciseRow(
+                        rs.getString("id"),
+                        rs.getString("name"),
+                        rs.getString("name_en"),
+                        rs.getString("instructions"),
+                        rs.getString("instructions_en"),
+                        rs.getInt("sets"),
+                        rs.getInt("repetitions"),
+                        rs.getObject("duration_seconds") == null
+                                ? null
+                                : rs.getInt("duration_seconds"),
+                        rs.getInt("rest_seconds")))
+                .list();
+    }
+
+    public Optional<WorkoutPlanTitle> planTitle(String planId) {
+        return jdbc.sql("SELECT title, title_en FROM workout_plans WHERE id = :id")
+                .param("id", planId)
+                .query((rs, rowNum) ->
+                        new WorkoutPlanTitle(rs.getString("title"), rs.getString("title_en")))
+                .optional();
+    }
+
+    public void insertSession(
+            String id,
+            String uid,
+            String planId,
+            OffsetDateTime startedAt,
+            OffsetDateTime completedAt,
+            int durationMinutes,
+            double calories,
+            String notes) {
+        jdbc.sql("""
+                        INSERT INTO workout_sessions (
+                            id, uid, plan_id, started_at, completed_at, duration_minutes,
+                            calories_burned, notes
+                        ) VALUES (
+                            :id, :uid, :planId, :startedAt, :completedAt, :durationMinutes,
+                            :calories, :notes
+                        )
+                        """)
+                .param("id", id)
+                .param("uid", uid)
+                .param("planId", planId)
+                .param("startedAt", startedAt)
+                .param("completedAt", completedAt)
+                .param("durationMinutes", durationMinutes)
+                .param("calories", calories)
+                .param("notes", notes)
+                .update();
+    }
+
+    public void insertActivity(
+            String id,
+            String uid,
+            String title,
+            OffsetDateTime startedAt,
+            int durationMinutes,
+            double calories) {
+        jdbc.sql("""
+                        INSERT INTO activities (
+                            id, uid, kind, title, started_at, duration_minutes, calories,
+                            average_heart_rate, source
+                        ) VALUES (
+                            :id, :uid, 'workout', :title, :startedAt, :durationMinutes, :calories,
+                            NULL, 'workout_session'
+                        )
+                        """)
+                .param("id", id)
+                .param("uid", uid)
+                .param("title", title)
+                .param("startedAt", startedAt)
+                .param("durationMinutes", durationMinutes)
+                .param("calories", calories)
+                .update();
+    }
+}

@@ -1,0 +1,46 @@
+type NutritionEntry {
+    id: ID!
+    mealType: String!
+    name: String!
+    calories: Float!
+    proteinG: Float!
+    carbsG: Float!
+    fatG: Float!
+    servingSize: String
+    consumedAt: String
+    source: String!
+}
+
+type NutritionTotals {
+    calories: Float!
+    proteinG: Float!
+    carbsG: Float!
+    fatG: Float!
+}
+
+type NutritionDiary {
+    date: String!
+    totals: NutritionTotals!
+    entries: [NutritionEntry!]!
+}
+
+input CreateMealInput {
+    mealType: String
+    name: String!
+    calories: Float!
+    proteinG: Float
+    carbsG: Float
+    fatG: Float
+    servingSize: String
+    consumedAt: String
+    idempotencyKey: String
+}
+
+extend type Query {
+    nutritionDiary(date: String): NutritionDiary!
+}
+
+extend type Mutation {
+    createMeal(input: CreateMealInput!): NutritionEntry!
+    deleteMeal(id: ID!): NutritionEntry
+}

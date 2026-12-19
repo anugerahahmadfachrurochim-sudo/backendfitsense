@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package fitsense.goals;
+
+import "fitsense/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.goals";
+
+message UserGoals {
+  int32 daily_calorie_target = 1;
+  int32 daily_active_minutes = 2;
+  int32 daily_step_target = 3;
+  int32 weekly_workout_target = 4;
+  optional double target_weight_kg = 5;
+  optional string updated_at = 6;
+}
+
+message UpdateGoalsRequest {
+  optional int32 daily_calorie_target = 1;
+  optional int32 daily_active_minutes = 2;
+  optional int32 daily_step_target = 3;
+  optional int32 weekly_workout_target = 4;
+  optional double target_weight_kg = 5;
+}
+
+service GoalsService {
+  rpc Get(fitsense.common.Empty) returns (UserGoals);
+  rpc Update(UpdateGoalsRequest) returns (UserGoals);
+  rpc Delete(fitsense.common.Empty) returns (fitsense.common.Empty);
+}

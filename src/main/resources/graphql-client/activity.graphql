@@ -1,0 +1,28 @@
+query ActivityOverview($from: String, $to: String) {
+    activityOverview(from: $from, to: $to) {
+        totalMinutes
+        calories
+        activities {
+            id
+            kind
+            title
+            startedAt
+            durationMinutes
+            calories
+            averageHeartRate
+            source
+        }
+    }
+}
+
+mutation CreateActivity($input: CreateActivityInput!) {
+    createActivity(input: $input) {
+        id
+        kind
+        title
+        startedAt
+        durationMinutes
+        calories
+        source
+    }
+}

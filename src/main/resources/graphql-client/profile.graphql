@@ -1,0 +1,33 @@
+query Profile {
+    profile {
+        ...ProfileFields
+    }
+}
+
+mutation UpdateProfile($input: UpdateProfileInput!) {
+    updateProfile(input: $input) {
+        ...ProfileFields
+    }
+}
+
+fragment ProfileFields on Profile {
+    uid
+    email
+    firstName
+    middleName
+    lastName
+    fullName
+    username
+    birthPlace
+    birthDate
+    gender
+    heightCm
+    weightKg
+    activityLevel
+    goal
+    locale
+    units
+    bio
+    avatarUrl
+    profileCompletion
+}

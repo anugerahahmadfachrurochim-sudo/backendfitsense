@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package fitsense.profile;
+
+import "fitsense/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.profile";
+
+message Profile {
+  string uid = 1;
+  string email = 2;
+  bool email_verified = 3;
+  string first_name = 4;
+  optional string middle_name = 5;
+  string last_name = 6;
+  string full_name = 7;
+  optional string username = 8;
+  optional string birth_place = 9;
+  optional string birth_date = 10;
+  optional string gender = 11;
+  optional double height_cm = 12;
+  optional double weight_kg = 13;
+  optional string activity_level = 14;
+  optional string goal = 15;
+  string locale = 16;
+  string units = 17;
+  optional string bio = 18;
+  optional string avatar_url = 19;
+  int32 profile_completion = 20;
+  optional string profile_completed_at = 21;
+  optional string last_login_at = 22;
+  optional string created_at = 23;
+  optional string updated_at = 24;
+}
+
+message UpdateProfileRequest {
+  optional string email = 1;
+  string first_name = 2;
+  optional string middle_name = 3;
+  string last_name = 4;
+  optional string username = 5;
+  optional string birth_place = 6;
+  optional string birth_date = 7;
+  optional string gender = 8;
+  optional double height_cm = 9;
+  optional double weight_kg = 10;
+  optional string activity_level = 11;
+  optional string goal = 12;
+  optional string locale = 13;
+  optional string units = 14;
+  optional string bio = 15;
+  optional string avatar_url = 16;
+  optional string idempotency_key = 17;
+}
+
+service ProfileService {
+  rpc Get(fitsense.common.Empty) returns (Profile);
+  rpc Update(UpdateProfileRequest) returns (Profile);
+  rpc Delete(fitsense.common.Empty) returns (fitsense.common.Empty);
+}

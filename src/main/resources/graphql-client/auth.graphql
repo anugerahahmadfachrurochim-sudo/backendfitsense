@@ -1,0 +1,9 @@
+query Me {
+    me {
+        uid
+        email
+        displayName
+        photoUrl
+        emailVerified
+    }
+}

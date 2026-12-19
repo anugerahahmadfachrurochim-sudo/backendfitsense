@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package fitsense.insights;
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.insights";
+
+message InsightItem {
+  string id = 1;
+  string category = 2;
+  string priority = 3;
+  string title = 4;
+  string summary = 5;
+  string evidence_json = 6;
+  string recommended_actions_json = 7;
+  string disclaimer = 8;
+  string model_version = 9;
+  optional string generated_at = 10;
+}
+
+message InsightsResponse {
+  repeated InsightItem items = 1;
+}
+
+service InsightsService {
+  rpc Feed(FeedRequest) returns (InsightsResponse);
+}
+
+message FeedRequest {
+  // "id" or "en".
+  string locale = 1;
+}

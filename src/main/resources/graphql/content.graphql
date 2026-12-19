@@ -1,0 +1,44 @@
+type ContentPoint {
+    title: String!
+    body: String!
+}
+
+type LocalizedContentItem {
+    key: String!
+    page: String!
+    section: String!
+    contentType: String!
+    title: String!
+    subtitle: String
+    body: String
+    points: [ContentPoint!]!
+    sortOrder: Int!
+    version: String!
+}
+
+type LocalizedContentPage {
+    locale: String!
+    fallback: Boolean!
+    version: String!
+    page: String
+    items: [LocalizedContentItem!]!
+}
+
+type AppTextItem {
+    key: String!
+    page: String!
+    id: String
+    en: String
+    sortOrder: Int!
+}
+
+type AppTextBundle {
+    version: String!
+    page: String
+    items: [AppTextItem!]!
+}
+
+extend type Query {
+    contentSettings(page: String, locale: String): LocalizedContentPage!
+    contentText(page: String, locale: String): AppTextBundle!
+}

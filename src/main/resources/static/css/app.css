@@ -1,0 +1,104 @@
+:root {
+    color-scheme: light dark;
+    --ink: #0d1930;
+    --muted: #6b7890;
+    --paper: #fff7f2;
+    --card: #ffffff;
+    --accent: #ff6b2c;
+    --line: #f0dcd1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(circle at 20% 0%, #ffe3d6, var(--paper) 55%);
+}
+
+.shell {
+    width: min(760px, 100% - 32px);
+    margin: 0 auto;
+    padding: 48px 0 64px;
+}
+
+.hero {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(30px, 6vw, 44px);
+    letter-spacing: -1.5px;
+}
+
+.hero p {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.card ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.9;
+}
+
+code {
+    background: #f5eee9;
+    border-radius: 6px;
+    padding: 2px 6px;
+}
+
+button {
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #f5f7fb;
+        --muted: #a8b3c7;
+        --paper: #0a1222;
+        --card: #14233b;
+        --line: #24344f;
+    }
+
+    body {
+        background: radial-gradient(circle at 20% 0%, #1b2b48, var(--paper) 60%);
+    }
+
+    code {
+        background: #1d2f4c;
+    }
+}

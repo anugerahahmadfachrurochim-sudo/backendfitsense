@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package fitsense.common;
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.common";
+
+// Shared primitives for the FitSense gRPC contracts.
+
+message Empty {}
+
+message RequestId {
+  string value = 1;
+}
+
+message Locale {
+  // "id" or "en".
+  string code = 1;
+}
+
+message PageRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+
+message Error {
+  string code = 1;
+  string message = 2;
+  optional string field = 3;
+  optional string request_id = 4;
+}
+
+message Timestamp {
+  // RFC 3339 in UTC.
+  string value = 1;
+}

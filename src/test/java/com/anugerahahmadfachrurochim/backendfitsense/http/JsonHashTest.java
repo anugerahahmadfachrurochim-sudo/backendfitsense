@@ -1,10 +1,13 @@
 package com.anugerahahmadfachrurochim.backendfitsense.http;
 
+import com.anugerahahmadfachrurochim.backendfitsense.utils.JsonHash;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.ObjectMapper;
 

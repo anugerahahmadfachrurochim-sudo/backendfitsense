@@ -1,0 +1,18 @@
+type ProgressDay {
+    date: String!
+    activeMinutes: Int!
+    caloriesBurned: Float!
+    goalPercent: Int!
+}
+
+type ProgressOverview {
+    consistencyPercent: Int!
+    completedWorkouts: Int!
+    caloriesBurned: Float!
+    activeDays: Int!
+    days: [ProgressDay!]!
+}
+
+extend type Query {
+    progressOverview(weeks: Int): ProgressOverview!
+}

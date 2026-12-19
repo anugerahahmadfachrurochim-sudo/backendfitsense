@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package fitsense.progress;
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.progress";
+
+message ProgressDay {
+  string date = 1;
+  int32 active_minutes = 2;
+  double calories_burned = 3;
+  int32 goal_percent = 4;
+}
+
+message ProgressOverview {
+  int32 consistency_percent = 1;
+  int32 completed_workouts = 2;
+  double calories_burned = 3;
+  int32 active_days = 4;
+  repeated ProgressDay days = 5;
+}
+
+message ProgressRequest {
+  optional int32 weeks = 1;
+}
+
+service ProgressService {
+  rpc Overview(ProgressRequest) returns (ProgressOverview);
+}

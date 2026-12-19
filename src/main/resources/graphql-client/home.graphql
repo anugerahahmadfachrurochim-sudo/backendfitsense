@@ -1,0 +1,20 @@
+query Home {
+    home {
+        date
+        activeMinutes
+        caloriesBurned
+        completedWorkouts
+        activeDays
+        averageHeartRate
+        consistencyPercent
+        insights {
+            id
+            category
+            priority
+            title
+            summary
+            disclaimer
+            modelVersion
+        }
+    }
+}

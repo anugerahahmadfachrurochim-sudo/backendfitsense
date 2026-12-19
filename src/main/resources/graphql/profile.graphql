@@ -1,0 +1,55 @@
+type Profile {
+    uid: ID!
+    email: String!
+    emailVerified: Boolean!
+    firstName: String!
+    middleName: String
+    lastName: String!
+    fullName: String!
+    username: String
+    birthPlace: String
+    birthDate: String
+    gender: String
+    heightCm: Float
+    weightKg: Float
+    activityLevel: String
+    goal: String
+    locale: String!
+    units: String!
+    bio: String
+    avatarUrl: String
+    profileCompletion: Int!
+    profileCompletedAt: String
+    lastLoginAt: String
+    createdAt: String
+    updatedAt: String
+}
+
+input UpdateProfileInput {
+    email: String
+    firstName: String!
+    middleName: String
+    lastName: String!
+    username: String
+    birthPlace: String
+    birthDate: String
+    gender: String
+    heightCm: Float
+    weightKg: Float
+    activityLevel: String
+    goal: String
+    locale: String
+    units: String
+    bio: String
+    avatarUrl: String
+    idempotencyKey: String
+}
+
+extend type Query {
+    profile: Profile
+}
+
+extend type Mutation {
+    updateProfile(input: UpdateProfileInput!): Profile
+    deleteProfile: Boolean
+}

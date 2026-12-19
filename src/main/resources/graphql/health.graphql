@@ -1,0 +1,57 @@
+type HealthAlert {
+    id: ID!
+    category: String!
+    severity: String!
+    title: String!
+    message: String!
+    recommendedAction: String!
+    disclaimer: String!
+    detectedAt: String
+}
+
+type HealthSummary {
+    date: String!
+    restingHeartRate: Int
+    averageHeartRate: Int
+    minHeartRate: Int
+    maxHeartRate: Int
+    readingsCount: Int!
+    source: String!
+    lastMeasuredAt: String
+    alerts: [HealthAlert!]!
+}
+
+type Measurement {
+    id: ID!
+    uid: String!
+    metric: String!
+    value: Float!
+    unit: String!
+    source: String!
+    recordedAt: String
+    createdAt: String
+}
+
+input MeasurementInput {
+    metric: String
+    value: Float
+    unit: String
+    source: String
+    recordedAt: String
+    measuredAt: String
+    heartRate: Float
+    restingHeartRate: Float
+    weightKg: Float
+    sleepMinutes: Float
+    idempotencyKey: String
+}
+
+extend type Query {
+    healthSummary: HealthSummary!
+    measurements(metric: String, from: String, to: String, limit: Int): [Measurement!]!
+    healthAlerts: [HealthAlert!]!
+}
+
+extend type Mutation {
+    createMeasurement(input: MeasurementInput!): Measurement!
+}

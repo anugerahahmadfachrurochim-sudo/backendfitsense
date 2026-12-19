@@ -1,0 +1,35 @@
+type Activity {
+    id: ID!
+    kind: String!
+    title: String!
+    startedAt: String
+    durationMinutes: Int!
+    calories: Float!
+    averageHeartRate: Int
+    source: String!
+}
+
+type ActivityOverview {
+    totalMinutes: Int!
+    calories: Float!
+    activities: [Activity!]!
+}
+
+input CreateActivityInput {
+    kind: String!
+    activityType: String
+    title: String!
+    startedAt: String
+    durationMinutes: Int!
+    calories: Float
+    averageHeartRate: Int
+    idempotencyKey: String
+}
+
+extend type Query {
+    activityOverview(from: String, to: String): ActivityOverview!
+}
+
+extend type Mutation {
+    createActivity(input: CreateActivityInput!): Activity!
+}

@@ -1,0 +1,6 @@
+mutation AnalyzeObservation($observation: JSON!, $locale: String) {
+    analyzeObservation(observation: $observation, locale: $locale) {
+        envelope
+        locale
+    }
+}

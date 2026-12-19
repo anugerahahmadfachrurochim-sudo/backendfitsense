@@ -1,0 +1,30 @@
+query WorkoutOverview {
+    workoutOverview {
+        completed
+        planned
+        plans {
+            id
+            title
+            description
+            durationMinutes
+            level
+            isFeatured
+            exercises {
+                id
+                name
+                instructions
+                sets
+                repetitions
+                durationSeconds
+                restSeconds
+            }
+        }
+    }
+}
+
+mutation SaveWorkoutSession($input: SaveWorkoutSessionInput!) {
+    saveWorkoutSession(input: $input) {
+        status
+        id
+    }
+}

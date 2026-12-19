@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package fitsense.activity;
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.activity";
+
+message Activity {
+  string id = 1;
+  string kind = 2;
+  string title = 3;
+  optional string started_at = 4;
+  int32 duration_minutes = 5;
+  double calories = 6;
+  optional int32 average_heart_rate = 7;
+  string source = 8;
+}
+
+message ActivityOverview {
+  int32 total_minutes = 1;
+  double calories = 2;
+  repeated Activity activities = 3;
+}
+
+message OverviewRequest {
+  optional string from = 1;
+  optional string to = 2;
+}
+
+message CreateActivityRequest {
+  string kind = 1;
+  optional string activity_type = 2;
+  string title = 3;
+  optional string started_at = 4;
+  int32 duration_minutes = 5;
+  optional double calories = 6;
+  optional int32 average_heart_rate = 7;
+  optional string idempotency_key = 8;
+}
+
+service ActivityService {
+  rpc Overview(OverviewRequest) returns (ActivityOverview);
+  rpc Create(CreateActivityRequest) returns (Activity);
+}

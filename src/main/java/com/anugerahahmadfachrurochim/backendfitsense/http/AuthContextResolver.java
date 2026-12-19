@@ -1,10 +1,13 @@
 package com.anugerahahmadfachrurochim.backendfitsense.http;
 
+import com.anugerahahmadfachrurochim.backendfitsense.models.AuthContext;
 import com.anugerahahmadfachrurochim.backendfitsense.localization.Messages;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Component;
 
-/** Reads the AuthContext attached by FirebaseAuthFilter or fails with 401. */
+/**
+ * Reads the AuthContext attached by FirebaseAuthMiddleware or fails with 401.
+ */
 @Component
 public class AuthContextResolver {
 

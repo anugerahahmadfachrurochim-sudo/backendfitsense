@@ -1,0 +1,8 @@
+type AnalyzeResponse {
+    envelope: JSON!
+    locale: String!
+}
+
+extend type Mutation {
+    analyzeObservation(observation: JSON!, locale: String): AnalyzeResponse!
+}

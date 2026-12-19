@@ -1,0 +1,47 @@
+type WorkoutExercise {
+    id: ID!
+    name: String!
+    instructions: String!
+    sets: Int!
+    repetitions: Int!
+    durationSeconds: Int
+    restSeconds: Int!
+}
+
+type WorkoutPlan {
+    id: ID!
+    title: String!
+    description: String!
+    durationMinutes: Int!
+    level: String!
+    isFeatured: Boolean!
+    exercises: [WorkoutExercise!]!
+}
+
+type WorkoutOverview {
+    completed: Int!
+    planned: Int!
+    plans: [WorkoutPlan!]!
+}
+
+type WorkoutSessionResult {
+    status: String!
+    id: ID!
+}
+
+input SaveWorkoutSessionInput {
+    planId: String!
+    startedAt: String
+    completedAt: String
+    caloriesBurned: Float
+    notes: String
+    idempotencyKey: String
+}
+
+extend type Query {
+    workoutOverview: WorkoutOverview!
+}
+
+extend type Mutation {
+    saveWorkoutSession(input: SaveWorkoutSessionInput!): WorkoutSessionResult!
+}

@@ -1,0 +1,11 @@
+type Account {
+    uid: ID!
+    email: String
+    displayName: String
+    photoUrl: String
+    emailVerified: Boolean!
+}
+
+extend type Query {
+    me: Account
+}

@@ -1,6 +1,8 @@
 package com.anugerahahmadfachrurochim.backendfitsense.http;
 
-import com.anugerahahmadfachrurochim.backendfitsense.ml.MlUnavailableException;
+import com.anugerahahmadfachrurochim.backendfitsense.models.ApiErrorResponse;
+import com.anugerahahmadfachrurochim.backendfitsense.services.MlUnavailableException;
+import com.anugerahahmadfachrurochim.backendfitsense.middleware.RequestIdMiddleware;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
@@ -23,18 +25,18 @@ public class ApiErrors {
                         exception.code(),
                         exception.getMessage(),
                         exception.field(),
-                        RequestIdFilter.requestId(request)));
+                        RequestIdMiddleware.requestId(request)));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiErrorResponse> handleUnreadable(
             HttpMessageNotReadableException exception, HttpServletRequest request) {
-        return ResponseEntity.unprocessableEntity()
+        return ResponseEntity.status(org.springframework.http.HttpStatus.UNPROCESSABLE_ENTITY)
                 .body(ApiErrorResponse.of(
                         "VALIDATION_ERROR",
                         "Invalid JSON body.",
                         "body",
-                        RequestIdFilter.requestId(request)));
+                        RequestIdMiddleware.requestId(request)));
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
@@ -45,7 +47,7 @@ public class ApiErrors {
                         "NOT_FOUND",
                         "The requested resource was not found.",
                         null,
-                        RequestIdFilter.requestId(request)));
+                        RequestIdMiddleware.requestId(request)));
     }
 
     @ExceptionHandler(MlUnavailableException.class)
@@ -56,7 +58,7 @@ public class ApiErrors {
                         "ML_UNAVAILABLE",
                         exception.getMessage(),
                         null,
-                        RequestIdFilter.requestId(request)));
+                        RequestIdMiddleware.requestId(request)));
     }
 
     @ExceptionHandler(Exception.class)
@@ -67,6 +69,6 @@ public class ApiErrors {
                         "INTERNAL_ERROR",
                         "Database or server error: " + exception.getMessage(),
                         null,
-                        RequestIdFilter.requestId(request)));
+                        RequestIdMiddleware.requestId(request)));
     }
 }

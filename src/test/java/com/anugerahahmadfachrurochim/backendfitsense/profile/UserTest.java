@@ -1,5 +1,8 @@
 package com.anugerahahmadfachrurochim.backendfitsense.profile;
 
+import com.anugerahahmadfachrurochim.backendfitsense.models.User;
+import com.anugerahahmadfachrurochim.backendfitsense.models.UserInput;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;

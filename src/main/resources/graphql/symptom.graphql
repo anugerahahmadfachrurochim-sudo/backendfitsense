@@ -1,0 +1,50 @@
+type Symptom {
+    id: ID!
+    label: String!
+    system: String!
+    organ: String!
+    redFlag: Boolean!
+}
+
+type ConditionMatch {
+    id: ID!
+    name: String!
+    matchPercent: Int!
+    severity: String!
+    matchedSymptoms: [String!]!
+    note: String!
+}
+
+type BodySystemSummary {
+    system: String!
+    organs: [String!]!
+    symptoms: [String!]!
+}
+
+type SymptomCheckResult {
+    reportId: ID!
+    createdAt: String
+    urgency: String!
+    urgencyLabel: String!
+    possibleConditions: [ConditionMatch!]!
+    bodySystems: [BodySystemSummary!]!
+    redFlags: [String!]!
+    recommendations: [String!]!
+    modelVersion: String!
+    disclaimer: String!
+}
+
+input SymptomCheckInput {
+    symptomIds: [String!]!
+    severity: String
+    durationDays: Int
+}
+
+extend type Query {
+    symptomCatalog(locale: String): [Symptom!]!
+    symptomHistory: [SymptomCheckResult!]!
+}
+
+extend type Mutation {
+    checkSymptoms(input: SymptomCheckInput!): SymptomCheckResult!
+}

@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package fitsense.nutrition;
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.nutrition";
+
+message NutritionEntry {
+  string id = 1;
+  string meal_type = 2;
+  string name = 3;
+  double calories = 4;
+  double protein_g = 5;
+  double carbs_g = 6;
+  double fat_g = 7;
+  optional string serving_size = 8;
+  optional string consumed_at = 9;
+  string source = 10;
+}
+
+message NutritionTotals {
+  double calories = 1;
+  double protein_g = 2;
+  double carbs_g = 3;
+  double fat_g = 4;
+}
+
+message NutritionDiary {
+  string date = 1;
+  NutritionTotals totals = 2;
+  repeated NutritionEntry entries = 3;
+}
+
+message DiaryRequest {
+  optional string date = 1;
+}
+
+message CreateMealRequest {
+  optional string meal_type = 1;
+  string name = 2;
+  double calories = 3;
+  optional double protein_g = 4;
+  optional double carbs_g = 5;
+  optional double fat_g = 6;
+  optional string serving_size = 7;
+  optional string consumed_at = 8;
+  optional string idempotency_key = 9;
+}
+
+message UpdateMealRequest {
+  string id = 1;
+  optional double calories = 2;
+  optional double protein_g = 3;
+  optional double carbs_g = 4;
+  optional double fat_g = 5;
+  optional string serving_size = 6;
+}
+
+message DeleteMealRequest {
+  string id = 1;
+}
+
+service NutritionService {
+  rpc Diary(DiaryRequest) returns (NutritionDiary);
+  rpc Create(CreateMealRequest) returns (NutritionEntry);
+  rpc Update(UpdateMealRequest) returns (NutritionEntry);
+  rpc Delete(DeleteMealRequest) returns (NutritionEntry);
+}

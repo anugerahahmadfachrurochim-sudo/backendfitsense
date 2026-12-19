@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package fitsense.symptom;
+
+import "fitsense/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.symptom";
+
+message Symptom {
+  string id = 1;
+  string label = 2;
+  string system = 3;
+  string organ = 4;
+  bool red_flag = 5;
+}
+
+message SymptomCatalog {
+  repeated Symptom items = 1;
+  string locale = 2;
+}
+
+message SymptomCheckInput {
+  repeated string symptom_ids = 1;
+  string severity = 2;
+  int32 duration_days = 3;
+}
+
+message ConditionMatch {
+  string id = 1;
+  string name = 2;
+  int32 match_percent = 3;
+  string severity = 4;
+  repeated string matched_symptoms = 5;
+  string note = 6;
+}
+
+message BodySystemSummary {
+  string system = 1;
+  repeated string organs = 2;
+  repeated string symptoms = 3;
+}
+
+message SymptomCheckResult {
+  string report_id = 1;
+  optional string created_at = 2;
+  string urgency = 3;
+  string urgency_label = 4;
+  repeated ConditionMatch possible_conditions = 5;
+  repeated BodySystemSummary body_systems = 6;
+  repeated string red_flags = 7;
+  repeated string recommendations = 8;
+  string model_version = 9;
+  string disclaimer = 10;
+}
+
+message SymptomHistory {
+  repeated SymptomReport items = 1;
+}
+
+message SymptomReport {
+  string id = 1;
+  string urgency = 2;
+  int32 duration_days = 3;
+  string assessment_json = 4;
+  optional string created_at = 5;
+}
+
+service SymptomService {
+  rpc Catalog(fitsense.common.Locale) returns (SymptomCatalog);
+  rpc Check(SymptomCheckInput) returns (SymptomCheckResult);
+  rpc History(fitsense.common.Empty) returns (SymptomHistory);
+  rpc DeleteReport(fitsense.common.RequestId) returns (fitsense.common.Empty);
+}

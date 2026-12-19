@@ -2,12 +2,13 @@
 -- Laravel-Rust migration 2 of 20
 
 -- sessions.sql
-CREATE TABLE public.sessions (
-    id character varying(255) NOT NULL,
-    user_id bigint,
-    ip_address character varying(45),
-    user_agent text,
-    payload text NOT NULL,
+CREATE TABLE public.sessions
+(
+    id            character varying(255) NOT NULL,
+    user_id       bigint,
+    ip_address    character varying(45),
+    user_agent    text,
+    payload       text                   NOT NULL,
     last_activity timestamp(6) without time zone NOT NULL
 );
 ALTER TABLE ONLY public.sessions

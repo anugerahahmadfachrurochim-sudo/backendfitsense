@@ -1,0 +1,21 @@
+query Goals {
+    goals {
+        dailyCalorieTarget
+        dailyActiveMinutes
+        dailyStepTarget
+        weeklyWorkoutTarget
+        targetWeightKg
+        updatedAt
+    }
+}
+
+mutation UpdateGoals($input: UpdateGoalsInput!) {
+    updateGoals(input: $input) {
+        dailyCalorieTarget
+        dailyActiveMinutes
+        dailyStepTarget
+        weeklyWorkoutTarget
+        targetWeightKg
+        updatedAt
+    }
+}

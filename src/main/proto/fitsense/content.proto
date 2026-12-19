@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package fitsense.content;
+
+import "fitsense/common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.anugerahahmadfachrurochim.backendfitsense.proto.content";
+
+message ContentPoint {
+  string title = 1;
+  string body = 2;
+}
+
+message LocalizedContentItem {
+  string key = 1;
+  string page = 2;
+  string section = 3;
+  string content_type = 4;
+  string title = 5;
+  optional string subtitle = 6;
+  optional string body = 7;
+  repeated ContentPoint points = 8;
+  int32 sort_order = 9;
+  string version = 10;
+}
+
+message LocalizedContentPage {
+  string locale = 1;
+  bool fallback = 2;
+  string version = 3;
+  optional string page = 4;
+  repeated LocalizedContentItem items = 5;
+}
+
+message GetContentRequest {
+  optional string page = 1;
+  fitsense.common.Locale locale = 2;
+}
+
+message AppTextItem {
+  string key = 1;
+  string page = 2;
+  optional string id = 3;
+  optional string en = 4;
+  int32 sort_order = 5;
+}
+
+message AppTextBundle {
+  string version = 1;
+  optional string page = 2;
+  repeated AppTextItem items = 3;
+}
+
+service ContentService {
+  rpc GetSettings(GetContentRequest) returns (LocalizedContentPage);
+  rpc GetText(GetContentRequest) returns (AppTextBundle);
+}

@@ -1,0 +1,14 @@
+query ProgressOverview($weeks: Int) {
+    progressOverview(weeks: $weeks) {
+        consistencyPercent
+        completedWorkouts
+        caloriesBurned
+        activeDays
+        days {
+            date
+            activeMinutes
+            caloriesBurned
+            goalPercent
+        }
+    }
+}

@@ -203,7 +203,7 @@ VALUES ('app-text-id-home.kcal_burned', 'home.kcal_burned', 'home', 'id', 'kalor
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-en-home.kcal_burned', 'home.kcal_burned', 'home', 'en', 'kcal burned', 16, 'app-text-v1', true,
+VALUES ('app-text-en-home.kcal_burned', 'home.kcal_burned', 'home', 'en', 'calories burned', 16, 'app-text-v1', true,
         '2026-12-14 01:45:35.384411+07', '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
@@ -4517,13 +4517,13 @@ VALUES ('app-text-en-nutrition.meal_name', 'nutrition.meal_name', 'nutrition', '
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-id-nutrition.calories_kcal', 'nutrition.calories_kcal', 'nutrition', 'id', 'Kalori (kcal)', 391,
+VALUES ('app-text-id-nutrition.calories_kcal', 'nutrition.calories_kcal', 'nutrition', 'id', 'Kalori', 391,
         'app-text-v1', true, '2026-12-14 01:45:35.384411+07',
         '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-en-nutrition.calories_kcal', 'nutrition.calories_kcal', 'nutrition', 'en', 'Calories (kcal)', 391,
+VALUES ('app-text-en-nutrition.calories_kcal', 'nutrition.calories_kcal', 'nutrition', 'en', 'Calories', 391,
         'app-text-v1', true, '2026-12-14 01:45:35.384411+07',
         '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
@@ -4685,12 +4685,12 @@ VALUES ('app-text-en-nutrition.activity_calories_unit', 'nutrition.activity_calo
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-id-nutrition.kcal_unit', 'nutrition.kcal_unit', 'nutrition', 'id', 'kcal', 406, 'app-text-v1', true,
+VALUES ('app-text-id-nutrition.kcal_unit', 'nutrition.kcal_unit', 'nutrition', 'id', 'kalori', 406, 'app-text-v1', true,
         '2026-12-14 01:45:35.384411+07', '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-en-nutrition.kcal_unit', 'nutrition.kcal_unit', 'nutrition', 'en', 'kcal', 406, 'app-text-v1', true,
+VALUES ('app-text-en-nutrition.kcal_unit', 'nutrition.kcal_unit', 'nutrition', 'en', 'calories', 406, 'app-text-v1', true,
         '2026-12-14 01:45:35.384411+07', '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;

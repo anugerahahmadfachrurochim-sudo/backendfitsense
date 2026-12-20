@@ -53,14 +53,21 @@ public class ProgressRepository {
     public ProgressTotals totals(String uid, OffsetDateTime from) {
         return jdbc.sql("""
                         SELECT COALESCE(SUM(calories),0)::float8 AS cal,
-                               COUNT(DISTINCT started_at::date)::int AS active_days
+                               COUNT(DISTINCT started_at::date)::int AS active_days,
+                               COALESCE(SUM(duration_minutes),0)::int AS active_minutes,
+                               COUNT(*)::int AS sessions,
+                               AVG(average_heart_rate)::float8 AS avg_hr
                         FROM activities
                         WHERE uid = :uid AND started_at >= :from
                         """)
                 .param("uid", uid)
                 .param("from", from)
-                .query((rs, rowNum) ->
-                        new ProgressTotals(rs.getDouble("cal"), rs.getInt("active_days")))
+                .query((rs, rowNum) -> new ProgressTotals(
+                        rs.getDouble("cal"),
+                        rs.getInt("active_days"),
+                        rs.getInt("active_minutes"),
+                        rs.getInt("sessions"),
+                        (Double) rs.getObject("avg_hr")))
                 .single();
     }
 }

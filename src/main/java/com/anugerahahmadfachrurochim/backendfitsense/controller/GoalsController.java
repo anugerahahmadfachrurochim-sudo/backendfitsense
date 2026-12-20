@@ -6,6 +6,7 @@ import com.anugerahahmadfachrurochim.backendfitsense.services.GoalsService;
 import com.anugerahahmadfachrurochim.backendfitsense.utils.LocaleSupport;
 import com.anugerahahmadfachrurochim.backendfitsense.http.AuthContextResolver;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -27,6 +28,11 @@ public class GoalsController {
     @GetMapping
     public UserGoals show(HttpServletRequest request) {
         return service.show(auth.resolve(request).uid());
+    }
+
+    @GetMapping("/history")
+    public List<UserGoals> history(HttpServletRequest request) {
+        return service.history(auth.resolve(request).uid());
     }
 
     @PutMapping

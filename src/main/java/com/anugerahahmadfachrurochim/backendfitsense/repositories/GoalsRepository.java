@@ -3,6 +3,7 @@ package com.anugerahahmadfachrurochim.backendfitsense.repositories;
 import com.anugerahahmadfachrurochim.backendfitsense.models.GoalsInput;
 import com.anugerahahmadfachrurochim.backendfitsense.models.UserGoals;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -55,7 +56,7 @@ public class GoalsRepository {
     }
 
     public Optional<UserGoals> upsert(String uid, GoalsInput input) {
-        return jdbc.sql(UPSERT)
+        Optional<UserGoals> saved = jdbc.sql(UPSERT)
                 .param("uid", uid)
                 .param("dailyCalorieTarget", input.dailyCalorieTarget())
                 .param("dailyActiveMinutes", input.dailyActiveMinutes())
@@ -64,6 +65,44 @@ public class GoalsRepository {
                 .param("targetWeightKg", input.targetWeightKg())
                 .query(this::map)
                 .optional();
+        saved.ifPresent(goals -> recordHistory(uid, goals));
+        return saved;
+    }
+
+    /** One snapshot per goals change, newest first. */
+    public List<UserGoals> history(String uid, int limit) {
+        return jdbc.sql("""
+                        SELECT daily_calorie_target, daily_active_minutes, daily_step_target,
+                               weekly_workout_target, target_weight_kg,
+                               recorded_at::text AS updated_at
+                        FROM user_goals_history
+                        WHERE uid = :uid
+                        ORDER BY recorded_at DESC
+                        LIMIT :limit
+                        """)
+                .param("uid", uid)
+                .param("limit", limit)
+                .query(this::map)
+                .list();
+    }
+
+    private void recordHistory(String uid, UserGoals goals) {
+        jdbc.sql("""
+                        INSERT INTO user_goals_history (
+                            uid, daily_calorie_target, daily_active_minutes,
+                            daily_step_target, weekly_workout_target, target_weight_kg
+                        ) VALUES (
+                            :uid, :dailyCalorieTarget, :dailyActiveMinutes,
+                            :dailyStepTarget, :weeklyWorkoutTarget, :targetWeightKg
+                        )
+                        """)
+                .param("uid", uid)
+                .param("dailyCalorieTarget", goals.dailyCalorieTarget())
+                .param("dailyActiveMinutes", goals.dailyActiveMinutes())
+                .param("dailyStepTarget", goals.dailyStepTarget())
+                .param("weeklyWorkoutTarget", goals.weeklyWorkoutTarget())
+                .param("targetWeightKg", goals.targetWeightKg())
+                .update();
     }
 
     private UserGoals map(java.sql.ResultSet rs, int rowNum) throws java.sql.SQLException {

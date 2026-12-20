@@ -57,6 +57,26 @@ public class NutritionRepository {
                 entries);
     }
 
+    /** Entries across a date range, newest first, for the history view. */
+    public List<NutritionEntry> history(
+            String uid, OffsetDateTime from, OffsetDateTime to, int limit) {
+        return jdbc.sql("""
+                        SELECT %s
+                        FROM nutrition_entries
+                        WHERE uid = :uid
+                          AND (:from::timestamptz IS NULL OR consumed_at >= :from)
+                          AND (:to::timestamptz IS NULL OR consumed_at <= :to)
+                        ORDER BY consumed_at DESC
+                        LIMIT :limit
+                        """.formatted(COLUMNS))
+                .param("uid", uid)
+                .param("from", from)
+                .param("to", to)
+                .param("limit", limit)
+                .query(this::map)
+                .list();
+    }
+
     public Optional<NutritionEntry> insert(
             String uid, String id, NutritionInput input, OffsetDateTime consumedAt) {
         String mealType = input.mealType() == null ? "snack" : input.mealType();

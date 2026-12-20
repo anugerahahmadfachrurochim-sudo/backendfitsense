@@ -6,6 +6,7 @@ import com.anugerahahmadfachrurochim.backendfitsense.models.UserGoals;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.GoalsRepository;
 import com.anugerahahmadfachrurochim.backendfitsense.http.ApiException;
 import com.anugerahahmadfachrurochim.backendfitsense.localization.Messages;
+import java.util.List;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -34,5 +35,9 @@ public class GoalsService {
         return repository
                 .upsert(uid, input)
                 .orElseThrow(() -> new IllegalStateException("goals upsert returned no row"));
+    }
+
+    public List<UserGoals> history(String uid) {
+        return repository.history(uid, 50);
     }
 }

@@ -9,13 +9,16 @@ import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutOverview;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutPlan;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutSessionInput;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutSessionResponse;
+import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutSessionRow;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.WorkoutRepository;
 import com.anugerahahmadfachrurochim.backendfitsense.utils.JsonHash;
 
 import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -139,6 +142,31 @@ public class WorkoutService {
                     uid, idempotencyKey, hash, objectMapper.writeValueAsString(response));
         }
         return response;
+    }
+
+    /** Completed session history with the plan title in the active language. */
+    public Map<String, Object> sessions(String uid, String locale) {
+        List<Map<String, Object>> items = new ArrayList<>();
+        for (WorkoutSessionRow row : repository.sessions(uid, 100)) {
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("id", row.id());
+            item.put("planId", row.planId());
+            item.put(
+                    "planTitle",
+                    localized(
+                            row.title() == null ? row.planId() : row.title(),
+                            row.titleEn(),
+                            locale));
+            item.put("startedAt", row.startedAt());
+            item.put("completedAt", row.completedAt());
+            item.put("durationMinutes", row.durationMinutes());
+            item.put("caloriesBurned", row.caloriesBurned());
+            item.put("notes", row.notes());
+            items.add(item);
+        }
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("items", items);
+        return body;
     }
 
     private String localized(String base, String english, String locale) {

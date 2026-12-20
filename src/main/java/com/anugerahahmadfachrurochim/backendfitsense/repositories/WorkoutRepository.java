@@ -3,6 +3,7 @@ package com.anugerahahmadfachrurochim.backendfitsense.repositories;
 import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutExerciseRow;
 import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutPlanRow;
 import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutPlanTitle;
+import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutSessionRow;
 
 
 import java.time.OffsetDateTime;
@@ -71,6 +72,39 @@ public class WorkoutRepository {
                                 ? null
                                 : rs.getInt("duration_seconds"),
                         rs.getInt("rest_seconds")))
+                .list();
+    }
+
+    /** Completed sessions, newest first, with the plan title for display. */
+    public List<WorkoutSessionRow> sessions(String uid, int limit) {
+        return jdbc.sql("""
+                        SELECT s.id, s.plan_id, p.title, p.title_en, s.started_at,
+                               s.completed_at, s.duration_minutes, s.calories_burned,
+                               s.notes
+                        FROM workout_sessions s
+                        LEFT JOIN workout_plans p ON p.id = s.plan_id
+                        WHERE s.uid = :uid
+                        ORDER BY s.completed_at DESC
+                        LIMIT :limit
+                        """)
+                .param("uid", uid)
+                .param("limit", limit)
+                .query((rs, rowNum) -> {
+                    OffsetDateTime startedAt =
+                            rs.getObject("started_at", OffsetDateTime.class);
+                    OffsetDateTime completedAt =
+                            rs.getObject("completed_at", OffsetDateTime.class);
+                    return new WorkoutSessionRow(
+                            rs.getString("id"),
+                            rs.getString("plan_id"),
+                            rs.getString("title"),
+                            rs.getString("title_en"),
+                            startedAt == null ? null : startedAt.toString(),
+                            completedAt == null ? null : completedAt.toString(),
+                            rs.getInt("duration_minutes"),
+                            rs.getDouble("calories_burned"),
+                            rs.getString("notes"));
+                })
                 .list();
     }
 

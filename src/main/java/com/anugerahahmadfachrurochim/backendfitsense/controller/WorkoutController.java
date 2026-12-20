@@ -6,6 +6,7 @@ import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutSessionInput;
 import com.anugerahahmadfachrurochim.backendfitsense.services.WorkoutService;
 import com.anugerahahmadfachrurochim.backendfitsense.utils.LocaleSupport;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -28,6 +29,12 @@ public class WorkoutController {
     @GetMapping("/overview")
     public WorkoutOverview overview(HttpServletRequest request) {
         return service.overview(
+                auth.resolve(request).uid(), LocaleSupport.code(request));
+    }
+
+    @GetMapping("/sessions")
+    public Map<String, Object> sessions(HttpServletRequest request) {
+        return service.sessions(
                 auth.resolve(request).uid(), LocaleSupport.code(request));
     }
 

@@ -8,6 +8,7 @@ import com.anugerahahmadfachrurochim.backendfitsense.services.NutritionService;
 import com.anugerahahmadfachrurochim.backendfitsense.utils.LocaleSupport;
 import com.anugerahahmadfachrurochim.backendfitsense.http.AuthContextResolver;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.Map;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -35,6 +36,15 @@ public class NutritionController {
     public NutritionDiary index(
             HttpServletRequest request, @RequestParam(required = false) String date) {
         return service.index(auth.resolve(request).uid(), date);
+    }
+
+    @GetMapping("/history")
+    public Map<String, Object> history(
+            HttpServletRequest request,
+            @RequestParam(required = false) String from,
+            @RequestParam(required = false) String to,
+            @RequestParam(required = false) Integer limit) {
+        return service.history(auth.resolve(request).uid(), from, to, limit);
     }
 
     @PostMapping

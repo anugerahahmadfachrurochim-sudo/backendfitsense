@@ -13,6 +13,8 @@ import com.anugerahahmadfachrurochim.backendfitsense.localization.Messages;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -43,6 +45,18 @@ public class NutritionService {
     public NutritionDiary index(String uid, String date) {
         String day = date == null || date.isBlank() ? LocalDate.now().toString() : date;
         return repository.diary(uid, day);
+    }
+
+    /** Diary entries across a range for the history view. */
+    public Map<String, Object> history(
+            String uid, String from, String to, Integer limit) {
+        int resolvedLimit = limit == null ? 100 : Math.max(1, Math.min(limit, 500));
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put(
+                "items",
+                repository.history(
+                        uid, parseNullable(from), parseNullable(to), resolvedLimit));
+        return body;
     }
 
     public Object store(String uid, NutritionInput input, String idempotencyKey, String locale) {
@@ -97,11 +111,16 @@ public class NutritionService {
     }
 
     private OffsetDateTime parse(String value) {
-        if (value == null || value.isBlank()) return OffsetDateTime.now();
+        OffsetDateTime parsed = parseNullable(value);
+        return parsed == null ? OffsetDateTime.now() : parsed;
+    }
+
+    private OffsetDateTime parseNullable(String value) {
+        if (value == null || value.isBlank()) return null;
         try {
             return OffsetDateTime.parse(value);
         } catch (Exception exception) {
-            return OffsetDateTime.now();
+            return null;
         }
     }
 

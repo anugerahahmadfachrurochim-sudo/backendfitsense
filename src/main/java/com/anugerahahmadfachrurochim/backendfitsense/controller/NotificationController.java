@@ -30,7 +30,8 @@ public class NotificationController {
     public Map<String, Object> list(
             HttpServletRequest request,
             @RequestParam(defaultValue = "false") boolean unreadOnly) {
-        return service.list(auth.resolve(request).uid(), unreadOnly);
+        return service.list(
+                auth.resolve(request).uid(), unreadOnly, LocaleSupport.code(request));
     }
 
     @GetMapping("/{id}")

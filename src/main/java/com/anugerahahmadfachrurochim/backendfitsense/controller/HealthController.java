@@ -43,7 +43,8 @@ public class HealthController {
 
     @GetMapping("/summary")
     public HealthSummary summary(HttpServletRequest request) {
-        return service.summary(auth.resolve(request).uid());
+        return service.summary(
+                auth.resolve(request).uid(), LocaleSupport.code(request));
     }
 
     @GetMapping("/measurements")
@@ -71,7 +72,10 @@ public class HealthController {
     @GetMapping("/alerts")
     public Map<String, Object> alerts(HttpServletRequest request) {
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("items", service.alerts(auth.resolve(request).uid()));
+        body.put(
+                "items",
+                service.alerts(
+                        auth.resolve(request).uid(), LocaleSupport.code(request)));
         return body;
     }
 

@@ -20,23 +20,23 @@ public class NotificationService {
         this.messages = messages;
     }
 
-    public Map<String, Object> list(String uid, boolean unreadOnly) {
+    public Map<String, Object> list(String uid, boolean unreadOnly, String locale) {
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("items", repository.list(uid, unreadOnly));
+        body.put("items", repository.list(uid, unreadOnly, locale));
         body.put("unreadCount", repository.unreadCount(uid));
         return body;
     }
 
     public Notification detail(String uid, String id, String locale) {
         return repository
-                .find(uid, id)
+                .find(uid, id, locale)
                 .orElseThrow(() -> ApiException.notFound(
                         messages.get("not_found_notification", locale)));
     }
 
     public Notification markRead(String uid, String id, String locale) {
         return repository
-                .markRead(uid, id)
+                .markRead(uid, id, locale)
                 .orElseThrow(() -> ApiException.notFound(
                         messages.get("not_found_notification", locale)));
     }
@@ -47,19 +47,23 @@ public class NotificationService {
 
     public Notification delete(String uid, String id, String locale) {
         return repository
-                .delete(uid, id)
+                .delete(uid, id, locale)
                 .orElseThrow(() -> ApiException.notFound(
                         messages.get("not_found_notification", locale)));
     }
 
+    /** Stores both UI languages so the reader's locale decides the text. */
     public void createOnce(
             String id,
             String uid,
             String category,
             String title,
+            String titleEn,
             String body,
+            String bodyEn,
             String route,
             OffsetDateTime createdAt) {
-        repository.createOnce(id, uid, category, title, body, route, createdAt);
+        repository.createOnce(
+                id, uid, category, title, titleEn, body, bodyEn, route, createdAt);
     }
 }

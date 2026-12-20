@@ -43,6 +43,9 @@ public class InsightsService {
 
     /**
      * Generates deterministic rules for today and stores one row per locale.
+     *
+     * <p>Notifications are written with both UI languages so switching between
+     * Indonesian and English never leaves the inbox in the other language.
      */
     public void ensureRules(String uid, String locale) {
         OffsetDateTime now = OffsetDateTime.now();
@@ -53,6 +56,50 @@ public class InsightsService {
         Double heartRate = repository.heartRateAverage(uid, from);
         OffsetDateTime lastActivity = repository.lastActivity(uid);
 
+        String otherLocale = "id".equals(locale) ? "en" : "id";
+        List<RuleInsight> rules =
+                buildRules(activity, workouts, heartRate, lastActivity, day, locale);
+        List<RuleInsight> otherRules =
+                buildRules(activity, workouts, heartRate, lastActivity, day, otherLocale);
+        boolean english = "en".equals(locale);
+
+        for (int index = 0; index < rules.size(); index++) {
+            RuleInsight rule = rules.get(index);
+            repository.insert(
+                    rule.id(),
+                    uid,
+                    rule.category(),
+                    rule.priority(),
+                    rule.title(),
+                    rule.summary(),
+                    objectMapper.writeValueAsString(rule.evidence()),
+                    objectMapper.writeValueAsString(rule.actions()),
+                    text.disclaimer(locale),
+                    RULES_VERSION,
+                    now,
+                    locale);
+            RuleInsight counterpart =
+                    index < otherRules.size() ? otherRules.get(index) : rule;
+            notifications.createOnce(
+                    "insight-" + baseId(rule.id(), locale),
+                    uid,
+                    "insight",
+                    english ? counterpart.title() : rule.title(),
+                    english ? rule.title() : counterpart.title(),
+                    english ? counterpart.summary() : rule.summary(),
+                    english ? rule.summary() : counterpart.summary(),
+                    "insights",
+                    now);
+        }
+    }
+
+    private List<RuleInsight> buildRules(
+            InsightActivityStats activity,
+            int workouts,
+            Double heartRate,
+            OffsetDateTime lastActivity,
+            String day,
+            String locale) {
         List<RuleInsight> rules = new ArrayList<>();
 
         if (activity.minutes() < 90) {
@@ -119,7 +166,7 @@ public class InsightsService {
         }
 
         if (lastActivity != null) {
-            long idleHours = Math.max(0, Duration.between(lastActivity, now).toHours());
+            long idleHours = Math.max(0, Duration.between(lastActivity, OffsetDateTime.now()).toHours());
             if (idleHours >= 72) {
                 rules.add(new RuleInsight(
                         "rule-%s-come-back-%s".formatted(day, locale),
@@ -132,28 +179,12 @@ public class InsightsService {
             }
         }
 
-        for (RuleInsight rule : rules) {
-            repository.insert(
-                    rule.id(),
-                    uid,
-                    rule.category(),
-                    rule.priority(),
-                    rule.title(),
-                    rule.summary(),
-                    objectMapper.writeValueAsString(rule.evidence()),
-                    objectMapper.writeValueAsString(rule.actions()),
-                    text.disclaimer(locale),
-                    RULES_VERSION,
-                    now,
-                    locale);
-            notifications.createOnce(
-                    "insight-" + rule.id(),
-                    uid,
-                    "insight",
-                    rule.title(),
-                    rule.summary(),
-                    "insights",
-                    now);
-        }
+        return rules;
+    }
+
+    /** Rule ids end with the locale; the notification id must not. */
+    private static String baseId(String id, String locale) {
+        String suffix = "-" + locale;
+        return id.endsWith(suffix) ? id.substring(0, id.length() - suffix.length()) : id;
     }
 }

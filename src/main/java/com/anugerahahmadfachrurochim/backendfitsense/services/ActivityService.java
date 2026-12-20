@@ -122,4 +122,8 @@ public class ActivityService {
     private static boolean hasKey(String key) {
         return key != null && !key.isBlank();
     }
+
+    public void delete(String uid, String id) {
+        repository.delete(uid, id);
+    }
 }

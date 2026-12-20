@@ -25,7 +25,7 @@ public class HeartRateAlertService {
         this.notifications = notifications;
     }
 
-    public void maybeCreate(String uid, double value, OffsetDateTime detectedAt, String locale) {
+    public void maybeCreate(String uid, double value, OffsetDateTime detectedAt) {
         String severity;
         String titleKey;
         String messageKey;
@@ -53,24 +53,33 @@ public class HeartRateAlertService {
         }
 
         String alertId = UUID.randomUUID().toString();
-        String title = messages.get(titleKey, locale);
-        String message = messages.get(messageKey, locale);
+        // Store both UI languages; the reader's locale decides the text.
+        String titleId = messages.get(titleKey, "id");
+        String titleEn = messages.get(titleKey, "en");
+        String messageId = messages.get(messageKey, "id");
+        String messageEn = messages.get(messageKey, "en");
         alerts.insert(
                 alertId,
                 uid,
                 "heart_rate",
                 severity,
-                title,
-                message,
-                messages.get(actionKey, locale),
-                messages.get("hr_disclaimer", locale),
+                titleId,
+                titleEn,
+                messageId,
+                messageEn,
+                messages.get(actionKey, "id"),
+                messages.get(actionKey, "en"),
+                messages.get("hr_disclaimer", "id"),
+                messages.get("hr_disclaimer", "en"),
                 detectedAt);
         notifications.createOnce(
                 "alert-" + alertId,
                 uid,
                 "health",
-                title,
-                message,
+                titleId,
+                titleEn,
+                messageId,
+                messageEn,
                 "health",
                 detectedAt);
     }

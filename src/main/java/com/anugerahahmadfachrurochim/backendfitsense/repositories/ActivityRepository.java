@@ -77,4 +77,14 @@ public class ActivityRepository {
                 .param("averageHeartRate", averageHeartRate)
                 .update();
     }
+
+    public int delete(String uid, String id) {
+        return jdbc.sql("""
+                        DELETE FROM activities
+                        WHERE id::text = :id AND uid = :uid
+                        """)
+                .param("id", id)
+                .param("uid", uid)
+                .update();
+    }
 }

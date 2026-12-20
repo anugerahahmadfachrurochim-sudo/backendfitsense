@@ -63,7 +63,7 @@ public class HealthService {
         this.objectMapper = objectMapper;
     }
 
-    public HealthSummary summary(String uid) {
+    public HealthSummary summary(String uid, String locale) {
         HealthSummaryStats stats =
                 summaryRepository.stats(uid, LocalDate.now().toString());
         return new HealthSummary(
@@ -75,7 +75,7 @@ public class HealthService {
                 stats.readingsCount(),
                 "manual",
                 stats.lastMeasuredAt(),
-                alertRepository.list(uid, 10));
+                alertRepository.list(uid, 10, locale));
     }
 
     public MeasurementsResponse measurements(
@@ -89,8 +89,8 @@ public class HealthService {
                 resolvedLimit));
     }
 
-    public List<HealthAlert> alerts(String uid) {
-        return alertRepository.list(uid, 50);
+    public List<HealthAlert> alerts(String uid, String locale) {
+        return alertRepository.list(uid, 50, locale);
     }
 
     public Object createMeasurement(
@@ -126,7 +126,7 @@ public class HealthService {
             if (firstId.isEmpty()) firstId = id;
             measurementRepository.insert(id, uid, row, source, recordedAt);
             if (row.metric().startsWith("heart_rate")) {
-                heartRateAlerts.maybeCreate(uid, row.value(), recordedAt, locale);
+                heartRateAlerts.maybeCreate(uid, row.value(), recordedAt);
             }
         }
 

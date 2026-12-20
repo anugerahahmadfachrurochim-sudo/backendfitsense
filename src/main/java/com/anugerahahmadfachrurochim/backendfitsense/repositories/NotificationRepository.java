@@ -11,8 +11,15 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class NotificationRepository {
 
+    /**
+     * Localized projection: the reader's language picks the stored variant and
+     * falls back to the canonical column for rows written before both existed.
+     */
     private static final String COLUMNS = """
-            id, category, title, body, route, is_read, created_at, read_at
+            id, category,
+            CASE WHEN :locale = 'en' THEN COALESCE(title_en, title) ELSE title END AS title,
+            CASE WHEN :locale = 'en' THEN COALESCE(body_en, body) ELSE body END AS body,
+            route, is_read, created_at, read_at
             """;
 
     private final JdbcClient jdbc;
@@ -23,7 +30,7 @@ public class NotificationRepository {
         this.properties = properties;
     }
 
-    public List<Notification> list(String uid, boolean unreadOnly) {
+    public List<Notification> list(String uid, boolean unreadOnly, String locale) {
         String sql = """
                 SELECT %s
                 FROM notifications
@@ -31,13 +38,20 @@ public class NotificationRepository {
                 """.formatted(COLUMNS)
                 + (unreadOnly ? " AND is_read = FALSE" : "")
                 + " ORDER BY created_at DESC LIMIT " + properties.feedLimit();
-        return jdbc.sql(sql).param("uid", uid).query(this::map).list();
+        return jdbc.sql(sql)
+                .param("uid", uid)
+                .param("locale", locale)
+                .query(this::map)
+                .list();
     }
 
-    public Optional<Notification> find(String uid, String id) {
-        return jdbc.sql("SELECT " + COLUMNS + " FROM notifications WHERE uid = :uid AND id = :id")
+    public Optional<Notification> find(String uid, String id, String locale) {
+        return jdbc.sql(
+                        "SELECT " + COLUMNS
+                                + " FROM notifications WHERE uid = :uid AND id = :id")
                 .param("uid", uid)
                 .param("id", id)
+                .param("locale", locale)
                 .query(this::map)
                 .optional();
     }
@@ -51,7 +65,7 @@ public class NotificationRepository {
                 .single();
     }
 
-    public Optional<Notification> markRead(String uid, String id) {
+    public Optional<Notification> markRead(String uid, String id, String locale) {
         return jdbc.sql("""
                 UPDATE notifications
                 SET is_read = TRUE, read_at = COALESCE(read_at, NOW())
@@ -60,6 +74,7 @@ public class NotificationRepository {
                 """.formatted(COLUMNS))
                 .param("uid", uid)
                 .param("id", id)
+                .param("locale", locale)
                 .query(this::map)
                 .optional();
     }
@@ -74,7 +89,7 @@ public class NotificationRepository {
                 .update();
     }
 
-    public Optional<Notification> delete(String uid, String id) {
+    public Optional<Notification> delete(String uid, String id, String locale) {
         return jdbc.sql("""
                 DELETE FROM notifications
                 WHERE uid = :uid AND id = :id
@@ -82,6 +97,7 @@ public class NotificationRepository {
                 """.formatted(COLUMNS))
                 .param("uid", uid)
                 .param("id", id)
+                .param("locale", locale)
                 .query(this::map)
                 .optional();
     }
@@ -92,19 +108,26 @@ public class NotificationRepository {
             String uid,
             String category,
             String title,
+            String titleEn,
             String body,
+            String bodyEn,
             String route,
             OffsetDateTime createdAt) {
         jdbc.sql("""
-                INSERT INTO notifications (id, uid, category, title, body, route, created_at)
-                VALUES (:id, :uid, :category, :title, :body, :route, :createdAt)
+                INSERT INTO notifications (
+                    id, uid, category, title, title_en, body, body_en, route, created_at
+                ) VALUES (
+                    :id, :uid, :category, :title, :titleEn, :body, :bodyEn, :route, :createdAt
+                )
                 ON CONFLICT (id) DO NOTHING
                 """)
                 .param("id", id)
                 .param("uid", uid)
                 .param("category", category)
                 .param("title", title)
+                .param("titleEn", titleEn)
                 .param("body", body)
+                .param("bodyEn", bodyEn)
                 .param("route", route)
                 .param("createdAt", createdAt)
                 .update();

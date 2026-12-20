@@ -17,10 +17,24 @@ public class HealthAlertRepository {
         this.jdbc = jdbc;
     }
 
-    public List<HealthAlert> list(String uid, int limit) {
+    /**
+     * Localized projection: the reader's language picks the stored variant and
+     * falls back to the canonical column for rows written before both existed.
+     */
+    public List<HealthAlert> list(String uid, int limit, String locale) {
         return jdbc.sql("""
-                        SELECT id, category, severity, title, message, recommended_action,
-                               disclaimer, detected_at
+                        SELECT id, category, severity,
+                               CASE WHEN :locale = 'en'
+                                   THEN COALESCE(title_en, title) ELSE title END AS title,
+                               CASE WHEN :locale = 'en'
+                                   THEN COALESCE(message_en, message) ELSE message END AS message,
+                               CASE WHEN :locale = 'en'
+                                   THEN COALESCE(recommended_action_en, recommended_action)
+                                   ELSE recommended_action END AS recommended_action,
+                               CASE WHEN :locale = 'en'
+                                   THEN COALESCE(disclaimer_en, disclaimer)
+                                   ELSE disclaimer END AS disclaimer,
+                               detected_at
                         FROM health_alerts
                         WHERE uid = :uid
                         ORDER BY detected_at DESC
@@ -28,6 +42,7 @@ public class HealthAlertRepository {
                         """)
                 .param("uid", uid)
                 .param("limit", limit)
+                .param("locale", locale)
                 .query((rs, rowNum) -> {
                     OffsetDateTime detectedAt =
                             rs.getObject("detected_at", OffsetDateTime.class);
@@ -50,17 +65,25 @@ public class HealthAlertRepository {
             String category,
             String severity,
             String title,
+            String titleEn,
             String message,
+            String messageEn,
             String action,
+            String actionEn,
             String disclaimer,
+            String disclaimerEn,
             OffsetDateTime detectedAt) {
         jdbc.sql("""
                         INSERT INTO health_alerts (
-                            id, uid, category, severity, title, message, recommended_action,
-                            disclaimer, detected_at
+                            id, uid, category, severity,
+                            title, title_en, message, message_en,
+                            recommended_action, recommended_action_en,
+                            disclaimer, disclaimer_en, detected_at
                         ) VALUES (
-                            :id, :uid, :category, :severity, :title, :message, :action,
-                            :disclaimer, :detectedAt
+                            :id, :uid, :category, :severity,
+                            :title, :titleEn, :message, :messageEn,
+                            :action, :actionEn,
+                            :disclaimer, :disclaimerEn, :detectedAt
                         )
                         """)
                 .param("id", id)
@@ -68,9 +91,13 @@ public class HealthAlertRepository {
                 .param("category", category)
                 .param("severity", severity)
                 .param("title", title)
+                .param("titleEn", titleEn)
                 .param("message", message)
+                .param("messageEn", messageEn)
                 .param("action", action)
+                .param("actionEn", actionEn)
                 .param("disclaimer", disclaimer)
+                .param("disclaimerEn", disclaimerEn)
                 .param("detectedAt", detectedAt)
                 .update();
     }

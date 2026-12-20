@@ -4,6 +4,8 @@ import com.anugerahahmadfachrurochim.backendfitsense.models.HealthSummary;
 import com.anugerahahmadfachrurochim.backendfitsense.models.MeasurementInput;
 import com.anugerahahmadfachrurochim.backendfitsense.models.MeasurementsResponse;
 import com.anugerahahmadfachrurochim.backendfitsense.services.HealthService;
+import com.anugerahahmadfachrurochim.backendfitsense.services.MlClient;
+import com.anugerahahmadfachrurochim.backendfitsense.services.ObservationAssembler;
 import com.anugerahahmadfachrurochim.backendfitsense.utils.LocaleSupport;
 import com.anugerahahmadfachrurochim.backendfitsense.http.AuthContextResolver;
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,10 +27,18 @@ public class HealthController {
 
     private final HealthService service;
     private final AuthContextResolver auth;
+    private final MlClient mlClient;
+    private final ObservationAssembler observations;
 
-    public HealthController(HealthService service, AuthContextResolver auth) {
+    public HealthController(
+            HealthService service,
+            AuthContextResolver auth,
+            MlClient mlClient,
+            ObservationAssembler observations) {
         this.service = service;
         this.auth = auth;
+        this.mlClient = mlClient;
+        this.observations = observations;
     }
 
     @GetMapping("/summary")
@@ -63,5 +73,17 @@ public class HealthController {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("items", service.alerts(auth.resolve(request).uid()));
         return body;
+    }
+
+    /**
+     * ML screening report built from the user's stored health data. Returns
+     * the full intelligence envelope so the client keeps status, confidence,
+     * data quality, and safety flags next to the report.
+     */
+    @GetMapping("/assessment")
+    public Map<String, Object> assessment(HttpServletRequest request) {
+        return mlClient.analyze(
+                observations.observation(auth.resolve(request).uid()),
+                LocaleSupport.code(request));
     }
 }

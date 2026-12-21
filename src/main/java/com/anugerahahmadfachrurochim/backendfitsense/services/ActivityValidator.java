@@ -15,7 +15,9 @@ public class ActivityValidator {
 
     private static final List<String> KINDS = List.of(
             "walking", "outdoor_walking", "jogging", "running", "outdoor_running",
-            "cycling", "fitness", "gym", "swimming", "strength", "yoga",
+            "nordic_walking", "hiking", "cycling", "road_cycling", "mountain_biking",
+            "indoor_walking", "indoor_running", "elliptical", "stair_stepper",
+            "fitness", "gym", "home_workout", "swimming", "strength", "yoga",
             "workout", "other");
 
     public FieldError validate(ActivityPayload payload) {

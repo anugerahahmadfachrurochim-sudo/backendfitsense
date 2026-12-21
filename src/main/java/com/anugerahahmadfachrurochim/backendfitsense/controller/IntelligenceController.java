@@ -97,8 +97,10 @@ public class IntelligenceController {
         }
         String normalized = value.trim().toLowerCase();
         normalized = switch (normalized) {
-            case "outdoor_running" -> "running";
-            case "outdoor_walking" -> "walking";
+            case "outdoor_running", "indoor_running" -> "running";
+            case "outdoor_walking", "nordic_walking", "hiking", "indoor_walking" -> "walking";
+            case "road_cycling", "mountain_biking" -> "cycling";
+            case "elliptical", "stair_stepper" -> "fitness";
             case "workout" -> "gym";
             default -> normalized;
         };

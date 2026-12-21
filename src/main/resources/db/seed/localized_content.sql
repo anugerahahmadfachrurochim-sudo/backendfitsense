@@ -293,8 +293,8 @@ UPDATE
     SET page = EXCLUDED.page, section = EXCLUDED.section, content_type = EXCLUDED.content_type, title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, body = EXCLUDED.body, points = EXCLUDED.points, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
-VALUES ('settings-content-id-account.email', 'account.email', 'account', 'profile', 'item', 'id', 'Email akun',
-        'Email dari penyedia login digunakan sebagai identitas akun FitSense.',
+VALUES ('settings-content-id-account.email', 'account.email', 'account', 'profile', 'item', 'id', 'Akun Google',
+        'Akun Google yang dipakai untuk masuk ke FitSense.',
         'Email ditampilkan sebagai informasi akun dan tidak dapat diubah dari formulir profil biasa. Jika alamat email atau akses Google bermasalah, gunakan pusat bantuan agar proses pemulihan dapat diverifikasi dengan aman.',
         '[{"body": "Jangan bagikan token, kode verifikasi, atau kata sandi kepada siapa pun.", "title": "Privasi"}, {"body": "Hubungi dukungan dari alamat email yang masih dapat kamu akses dan jelaskan masalahnya.", "title": "Akses hilang"}]',
         30, 'settings-v1', true, '2026-12-14 01:45:35.384411+07',
@@ -303,8 +303,8 @@ UPDATE
     SET page = EXCLUDED.page, section = EXCLUDED.section, content_type = EXCLUDED.content_type, title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, body = EXCLUDED.body, points = EXCLUDED.points, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
-VALUES ('settings-content-en-account.email', 'account.email', 'account', 'profile', 'item', 'en', 'Account email',
-        'Your identity provider email is used as your FitSense account identity.',
+VALUES ('settings-content-en-account.email', 'account.email', 'account', 'profile', 'item', 'en', 'Google account',
+        'The Google account used to sign in to FitSense.',
         'The email is displayed as account information and cannot be changed from the regular profile form. If your Google access or email is affected, use the help center so recovery can be handled safely.',
         '[{"body": "Never share tokens, verification codes, or passwords.", "title": "Privacy"}, {"body": "Contact support from an email address you can still access and explain the problem.", "title": "Lost access"}]',
         30, 'settings-v1', true, '2026-12-14 01:45:35.384411+07',

@@ -23,6 +23,7 @@ public class MlClient {
             };
 
     private final RestClient restClient;
+    private final String apiKey;
 
     public MlClient(MlProperties properties) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
@@ -33,17 +34,22 @@ public class MlClient {
                 .baseUrl(properties.baseUrl())
                 .requestFactory(factory)
                 .build();
+        this.apiKey = properties.apiKey();
     }
 
     public Map<String, Object> analyze(Map<String, Object> observation, String locale) {
         try {
-            Map<String, Object> response = restClient
+            RestClient.RequestBodySpec request = restClient
                     .post()
                     .uri(uriBuilder -> uriBuilder
                             .path("/analyze")
                             .queryParam("locale", locale)
                             .build())
-                    .contentType(MediaType.APPLICATION_JSON)
+                    .contentType(MediaType.APPLICATION_JSON);
+            if (apiKey != null && !apiKey.isBlank()) {
+                request.header("x-api-key", apiKey);
+            }
+            Map<String, Object> response = request
                     .body(observation)
                     .retrieve()
                     .body(MAP_TYPE);

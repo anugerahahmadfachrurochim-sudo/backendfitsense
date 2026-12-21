@@ -43,20 +43,25 @@ dan biarkan `AUTH_SKIP_VERIFICATION=false`.
   Seed berjalan otomatis setelah Flyway dan bersifat idempotent (upsert).
   Matikan dengan `SEED_DATABASE=false`.
 
-## Endpoint yang sudah diporting
+## Endpoint utama
 
 - `GET /health`, `GET /version`
 - `GET /api/content/settings`, `GET /api/content/text`
 - `GET /api/users/me`, `PUT /api/users/me`
-- `GET /api/goals`, `PUT /api/goals`
+- `GET /api/goals`, `PUT /api/goals`, `GET /api/goals/history`
 - `GET /api/home`
-- `GET /api/nutrition`, `POST /api/nutrition`
+- `GET /api/nutrition`, `POST /api/nutrition`, `GET /api/nutrition/history`
 - `GET /api/body-metrics`, `POST /api/body-metrics`
 - `GET /api/health/summary`, `GET/POST /api/health/measurements`,
-  `GET /api/health/alerts`
+  `GET /api/health/alerts`, `GET /api/health/assessment`
 - `GET /api/health/symptoms/catalog`, `POST /api/health/symptoms/check`,
   `GET /api/health/symptoms/history`
-- `POST /api/intelligence/analyze` (diteruskan ke ML service)
+- `POST /api/intelligence/analyze`, `GET /api/intelligence/health/screening`,
+  `POST /api/intelligence/activity/predict` (diteruskan ke ML service)
+- `GET /api/workouts/overview?category=`, `POST /api/workouts/sessions`,
+  `GET /api/workouts/sessions`
+- `GET /api/progress/overview?weeks=`
+- `GET /api/gym/overview`, `GET /api/fitness/overview`
+- `GET /api/notifications`, `GET/PUT/DELETE /api/notifications/{id}`
 
-Sisa porting: health assessment, activity, workout, progress, insights,
-integrations, dan Web/Inertia frontend.
+Frontend Web/Inertia lama tidak diporting; API ini dipakai aplikasi mobile.

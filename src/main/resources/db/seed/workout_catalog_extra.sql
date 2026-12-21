@@ -875,3 +875,222 @@ ON CONFLICT (id) DO UPDATE SET
     equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
     tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
     steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_plans (id, title, description, duration_minutes, level, is_featured, created_at, title_en, description_en, category, focus, focus_en)
+VALUES ('plan-gym-arms', 'Gym - Lengan', 'Bisep, trisep, dan dada atas untuk lengan yang kuat.', 35, 'intermediate', FALSE, NOW(), 'Gym - Arms', 'Biceps, triceps, and upper chest for stronger arms.', 'gym', 'Bisep, trisep', 'Biceps, triceps')
+ON CONFLICT (id) DO UPDATE SET
+    title = EXCLUDED.title, description = EXCLUDED.description,
+    duration_minutes = EXCLUDED.duration_minutes, level = EXCLUDED.level,
+    is_featured = EXCLUDED.is_featured, title_en = EXCLUDED.title_en,
+    description_en = EXCLUDED.description_en, category = EXCLUDED.category,
+    focus = EXCLUDED.focus, focus_en = EXCLUDED.focus_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-gym-arms-bicep-curl', 'plan-gym-arms', 'Bicep Curl', 'Pegang dumbbell, tekuk siku mengangkat beban, lalu turunkan tanpa mengayun.', 4, 12, NULL, 60, 1, 'Bicep Curl', 'Hold dumbbells, curl at the elbow, then lower without swinging.', 'strength', 'Bisep', 'Biceps', 'Dumbbell', 'Dumbbell', 'beginner', 'Siku tetap di samping dan gerakan lambat.', 'Keep elbows at your sides and move slowly.', 4.0, '1. Pegang dumbbell, tekuk siku mengangkat beban, lalu turunkan tanpa mengayun.
+2. Siku tetap di samping dan gerakan lambat.', '1. Hold dumbbells, curl at the elbow, then lower without swinging.
+2. Keep elbows at your sides and move slowly.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-gym-arms-triceps-pushdown', 'plan-gym-arms', 'Triceps Pushdown', 'Pegang handle kabel, dorong ke bawah sampai lengan lurus, kembali perlahan.', 4, 12, NULL, 60, 2, 'Triceps Pushdown', 'Hold the cable handle, push down until the arms are straight, then return slowly.', 'strength', 'Trisep', 'Triceps', 'Kabel', 'Cable', 'beginner', 'Siku menempel di samping tubuh dan tidak bergerak.', 'Keep the elbows pinned to your sides.', 4.5, '1. Pegang handle kabel, dorong ke bawah sampai lengan lurus, kembali perlahan.
+2. Siku menempel di samping tubuh dan tidak bergerak.', '1. Hold the cable handle, push down until the arms are straight, then return slowly.
+2. Keep the elbows pinned to your sides.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-gym-arms-triceps-dip', 'plan-gym-arms', 'Triceps Dip', 'Pegang bangku, turunkan badan dengan siku ke belakang, lalu dorong naik.', 3, 10, NULL, 60, 3, 'Triceps Dip', 'Grip a bench, lower your body with elbows pointing back, then press up.', 'strength', 'Trisep', 'Triceps', 'Berat badan', 'Bodyweight', 'intermediate', 'Jangan turun terlalu dalam bila bahu terasa nyeri.', 'Do not go too deep if the shoulders hurt.', 5.0, '1. Pegang bangku, turunkan badan dengan siku ke belakang, lalu dorong naik.
+2. Jangan turun terlalu dalam bila bahu terasa nyeri.', '1. Grip a bench, lower your body with elbows pointing back, then press up.
+2. Do not go too deep if the shoulders hurt.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-gym-arms-pushup', 'plan-gym-arms', 'Push Up', 'Tangan selebar bahu, tubuh lurus, turunkan dada lalu dorong kembali.', 3, 12, NULL, 45, 4, 'Push Up', 'Hands shoulder-width, body straight, lower the chest then press back up.', 'strength', 'Dada, trisep', 'Chest, triceps', 'Berat badan', 'Bodyweight', 'beginner', 'Lutut boleh menyentuh lantai bila belum kuat.', 'Knees may touch the floor if needed.', 8.0, '1. Tangan selebar bahu, tubuh lurus, turunkan dada lalu dorong kembali.
+2. Lutut boleh menyentuh lantai bila belum kuat.', '1. Hands shoulder-width, body straight, lower the chest then press back up.
+2. Knees may touch the floor if needed.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_plans (id, title, description, duration_minutes, level, is_featured, created_at, title_en, description_en, category, focus, focus_en)
+VALUES ('plan-fitness-circuit', 'Fitness - Sirkuit', 'Sirkuit kekuatan dan kardio tanpa alat.', 25, 'intermediate', FALSE, NOW(), 'Fitness - Circuit', 'A strength and cardio circuit without equipment.', 'fitness', 'Kekuatan dan kardio', 'Strength and cardio')
+ON CONFLICT (id) DO UPDATE SET
+    title = EXCLUDED.title, description = EXCLUDED.description,
+    duration_minutes = EXCLUDED.duration_minutes, level = EXCLUDED.level,
+    is_featured = EXCLUDED.is_featured, title_en = EXCLUDED.title_en,
+    description_en = EXCLUDED.description_en, category = EXCLUDED.category,
+    focus = EXCLUDED.focus, focus_en = EXCLUDED.focus_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-fitness-circuit-pushup', 'plan-fitness-circuit', 'Push Up', 'Tangan selebar bahu, tubuh lurus, turunkan dada lalu dorong kembali.', 3, 12, NULL, 30, 1, 'Push Up', 'Hands shoulder-width, body straight, lower the chest then press back up.', 'strength', 'Dada, trisep', 'Chest, triceps', 'Berat badan', 'Bodyweight', 'beginner', 'Lutut boleh menyentuh lantai bila belum kuat.', 'Knees may touch the floor if needed.', 8.0, '1. Tangan selebar bahu, tubuh lurus, turunkan dada lalu dorong kembali.
+2. Lutut boleh menyentuh lantai bila belum kuat.', '1. Hands shoulder-width, body straight, lower the chest then press back up.
+2. Knees may touch the floor if needed.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-fitness-circuit-air-squat', 'plan-fitness-circuit', 'Squat Berat Badan', 'Berdiri selebar bahu, duduk ke bawah lalu berdiri dengan dada tegak.', 3, 15, NULL, 30, 2, 'Air Squat', 'Stand shoulder-width, sit down and stand up with your chest up.', 'strength', 'Paha depan, bokong', 'Quads, glutes', 'Berat badan', 'Bodyweight', 'beginner', 'Lutut mengikuti arah ujung kaki.', 'Knees follow the toes.', 5.0, '1. Berdiri selebar bahu, duduk ke bawah lalu berdiri dengan dada tegak.
+2. Lutut mengikuti arah ujung kaki.', '1. Stand shoulder-width, sit down and stand up with your chest up.
+2. Knees follow the toes.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-fitness-circuit-plank', 'plan-fitness-circuit', 'Plank', 'Topang siku dan ujung kaki, tubuh lurus, tahan posisi.', 3, 1, 30, 30, 3, 'Plank', 'Support on the elbows and toes, body straight, and hold.', 'core', 'Inti tubuh', 'Core', 'Berat badan', 'Bodyweight', 'beginner', 'Kencangkan perut dan jangan menurunkan pinggul.', 'Brace the abs and do not let the hips sag.', 3.8, '1. Topang siku dan ujung kaki, tubuh lurus, tahan posisi.
+2. Kencangkan perut dan jangan menurunkan pinggul.', '1. Support on the elbows and toes, body straight, and hold.
+2. Brace the abs and do not let the hips sag.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-fitness-circuit-mountain-climber', 'plan-fitness-circuit', 'Mountain Climber', 'Posisi plank, tarik lutut bergantian ke dada dengan cepat.', 3, 1, 30, 30, 4, 'Mountain Climber', 'From a plank, drive the knees to the chest alternately and quickly.', 'hiit', 'Inti tubuh, kardiovaskular', 'Core, cardiovascular', 'Berat badan', 'Bodyweight', 'intermediate', 'Punggung rata dan pinggul rendah.', 'Keep the back flat and hips low.', 8.0, '1. Posisi plank, tarik lutut bergantian ke dada dengan cepat.
+2. Punggung rata dan pinggul rendah.', '1. From a plank, drive the knees to the chest alternately and quickly.
+2. Keep the back flat and hips low.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_plans (id, title, description, duration_minutes, level, is_featured, created_at, title_en, description_en, category, focus, focus_en)
+VALUES ('plan-workout-morning', 'Workout - Pagi', 'Sesi ringan untuk membangunkan tubuh.', 15, 'beginner', FALSE, NOW(), 'Workout - Morning', 'A light session to wake the body up.', 'workout', 'Seluruh tubuh', 'Full body')
+ON CONFLICT (id) DO UPDATE SET
+    title = EXCLUDED.title, description = EXCLUDED.description,
+    duration_minutes = EXCLUDED.duration_minutes, level = EXCLUDED.level,
+    is_featured = EXCLUDED.is_featured, title_en = EXCLUDED.title_en,
+    description_en = EXCLUDED.description_en, category = EXCLUDED.category,
+    focus = EXCLUDED.focus, focus_en = EXCLUDED.focus_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-workout-morning-jumping-jack', 'plan-workout-morning', 'Jumping Jack', 'Lompat sambil membuka kaki dan mengangkat tangan, lalu kembali.', 3, 1, 30, 20, 1, 'Jumping Jack', 'Jump the feet out while raising the arms, then return.', 'cardio', 'Kardiovaskular', 'Cardiovascular', 'Berat badan', 'Bodyweight', 'beginner', 'Gerakan ringan dan mendarat di ujung kaki.', 'Stay light and land on the balls of your feet.', 8.0, '1. Lompat sambil membuka kaki dan mengangkat tangan, lalu kembali.
+2. Gerakan ringan dan mendarat di ujung kaki.', '1. Jump the feet out while raising the arms, then return.
+2. Stay light and land on the balls of your feet.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-workout-morning-air-squat', 'plan-workout-morning', 'Squat Berat Badan', 'Berdiri selebar bahu, duduk ke bawah lalu berdiri dengan dada tegak.', 3, 15, NULL, 30, 2, 'Air Squat', 'Stand shoulder-width, sit down and stand up with your chest up.', 'strength', 'Paha depan, bokong', 'Quads, glutes', 'Berat badan', 'Bodyweight', 'beginner', 'Lutut mengikuti arah ujung kaki.', 'Knees follow the toes.', 5.0, '1. Berdiri selebar bahu, duduk ke bawah lalu berdiri dengan dada tegak.
+2. Lutut mengikuti arah ujung kaki.', '1. Stand shoulder-width, sit down and stand up with your chest up.
+2. Knees follow the toes.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-workout-morning-pushup', 'plan-workout-morning', 'Push Up', 'Tangan selebar bahu, tubuh lurus, turunkan dada lalu dorong kembali.', 3, 10, NULL, 30, 3, 'Push Up', 'Hands shoulder-width, body straight, lower the chest then press back up.', 'strength', 'Dada, trisep', 'Chest, triceps', 'Berat badan', 'Bodyweight', 'beginner', 'Lutut boleh menyentuh lantai bila belum kuat.', 'Knees may touch the floor if needed.', 8.0, '1. Tangan selebar bahu, tubuh lurus, turunkan dada lalu dorong kembali.
+2. Lutut boleh menyentuh lantai bila belum kuat.', '1. Hands shoulder-width, body straight, lower the chest then press back up.
+2. Knees may touch the floor if needed.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
+
+INSERT INTO public.workout_exercises (id, plan_id, name, instructions, sets, repetitions, duration_seconds, rest_seconds, sort_order, name_en, instructions_en, category, primary_muscles, primary_muscles_en, equipment, equipment_en, difficulty, tips, tips_en, met_value, steps, steps_en)
+VALUES ('ex-cat-workout-morning-plank', 'plan-workout-morning', 'Plank', 'Topang siku dan ujung kaki, tubuh lurus, tahan posisi.', 3, 1, 30, 30, 4, 'Plank', 'Support on the elbows and toes, body straight, and hold.', 'core', 'Inti tubuh', 'Core', 'Berat badan', 'Bodyweight', 'beginner', 'Kencangkan perut dan jangan menurunkan pinggul.', 'Brace the abs and do not let the hips sag.', 3.8, '1. Topang siku dan ujung kaki, tubuh lurus, tahan posisi.
+2. Kencangkan perut dan jangan menurunkan pinggul.', '1. Support on the elbows and toes, body straight, and hold.
+2. Brace the abs and do not let the hips sag.')
+ON CONFLICT (id) DO UPDATE SET
+    plan_id = EXCLUDED.plan_id, name = EXCLUDED.name,
+    instructions = EXCLUDED.instructions, sets = EXCLUDED.sets,
+    repetitions = EXCLUDED.repetitions, duration_seconds = EXCLUDED.duration_seconds,
+    rest_seconds = EXCLUDED.rest_seconds, sort_order = EXCLUDED.sort_order,
+    name_en = EXCLUDED.name_en, instructions_en = EXCLUDED.instructions_en,
+    category = EXCLUDED.category, primary_muscles = EXCLUDED.primary_muscles,
+    primary_muscles_en = EXCLUDED.primary_muscles_en, equipment = EXCLUDED.equipment,
+    equipment_en = EXCLUDED.equipment_en, difficulty = EXCLUDED.difficulty,
+    tips = EXCLUDED.tips, tips_en = EXCLUDED.tips_en, met_value = EXCLUDED.met_value,
+    steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;

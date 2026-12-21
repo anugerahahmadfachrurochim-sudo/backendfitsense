@@ -72,7 +72,12 @@ public class WorkoutService {
         User user = users.findById(uid).orElse(null);
         Double heightCm = user == null ? null : user.heightCm();
         Double weightKg = user == null ? null : user.weightKg();
-        BodyProfile bodyProfile = BodyProfile.of(heightCm, weightKg);
+        BodyProfile bodyProfile = BodyProfile.of(
+                heightCm,
+                weightKg,
+                user == null ? null : BodyProfile.ageOf(user.birthDate()),
+                user == null ? null : BodyProfile.sexOf(user.gender()),
+                user == null ? null : user.activityLevel());
 
         List<WorkoutPlan> plans = new ArrayList<>();
         for (var plan : planRows) {

@@ -62,7 +62,16 @@ public class WorkoutService {
                         exercise.sets(),
                         exercise.repetitions(),
                         exercise.durationSeconds(),
-                        exercise.restSeconds()));
+                        exercise.restSeconds(),
+                        exercise.category(),
+                        localized(
+                                exercise.primaryMuscles(),
+                                exercise.primaryMusclesEn(),
+                                locale),
+                        localized(exercise.equipment(), exercise.equipmentEn(), locale),
+                        exercise.difficulty(),
+                        localized(exercise.tips(), exercise.tipsEn(), locale),
+                        exercise.metValue()));
             }
             plans.add(new WorkoutPlan(
                     plan.id(),
@@ -71,6 +80,8 @@ public class WorkoutService {
                     plan.durationMinutes(),
                     plan.level(),
                     plan.isFeatured(),
+                    plan.category(),
+                    localized(plan.focus(), plan.focusEn(), locale),
                     exercises));
         }
         if (plans.isEmpty()) {

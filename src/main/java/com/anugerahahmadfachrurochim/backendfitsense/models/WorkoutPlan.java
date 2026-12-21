@@ -12,5 +12,7 @@ public record WorkoutPlan(
         int durationMinutes,
         String level,
         boolean isFeatured,
+        String category,
+        String focus,
         List<WorkoutExercise> exercises) {
 }

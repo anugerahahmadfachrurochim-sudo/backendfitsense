@@ -11,5 +11,8 @@ public record WorkoutPlanRow(
         String descriptionEn,
         int durationMinutes,
         String level,
-        boolean isFeatured) {
+        boolean isFeatured,
+        String category,
+        String focus,
+        String focusEn) {
 }

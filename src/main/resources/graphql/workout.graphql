@@ -6,6 +6,12 @@ type WorkoutExercise {
     repetitions: Int!
     durationSeconds: Int
     restSeconds: Int!
+    category: String
+    primaryMuscles: String
+    equipment: String
+    difficulty: String
+    tips: String
+    metValue: Float
 }
 
 type WorkoutPlan {
@@ -15,6 +21,8 @@ type WorkoutPlan {
     durationMinutes: Int!
     level: String!
     isFeatured: Boolean!
+    category: String
+    focus: String
     exercises: [WorkoutExercise!]!
 }
 
@@ -29,6 +37,17 @@ type WorkoutSessionResult {
     id: ID!
 }
 
+type WorkoutSessionRecord {
+    id: ID!
+    planId: String
+    planTitle: String
+    startedAt: String
+    completedAt: String
+    durationMinutes: Int!
+    caloriesBurned: Float!
+    notes: String
+}
+
 input SaveWorkoutSessionInput {
     planId: String!
     startedAt: String
@@ -40,6 +59,7 @@ input SaveWorkoutSessionInput {
 
 extend type Query {
     workoutOverview: WorkoutOverview!
+    workoutSessions: [WorkoutSessionRecord!]!
 }
 
 extend type Mutation {

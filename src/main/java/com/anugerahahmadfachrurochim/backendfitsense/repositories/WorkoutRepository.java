@@ -34,9 +34,9 @@ public class WorkoutRepository {
     public List<WorkoutPlanRow> plans() {
         return jdbc.sql("""
                         SELECT id, title, title_en, description, description_en, duration_minutes,
-                               level, is_featured
+                               level, is_featured, category, focus, focus_en
                         FROM workout_plans
-                        ORDER BY is_featured DESC, title ASC
+                        ORDER BY is_featured DESC, category ASC, title ASC
                         LIMIT 50
                         """)
                 .query((rs, rowNum) -> new WorkoutPlanRow(
@@ -47,14 +47,19 @@ public class WorkoutRepository {
                         rs.getString("description_en"),
                         rs.getInt("duration_minutes"),
                         rs.getString("level"),
-                        rs.getBoolean("is_featured")))
+                        rs.getBoolean("is_featured"),
+                        rs.getString("category"),
+                        rs.getString("focus"),
+                        rs.getString("focus_en")))
                 .list();
     }
 
     public List<WorkoutExerciseRow> exercises(String planId) {
         return jdbc.sql("""
                         SELECT id, name, name_en, instructions, instructions_en, sets, repetitions,
-                               duration_seconds, rest_seconds
+                               duration_seconds, rest_seconds, category, primary_muscles,
+                               primary_muscles_en, equipment, equipment_en, difficulty, tips,
+                               tips_en, met_value
                         FROM workout_exercises
                         WHERE plan_id = :planId
                         ORDER BY sort_order ASC, id ASC
@@ -71,7 +76,18 @@ public class WorkoutRepository {
                         rs.getObject("duration_seconds") == null
                                 ? null
                                 : rs.getInt("duration_seconds"),
-                        rs.getInt("rest_seconds")))
+                        rs.getInt("rest_seconds"),
+                        rs.getString("category"),
+                        rs.getString("primary_muscles"),
+                        rs.getString("primary_muscles_en"),
+                        rs.getString("equipment"),
+                        rs.getString("equipment_en"),
+                        rs.getString("difficulty"),
+                        rs.getString("tips"),
+                        rs.getString("tips_en"),
+                        rs.getObject("met_value") == null
+                                ? null
+                                : rs.getDouble("met_value")))
                 .list();
     }
 

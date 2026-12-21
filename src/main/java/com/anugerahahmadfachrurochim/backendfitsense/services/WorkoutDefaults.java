@@ -24,6 +24,8 @@ public class WorkoutDefaults {
                 25,
                 "beginner",
                 true,
+                "home",
+                english ? "Beginner full body" : "Seluruh tubuh pemula",
                 List.of(
                         new WorkoutExercise(
                                 "ex-squat",
@@ -34,7 +36,15 @@ public class WorkoutDefaults {
                                 3,
                                 12,
                                 null,
-                                60),
+                                60,
+                                "strength",
+                                english ? "Quads, glutes" : "Paha depan, bokong",
+                                english ? "Bodyweight" : "Berat badan",
+                                "beginner",
+                                english
+                                        ? "Keep the knees over the toes."
+                                        : "Lutut mengikuti arah ujung kaki.",
+                                5.0),
                         new WorkoutExercise(
                                 "ex-pushup",
                                 "Push Up",
@@ -44,7 +54,15 @@ public class WorkoutDefaults {
                                 3,
                                 10,
                                 null,
-                                60),
+                                60,
+                                "strength",
+                                english ? "Chest, triceps" : "Dada, trisep",
+                                english ? "Bodyweight" : "Berat badan",
+                                "beginner",
+                                english
+                                        ? "Keep the body in one straight line."
+                                        : "Jaga tubuh dalam satu garis lurus.",
+                                8.0),
                         new WorkoutExercise(
                                 "ex-plank",
                                 "Plank",
@@ -52,7 +70,15 @@ public class WorkoutDefaults {
                                 3,
                                 1,
                                 30,
-                                45)));
+                                45,
+                                "core",
+                                english ? "Core" : "Inti tubuh",
+                                english ? "Bodyweight" : "Berat badan",
+                                "beginner",
+                                english
+                                        ? "Brace the abs and do not let the hips sag."
+                                        : "Kencangkan perut dan jangan menurunkan pinggul.",
+                                3.8)));
         WorkoutPlan cardio = new WorkoutPlan(
                 "plan-cardio-light",
                 english ? "Light Cardio" : "Kardio Ringan",
@@ -62,6 +88,8 @@ public class WorkoutDefaults {
                 20,
                 "beginner",
                 false,
+                "cardio",
+                english ? "Light cardiovascular" : "Kardiovaskular ringan",
                 List.of(
                         new WorkoutExercise(
                                 "ex-jog",
@@ -72,7 +100,15 @@ public class WorkoutDefaults {
                                 1,
                                 1,
                                 600,
-                                60),
+                                60,
+                                "cardio",
+                                english ? "Cardiovascular" : "Kardiovaskular",
+                                english ? "Bodyweight" : "Berat badan",
+                                "beginner",
+                                english
+                                        ? "Let the arms swing naturally."
+                                        : "Lengan ikut bergerak santai.",
+                                6.0),
                         new WorkoutExercise(
                                 "ex-jack",
                                 "Jumping Jack",
@@ -82,7 +118,15 @@ public class WorkoutDefaults {
                                 3,
                                 20,
                                 null,
-                                45)));
+                                45,
+                                "cardio",
+                                english ? "Cardiovascular" : "Kardiovaskular",
+                                english ? "Bodyweight" : "Berat badan",
+                                "beginner",
+                                english
+                                        ? "Land lightly on the balls of your feet."
+                                        : "Mendarat ringan di ujung kaki.",
+                                8.0)));
         return List.of(beginner, cardio);
     }
 }

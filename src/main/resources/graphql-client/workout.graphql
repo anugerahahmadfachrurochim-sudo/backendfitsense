@@ -9,6 +9,8 @@ query WorkoutOverview {
             durationMinutes
             level
             isFeatured
+            category
+            focus
             exercises {
                 id
                 name
@@ -17,8 +19,27 @@ query WorkoutOverview {
                 repetitions
                 durationSeconds
                 restSeconds
+                category
+                primaryMuscles
+                equipment
+                difficulty
+                tips
+                metValue
             }
         }
+    }
+}
+
+query WorkoutSessions {
+    workoutSessions {
+        id
+        planId
+        planTitle
+        startedAt
+        completedAt
+        durationMinutes
+        caloriesBurned
+        notes
     }
 }
 

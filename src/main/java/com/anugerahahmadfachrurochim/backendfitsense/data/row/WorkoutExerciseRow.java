@@ -12,5 +12,14 @@ public record WorkoutExerciseRow(
         int sets,
         int repetitions,
         Integer durationSeconds,
-        int restSeconds) {
+        int restSeconds,
+        String category,
+        String primaryMuscles,
+        String primaryMusclesEn,
+        String equipment,
+        String equipmentEn,
+        String difficulty,
+        String tips,
+        String tipsEn,
+        Double metValue) {
 }

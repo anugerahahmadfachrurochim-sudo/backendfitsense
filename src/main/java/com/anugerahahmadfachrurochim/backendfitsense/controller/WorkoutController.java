@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -27,9 +28,11 @@ public class WorkoutController {
     }
 
     @GetMapping("/overview")
-    public WorkoutOverview overview(HttpServletRequest request) {
+    public WorkoutOverview overview(
+            HttpServletRequest request,
+            @RequestParam(required = false) String category) {
         return service.overview(
-                auth.resolve(request).uid(), LocaleSupport.code(request));
+                auth.resolve(request).uid(), LocaleSupport.code(request), category);
     }
 
     @GetMapping("/sessions")

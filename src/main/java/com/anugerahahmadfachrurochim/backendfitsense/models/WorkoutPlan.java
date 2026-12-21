@@ -14,5 +14,6 @@ public record WorkoutPlan(
         boolean isFeatured,
         String category,
         String focus,
+        int estimatedCalories,
         List<WorkoutExercise> exercises) {
 }

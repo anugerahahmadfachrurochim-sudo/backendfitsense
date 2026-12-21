@@ -31,14 +31,16 @@ public class WorkoutRepository {
                 .single();
     }
 
-    public List<WorkoutPlanRow> plans() {
+    public List<WorkoutPlanRow> plans(String category) {
         return jdbc.sql("""
                         SELECT id, title, title_en, description, description_en, duration_minutes,
                                level, is_featured, category, focus, focus_en
                         FROM workout_plans
+                        WHERE (:category::text IS NULL OR category = :category)
                         ORDER BY is_featured DESC, category ASC, title ASC
                         LIMIT 50
                         """)
+                .param("category", category == null || category.isBlank() ? null : category)
                 .query((rs, rowNum) -> new WorkoutPlanRow(
                         rs.getString("id"),
                         rs.getString("title"),
@@ -59,7 +61,7 @@ public class WorkoutRepository {
                         SELECT id, name, name_en, instructions, instructions_en, sets, repetitions,
                                duration_seconds, rest_seconds, category, primary_muscles,
                                primary_muscles_en, equipment, equipment_en, difficulty, tips,
-                               tips_en, met_value
+                               tips_en, met_value, steps, steps_en
                         FROM workout_exercises
                         WHERE plan_id = :planId
                         ORDER BY sort_order ASC, id ASC
@@ -87,7 +89,9 @@ public class WorkoutRepository {
                         rs.getString("tips_en"),
                         rs.getObject("met_value") == null
                                 ? null
-                                : rs.getDouble("met_value")))
+                                : rs.getDouble("met_value"),
+                        rs.getString("steps"),
+                        rs.getString("steps_en")))
                 .list();
     }
 

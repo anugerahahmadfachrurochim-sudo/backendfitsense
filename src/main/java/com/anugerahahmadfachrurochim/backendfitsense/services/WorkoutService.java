@@ -2,20 +2,26 @@ package com.anugerahahmadfachrurochim.backendfitsense.services;
 
 import com.anugerahahmadfachrurochim.backendfitsense.http.ApiException;
 import com.anugerahahmadfachrurochim.backendfitsense.localization.Messages;
+import com.anugerahahmadfachrurochim.backendfitsense.models.BodyProfile;
 import com.anugerahahmadfachrurochim.backendfitsense.models.FieldError;
 import com.anugerahahmadfachrurochim.backendfitsense.models.IdempotencyOutcome;
+import com.anugerahahmadfachrurochim.backendfitsense.models.User;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutExercise;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutOverview;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutPlan;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutSessionInput;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutSessionResponse;
+import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutExerciseRow;
+import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutPlanRow;
 import com.anugerahahmadfachrurochim.backendfitsense.data.row.WorkoutSessionRow;
+import com.anugerahahmadfachrurochim.backendfitsense.repositories.UserRepository;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.WorkoutRepository;
 import com.anugerahahmadfachrurochim.backendfitsense.utils.JsonHash;
 
 import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,12 +33,16 @@ import tools.jackson.databind.ObjectMapper;
 @Service
 public class WorkoutService {
 
+    /** Seconds assumed per repetition when the catalog has no duration. */
+    private static final int SECONDS_PER_REPETITION = 4;
+
     private final WorkoutRepository repository;
     private final WorkoutDefaults defaults;
     private final WorkoutValidator validator;
     private final IdempotencyService idempotency;
     private final Messages messages;
     private final ObjectMapper objectMapper;
+    private final UserRepository users;
 
     public WorkoutService(
             WorkoutRepository repository,
@@ -40,21 +50,39 @@ public class WorkoutService {
             WorkoutValidator validator,
             IdempotencyService idempotency,
             Messages messages,
-            ObjectMapper objectMapper) {
+            ObjectMapper objectMapper,
+            UserRepository users) {
         this.repository = repository;
         this.defaults = defaults;
         this.validator = validator;
         this.idempotency = idempotency;
         this.messages = messages;
         this.objectMapper = objectMapper;
+        this.users = users;
     }
 
-    public WorkoutOverview overview(String uid, String locale) {
-        int completed = repository.completedSessions(uid);
+    public WorkoutOverview overview(String uid, String locale, String category) {
+        return buildOverview(
+                uid, locale, repository.plans(category), repository.completedSessions(uid));
+    }
+
+    /** Shared mapping used by the category-specific Gym and Fitness services. */
+    public WorkoutOverview buildOverview(
+            String uid, String locale, List<WorkoutPlanRow> planRows, int completed) {
+        User user = users.findById(uid).orElse(null);
+        Double heightCm = user == null ? null : user.heightCm();
+        Double weightKg = user == null ? null : user.weightKg();
+        BodyProfile bodyProfile = BodyProfile.of(heightCm, weightKg);
+
         List<WorkoutPlan> plans = new ArrayList<>();
-        for (var plan : repository.plans()) {
+        for (var plan : planRows) {
             List<WorkoutExercise> exercises = new ArrayList<>();
+            int planCalories = 0;
             for (var exercise : repository.exercises(plan.id())) {
+                int seconds = estimatedSeconds(exercise);
+                int minutes = Math.max(1, (int) Math.round(seconds / 60.0));
+                double calories = calorieEstimate(exercise.metValue(), weightKg, seconds);
+                planCalories += (int) Math.round(calories);
                 exercises.add(new WorkoutExercise(
                         exercise.id(),
                         localized(exercise.name(), exercise.nameEn(), locale),
@@ -71,7 +99,10 @@ public class WorkoutService {
                         localized(exercise.equipment(), exercise.equipmentEn(), locale),
                         exercise.difficulty(),
                         localized(exercise.tips(), exercise.tipsEn(), locale),
-                        exercise.metValue()));
+                        exercise.metValue(),
+                        steps(exercise.steps(), exercise.stepsEn(), locale),
+                        minutes,
+                        calories));
             }
             plans.add(new WorkoutPlan(
                     plan.id(),
@@ -82,12 +113,48 @@ public class WorkoutService {
                     plan.isFeatured(),
                     plan.category(),
                     localized(plan.focus(), plan.focusEn(), locale),
+                    planCalories,
                     exercises));
         }
         if (plans.isEmpty()) {
             plans = defaults.plans(locale);
         }
-        return new WorkoutOverview(completed, plans.size(), plans);
+        return new WorkoutOverview(completed, plans.size(), plans, bodyProfile);
+    }
+
+    /**
+     * Wall-clock seconds for one exercise: work time plus the rests between
+     * sets. Repetition-based moves assume {@value #SECONDS_PER_REPETITION}
+     * seconds per repetition.
+     */
+    private static int estimatedSeconds(WorkoutExerciseRow exercise) {
+        int sets = Math.max(exercise.sets(), 1);
+        int work = exercise.durationSeconds() != null
+                ? exercise.durationSeconds() * sets
+                : sets * Math.max(exercise.repetitions(), 1) * SECONDS_PER_REPETITION;
+        int rest = Math.max(sets - 1, 0) * exercise.restSeconds();
+        return work + rest;
+    }
+
+    /** MET x body weight x hours, rounded to one decimal. */
+    private static double calorieEstimate(Double met, Double weightKg, int seconds) {
+        if (met == null || weightKg == null || weightKg <= 0) {
+            return 0;
+        }
+        return Math.round(met * weightKg * (seconds / 3600.0) * 10) / 10.0;
+    }
+
+    private static List<String> steps(String indonesian, String english, String locale) {
+        String value = "en".equals(locale) && english != null && !english.isEmpty()
+                ? english
+                : indonesian;
+        if (value == null || value.isBlank()) {
+            return List.of();
+        }
+        return Arrays.stream(value.split("\n"))
+                .map(String::trim)
+                .filter(line -> !line.isEmpty())
+                .toList();
     }
 
     public Object saveSession(

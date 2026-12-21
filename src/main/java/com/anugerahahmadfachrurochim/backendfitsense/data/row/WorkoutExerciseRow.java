@@ -21,5 +21,7 @@ public record WorkoutExerciseRow(
         String difficulty,
         String tips,
         String tipsEn,
-        Double metValue) {
+        Double metValue,
+        String steps,
+        String stepsEn) {
 }

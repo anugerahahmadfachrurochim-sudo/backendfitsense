@@ -26,6 +26,7 @@ public class WorkoutDefaults {
                 true,
                 "home",
                 english ? "Beginner full body" : "Seluruh tubuh pemula",
+                0,
                 List.of(
                         new WorkoutExercise(
                                 "ex-squat",
@@ -44,7 +45,7 @@ public class WorkoutDefaults {
                                 english
                                         ? "Keep the knees over the toes."
                                         : "Lutut mengikuti arah ujung kaki.",
-                                5.0),
+                                5.0, List.of(), 0, 0),
                         new WorkoutExercise(
                                 "ex-pushup",
                                 "Push Up",
@@ -62,7 +63,7 @@ public class WorkoutDefaults {
                                 english
                                         ? "Keep the body in one straight line."
                                         : "Jaga tubuh dalam satu garis lurus.",
-                                8.0),
+                                8.0, List.of(), 0, 0),
                         new WorkoutExercise(
                                 "ex-plank",
                                 "Plank",
@@ -78,7 +79,7 @@ public class WorkoutDefaults {
                                 english
                                         ? "Brace the abs and do not let the hips sag."
                                         : "Kencangkan perut dan jangan menurunkan pinggul.",
-                                3.8)));
+                                3.8, List.of(), 0, 0)));
         WorkoutPlan cardio = new WorkoutPlan(
                 "plan-cardio-light",
                 english ? "Light Cardio" : "Kardio Ringan",
@@ -90,6 +91,7 @@ public class WorkoutDefaults {
                 false,
                 "cardio",
                 english ? "Light cardiovascular" : "Kardiovaskular ringan",
+                0,
                 List.of(
                         new WorkoutExercise(
                                 "ex-jog",
@@ -108,7 +110,7 @@ public class WorkoutDefaults {
                                 english
                                         ? "Let the arms swing naturally."
                                         : "Lengan ikut bergerak santai.",
-                                6.0),
+                                6.0, List.of(), 0, 0),
                         new WorkoutExercise(
                                 "ex-jack",
                                 "Jumping Jack",
@@ -126,7 +128,8 @@ public class WorkoutDefaults {
                                 english
                                         ? "Land lightly on the balls of your feet."
                                         : "Mendarat ringan di ujung kaki.",
-                                8.0)));
+                                8.0, List.of(), 0, 0)));
         return List.of(beginner, cardio);
     }
 }
+

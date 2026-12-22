@@ -228,7 +228,7 @@ VALUES ('app-text-en-home.active_minutes', 'home.active_minutes', 'home', 'en', 
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-id-home.workouts', 'home.workouts', 'home', 'id', 'latihan', 19, 'app-text-v1', true,
+VALUES ('app-text-id-home.workouts', 'home.workouts', 'home', 'id', 'latihan fisik', 19, 'app-text-v1', true,
         '2026-12-14 01:45:35.384411+07', '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
@@ -291,7 +291,7 @@ VALUES ('app-text-en-navigation.health_menu', 'navigation.health_menu', 'navigat
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-id-navigation.training_menu', 'navigation.training_menu', 'navigation', 'id', 'Latihan', 25,
+VALUES ('app-text-id-navigation.training_menu', 'navigation.training_menu', 'navigation', 'id', 'Latihan Fisik', 25,
         'app-text-v1', true, '2026-12-14 01:45:35.384411+07',
         '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
@@ -314,7 +314,7 @@ VALUES ('app-text-en-navigation.account_menu', 'navigation.account_menu', 'navig
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-id-navigation.your_workouts', 'navigation.your_workouts', 'navigation', 'id', 'Latihanmu', 27,
+VALUES ('app-text-id-navigation.your_workouts', 'navigation.your_workouts', 'navigation', 'id', 'Latihan Fisikmu', 27,
         'app-text-v1', true, '2026-12-14 01:45:35.384411+07',
         '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
@@ -1381,7 +1381,7 @@ VALUES ('app-text-en-activity.gym', 'activity.gym', 'activity', 'en', 'Gym', 123
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-id-activity.home_workout', 'activity.home_workout', 'activity', 'id', 'Latihan', 124,
+VALUES ('app-text-id-activity.home_workout', 'activity.home_workout', 'activity', 'id', 'Latihan Fisik', 124,
         'app-text-v1', true, '2026-12-14 01:45:35.384411+07',
         '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
@@ -3750,7 +3750,7 @@ UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
 VALUES ('app-text-id-health_intelligence.home_workout', 'health_intelligence.home_workout', 'health_intelligence', 'id',
-        'Workout di rumah', 326, 'app-text-v1', true, '2026-12-14 01:45:35.384411+07',
+        'Latihan Fisik di rumah', 326, 'app-text-v1', true, '2026-12-14 01:45:35.384411+07',
         '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
@@ -4958,7 +4958,7 @@ UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
 VALUES ('app-text-id-goals.weekly_workout_target', 'goals.weekly_workout_target', 'goals', 'id',
-        'Target workout mingguan', 429, 'app-text-v1', true, '2026-12-14 01:45:35.384411+07',
+        'Target latihan fisik mingguan', 429, 'app-text-v1', true, '2026-12-14 01:45:35.384411+07',
         '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;

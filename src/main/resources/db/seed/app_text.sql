@@ -1978,7 +1978,7 @@ VALUES ('app-text-en-insights.recovery_check_in', 'insights.recovery_check_in', 
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-id-insights.view_detail', 'insights.view_detail', 'insights', 'id', 'Lihat detail', 177,
+VALUES ('app-text-id-insights.view_detail', 'insights.view_detail', 'insights', 'id', 'Lihat semua', 177,
         'app-text-v1', true, '2026-12-14 01:45:35.384411+07',
         '2026-12-14 01:45:35.384411+07') ON CONFLICT (text_key, locale) DO
 UPDATE

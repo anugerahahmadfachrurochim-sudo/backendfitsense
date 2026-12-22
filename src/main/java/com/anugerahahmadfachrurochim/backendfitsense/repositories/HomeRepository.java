@@ -177,7 +177,7 @@ public class HomeRepository {
     }
 
     public List<HomeInsight> insights(String uid, String locale) {
-        return jdbc.sql("""
+        List<HomeInsight> rows = jdbc.sql("""
                         SELECT id, category, priority, title, summary, evidence::text AS evidence,
                                recommended_actions::text AS recommended_actions, disclaimer, model_version
                         FROM insights
@@ -198,6 +198,13 @@ public class HomeRepository {
                         rs.getString("disclaimer"),
                         rs.getString("model_version")))
                 .list();
+        // The rules run daily, so the same insight can be stored several
+        // times; keep the newest row per title.
+        java.util.Map<String, HomeInsight> unique = new java.util.LinkedHashMap<>();
+        for (HomeInsight row : rows) {
+            unique.putIfAbsent(row.title(), row);
+        }
+        return List.copyOf(unique.values());
     }
 
     private JsonNode json(String value) {

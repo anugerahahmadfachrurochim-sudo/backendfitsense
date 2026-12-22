@@ -110,7 +110,7 @@ public class InsightsRepository {
     }
 
     public List<InsightItem> feed(String uid, String locale) {
-        return jdbc.sql("""
+        List<InsightItem> rows = jdbc.sql("""
                         SELECT id, category, priority, title, summary, evidence::text AS evidence,
                                recommended_actions::text AS recommended_actions, disclaimer,
                                model_version, generated_at
@@ -137,6 +137,13 @@ public class InsightsRepository {
                             generatedAt == null ? null : generatedAt.toString());
                 })
                 .list();
+        // Daily rule runs can store the same insight repeatedly; keep one row
+        // per title so the feed does not show duplicates.
+        java.util.Map<String, InsightItem> unique = new java.util.LinkedHashMap<>();
+        for (InsightItem row : rows) {
+            unique.putIfAbsent(row.title(), row);
+        }
+        return List.copyOf(unique.values());
     }
 
     private JsonNode json(String value) {

@@ -32,6 +32,20 @@ $env:AUTH_SKIP_VERIFICATION = "true"   # hanya untuk lokal/test
 Untuk produksi, isi `GOOGLE_APPLICATION_CREDENTIALS` (service account Firebase)
 dan biarkan `AUTH_SKIP_VERIFICATION=false`.
 
+## Factory data (demo)
+
+`src/main/resources/db/factory` berisi data demo lengkap (users, goals,
+activities, health measurements + alerts, workout sessions, nutrition, body
+metrics, notifications, symptom reports, insights). Nonaktif secara default:
+
+```powershell
+$env:SEED_FACTORIES = "true"
+.\mvnw.cmd spring-boot:run
+```
+
+Semua file idempotent (PK tetap + `ON CONFLICT`), jadi aman dijalankan ulang.
+Urutannya diatur `FactorySeeder` (`01_users` → `10_insights`).
+
 ## Database
 
 - Flyway ada di `src/main/resources/db/migration` dan merupakan port satu-per-satu

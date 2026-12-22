@@ -9,6 +9,7 @@ import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.datasource.init.DatabasePopulatorUtils;
 import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Component;
  * Every statement is an upsert, so running it again never duplicates rows.
  */
 @Component
+@Order(1)
 public class DatabaseSeeder implements ApplicationRunner {
 
     private static final List<String> DEFAULT_FILES = List.of(

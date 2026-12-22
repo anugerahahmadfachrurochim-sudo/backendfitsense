@@ -36,3 +36,5 @@ build/
 ### Build and generated artifacts ###
 src/main/frontend/generated/
 
+
+out/

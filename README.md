@@ -36,15 +36,17 @@ dan biarkan `AUTH_SKIP_VERIFICATION=false`.
 
 `src/main/resources/db/factory` berisi data demo lengkap (users, goals,
 activities, health measurements + alerts, workout sessions, nutrition, body
-metrics, notifications, symptom reports, insights). Nonaktif secara default:
+metrics, notifications, symptom reports, insights), terpisah dari pipeline
+seed. Dimuat oleh `FactoryRunner` hanya saat profil `factory` aktif:
 
 ```powershell
-$env:SEED_FACTORIES = "true"
-.\mvnw.cmd spring-boot:run
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=factory"
+# atau bersama profil lokal:
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local,factory"
 ```
 
 Semua file idempotent (PK tetap + `ON CONFLICT`), jadi aman dijalankan ulang.
-Urutannya diatur `FactorySeeder` (`01_users` → `10_insights`).
+Urutannya diatur `FactoryRunner` (`01_UserFactory` → `10_InsightFactory`).
 
 ## Database
 

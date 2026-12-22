@@ -13,5 +13,14 @@ public record HomeResponse(
         int activeDays,
         int averageHeartRate,
         int consistencyPercent,
+        int streakDays,
+        double caloriesConsumed,
+        int calorieTarget,
+        int activeMinuteTarget,
+        int weeklyWorkoutTarget,
+        Double weightKg,
+        Double heightCm,
+        String lastWorkoutTitle,
+        String lastWorkoutAt,
         List<HomeInsight> insights) {
 }

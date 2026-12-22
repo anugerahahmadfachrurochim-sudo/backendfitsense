@@ -1023,7 +1023,7 @@ ON CONFLICT (id) DO UPDATE SET
     steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
 
 INSERT INTO public.workout_plans (id, title, description, duration_minutes, level, is_featured, created_at, title_en, description_en, category, focus, focus_en)
-VALUES ('plan-workout-morning', 'Workout - Pagi', 'Sesi ringan untuk membangunkan tubuh.', 15, 'beginner', FALSE, NOW(), 'Workout - Morning', 'A light session to wake the body up.', 'workout', 'Seluruh tubuh', 'Full body')
+VALUES ('plan-workout-morning', 'Latihan Fisik - Pagi', 'Sesi ringan untuk membangunkan tubuh.', 15, 'beginner', FALSE, NOW(), 'Workout - Morning', 'A light session to wake the body up.', 'workout', 'Seluruh tubuh', 'Full body')
 ON CONFLICT (id) DO UPDATE SET
     title = EXCLUDED.title, description = EXCLUDED.description,
     duration_minutes = EXCLUDED.duration_minutes, level = EXCLUDED.level,
@@ -1808,7 +1808,7 @@ ON CONFLICT (id) DO UPDATE SET
     steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
 
 INSERT INTO public.workout_plans (id, title, description, duration_minutes, level, is_featured, created_at, title_en, description_en, category, focus, focus_en)
-VALUES ('plan-workout-evening', 'Workout - Malam', 'Sesi ringan untuk menutup hari.', 15, 'beginner', FALSE, NOW(), 'Workout - Evening', 'A light session to close the day.', 'workout', 'Pemulihan ringan', 'Light recovery')
+VALUES ('plan-workout-evening', 'Latihan Fisik - Malam', 'Sesi ringan untuk menutup hari.', 15, 'beginner', FALSE, NOW(), 'Workout - Evening', 'A light session to close the day.', 'workout', 'Pemulihan ringan', 'Light recovery')
 ON CONFLICT (id) DO UPDATE SET
     title = EXCLUDED.title, description = EXCLUDED.description,
     duration_minutes = EXCLUDED.duration_minutes, level = EXCLUDED.level,
@@ -1899,7 +1899,7 @@ ON CONFLICT (id) DO UPDATE SET
     steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
 
 INSERT INTO public.workout_plans (id, title, description, duration_minutes, level, is_featured, created_at, title_en, description_en, category, focus, focus_en)
-VALUES ('plan-workout-strength', 'Workout - Kekuatan Tanpa Alat', 'Kekuatan seluruh tubuh dengan berat badan sendiri.', 25, 'intermediate', FALSE, NOW(), 'Workout - Bodyweight Strength', 'Full-body strength using only your body weight.', 'workout', 'Kekuatan seluruh tubuh', 'Full-body strength')
+VALUES ('plan-workout-strength', 'Latihan Fisik - Kekuatan Tanpa Alat', 'Kekuatan seluruh tubuh dengan berat badan sendiri.', 25, 'intermediate', FALSE, NOW(), 'Workout - Bodyweight Strength', 'Full-body strength using only your body weight.', 'workout', 'Kekuatan seluruh tubuh', 'Full-body strength')
 ON CONFLICT (id) DO UPDATE SET
     title = EXCLUDED.title, description = EXCLUDED.description,
     duration_minutes = EXCLUDED.duration_minutes, level = EXCLUDED.level,
@@ -1972,7 +1972,7 @@ ON CONFLICT (id) DO UPDATE SET
     steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
 
 INSERT INTO public.workout_plans (id, title, description, duration_minutes, level, is_featured, created_at, title_en, description_en, category, focus, focus_en)
-VALUES ('plan-workout-stretch', 'Workout - Peregangan', 'Mobilitas dan pernapasan untuk pemulihan.', 15, 'beginner', FALSE, NOW(), 'Workout - Stretch', 'Mobility and breathing for recovery.', 'workout', 'Mobilitas', 'Mobility')
+VALUES ('plan-workout-stretch', 'Latihan Fisik - Peregangan', 'Mobilitas dan pernapasan untuk pemulihan.', 15, 'beginner', FALSE, NOW(), 'Workout - Stretch', 'Mobility and breathing for recovery.', 'workout', 'Mobilitas', 'Mobility')
 ON CONFLICT (id) DO UPDATE SET
     title = EXCLUDED.title, description = EXCLUDED.description,
     duration_minutes = EXCLUDED.duration_minutes, level = EXCLUDED.level,
@@ -2063,7 +2063,7 @@ ON CONFLICT (id) DO UPDATE SET
     steps = EXCLUDED.steps, steps_en = EXCLUDED.steps_en;
 
 INSERT INTO public.workout_plans (id, title, description, duration_minutes, level, is_featured, created_at, title_en, description_en, category, focus, focus_en)
-VALUES ('plan-workout-full', 'Workout - Seluruh Tubuh', 'Lima gerakan untuk seluruh tubuh.', 25, 'beginner', FALSE, NOW(), 'Workout - Full Body', 'Five movements for the whole body.', 'workout', 'Seluruh tubuh', 'Full body')
+VALUES ('plan-workout-full', 'Latihan Fisik - Seluruh Tubuh', 'Lima gerakan untuk seluruh tubuh.', 25, 'beginner', FALSE, NOW(), 'Workout - Full Body', 'Five movements for the whole body.', 'workout', 'Seluruh tubuh', 'Full body')
 ON CONFLICT (id) DO UPDATE SET
     title = EXCLUDED.title, description = EXCLUDED.description,
     duration_minutes = EXCLUDED.duration_minutes, level = EXCLUDED.level,

@@ -13,8 +13,12 @@ class BodyProfileTest {
         BodyProfile profile = BodyProfile.of(170.0, 65.0, 30, "male", "moderate");
 
         assertEquals(22.5, profile.bmi());
+        assertEquals("ideal", profile.bmiCategory());
         assertEquals(53.5, profile.idealMinKg());
         assertEquals(72.0, profile.idealMaxKg());
+        assertEquals(1568, profile.bmr());
+        assertEquals(187, profile.maxHeartRate()); // 208 - 0.7 * 30
+        assertEquals(2275, profile.waterTargetMl()); // 65 * 35
     }
 
     @Test
@@ -23,6 +27,12 @@ class BodyProfileTest {
         assertEquals("build_muscle", BodyProfile.goal(22.0));
         assertEquals("lose_weight", BodyProfile.goal(27.5));
         assertNull(BodyProfile.goal(null));
+
+        assertEquals("underweight", BodyProfile.bmiCategory(17.0));
+        assertEquals("ideal", BodyProfile.bmiCategory(22.0));
+        assertEquals("overweight", BodyProfile.bmiCategory(27.5));
+        assertEquals("obese", BodyProfile.bmiCategory(31.0));
+        assertNull(BodyProfile.bmiCategory(null));
     }
 
     @Test

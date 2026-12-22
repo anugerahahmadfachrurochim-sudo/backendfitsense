@@ -5013,7 +5013,7 @@ VALUES ('app-text-en-goals.save_failed', 'goals.save_failed', 'goals', 'en', 'Co
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.app_text (id, text_key, page, locale, value, sort_order, version, is_active, created_at, updated_at)
-VALUES ('app-text-id-home.workouts_title', 'home.workouts_title', 'home', 'id', 'Latihan', 200, 'app-text-v1', true,
+VALUES ('app-text-id-home.workouts_title', 'home.workouts_title', 'home', 'id', 'Latihan Fisik', 200, 'app-text-v1', true,
         '2026-12-20 09:00:00+07', '2026-12-20 09:00:00+07') ON CONFLICT (text_key, locale) DO
 UPDATE
     SET page = EXCLUDED.page, value = EXCLUDED.value, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;

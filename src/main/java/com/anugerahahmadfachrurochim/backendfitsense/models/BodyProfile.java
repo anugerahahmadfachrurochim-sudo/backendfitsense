@@ -15,12 +15,16 @@ public record BodyProfile(
         Double heightCm,
         Double weightKg,
         Double bmi,
+        String bmiCategory,
         Double idealMinKg,
         Double idealMaxKg,
         String goal,
+        Integer bmr,
         Integer maintenanceCalories,
         Integer recommendedCalories,
-        Integer proteinTargetG) {
+        Integer proteinTargetG,
+        Integer maxHeartRate,
+        Integer waterTargetMl) {
 
     public static BodyProfile of(
             Double heightCm,
@@ -40,18 +44,39 @@ public record BodyProfile(
             max = round(24.9 * meters * meters);
         }
         String goal = goal(bmi);
-        Integer maintenance =
-                maintenanceCalories(weightKg, heightCm, ageYears, sex, activityLevel);
+        Integer bmr = basalCalories(weightKg, heightCm, ageYears, sex);
+        Integer maintenance = maintenanceCalories(bmr, activityLevel);
         return new BodyProfile(
                 heightCm,
                 weightKg,
                 bmi,
+                bmiCategory(bmi),
                 min,
                 max,
                 goal,
+                bmr,
                 maintenance,
                 recommendedCalories(maintenance, goal),
-                proteinTarget(weightKg, goal));
+                proteinTarget(weightKg, goal),
+                ageYears == null ? null : (int) Math.round(208 - 0.7 * ageYears),
+                weightKg == null ? null : (int) Math.round(weightKg * 35));
+    }
+
+    /** Stable category id for the BMI value. */
+    public static String bmiCategory(Double bmi) {
+        if (bmi == null) {
+            return null;
+        }
+        if (bmi < 18.5) {
+            return "underweight";
+        }
+        if (bmi < 25) {
+            return "ideal";
+        }
+        if (bmi < 30) {
+            return "overweight";
+        }
+        return "obese";
     }
 
     /** Stable goal id derived from BMI: the app decides this automatically. */
@@ -68,13 +93,9 @@ public record BodyProfile(
         return "build_muscle";
     }
 
-    /** Mifflin-St Jeor BMR times an activity factor. */
-    private static Integer maintenanceCalories(
-            Double weightKg,
-            Double heightCm,
-            Integer ageYears,
-            String sex,
-            String activityLevel) {
+    /** Mifflin-St Jeor basal metabolic rate. */
+    private static Integer basalCalories(
+            Double weightKg, Double heightCm, Integer ageYears, String sex) {
         if (weightKg == null || heightCm == null || ageYears == null) {
             return null;
         }
@@ -82,6 +103,14 @@ public record BodyProfile(
                 + 6.25 * heightCm
                 - 5 * ageYears
                 + ("female".equals(sex) ? -161 : 5);
+        return (int) Math.round(bmr);
+    }
+
+    /** BMR times an activity factor. */
+    private static Integer maintenanceCalories(Integer bmr, String activityLevel) {
+        if (bmr == null) {
+            return null;
+        }
         double factor = switch (activityLevel == null ? "" : activityLevel.trim().toLowerCase()) {
             case "sedentary" -> 1.2;
             case "light" -> 1.375;
@@ -92,6 +121,7 @@ public record BodyProfile(
         };
         return (int) Math.round(bmr * factor);
     }
+
 
     private static Integer recommendedCalories(Integer maintenance, String goal) {
         if (maintenance == null || goal == null) {

@@ -38,3 +38,9 @@ src/main/frontend/generated/
 
 
 out/
+
+### Local secrets / env ###
+.env
+.env.*
+!.env.example
+src/main/resources/application-local-discord.properties

@@ -102,8 +102,12 @@ public class NotificationRepository {
                 .optional();
     }
 
-    /** Idempotent insert so repeated rule runs do not duplicate notifications. */
-    public void createOnce(
+    /**
+     * Idempotent insert so repeated rule runs do not duplicate notifications.
+     *
+     * @return true only when a new row was actually inserted
+     */
+    public boolean createOnce(
             String id,
             String uid,
             String category,
@@ -113,7 +117,7 @@ public class NotificationRepository {
             String bodyEn,
             String route,
             OffsetDateTime createdAt) {
-        jdbc.sql("""
+        int inserted = jdbc.sql("""
                 INSERT INTO notifications (
                     id, uid, category, title, title_en, body, body_en, route, created_at
                 ) VALUES (
@@ -131,6 +135,7 @@ public class NotificationRepository {
                 .param("route", route)
                 .param("createdAt", createdAt)
                 .update();
+        return inserted > 0;
     }
 
     private Notification map(java.sql.ResultSet rs, int rowNum) throws java.sql.SQLException {

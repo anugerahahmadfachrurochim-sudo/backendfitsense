@@ -14,10 +14,13 @@ public class NotificationService {
 
     private final NotificationRepository repository;
     private final Messages messages;
+    private final DiscordNotifier discord;
 
-    public NotificationService(NotificationRepository repository, Messages messages) {
+    public NotificationService(
+            NotificationRepository repository, Messages messages, DiscordNotifier discord) {
         this.repository = repository;
         this.messages = messages;
+        this.discord = discord;
     }
 
     public Map<String, Object> list(String uid, boolean unreadOnly, String locale) {
@@ -52,8 +55,13 @@ public class NotificationService {
                         messages.get("not_found_notification", locale)));
     }
 
-    /** Stores both UI languages so the reader's locale decides the text. */
-    public void createOnce(
+    /**
+     * Stores both UI languages so the reader's locale decides the text.
+     * Announces the notification on Discord only when a new row was inserted.
+     *
+     * @return true when a new notification row was created
+     */
+    public boolean createOnce(
             String id,
             String uid,
             String category,
@@ -63,7 +71,11 @@ public class NotificationService {
             String bodyEn,
             String route,
             OffsetDateTime createdAt) {
-        repository.createOnce(
+        boolean inserted = repository.createOnce(
                 id, uid, category, title, titleEn, body, bodyEn, route, createdAt);
+        if (inserted) {
+            discord.notifyNotification(category, title, titleEn, body, bodyEn, route);
+        }
+        return inserted;
     }
 }

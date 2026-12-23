@@ -1,6 +1,6 @@
 package com.anugerahahmadfachrurochim.backendfitsense.controller;
 
-import com.anugerahahmadfachrurochim.backendfitsense.http       .AuthContextResolver;
+import com.anugerahahmadfachrurochim.backendfitsense.http.AuthContextResolver;
 import com.anugerahahmadfachrurochim.backendfitsense.models.UserSession;
 import com.anugerahahmadfachrurochim.backendfitsense.services.SessionService;
 import com.anugerahahmadfachrurochim.backendfitsense.utils.LocaleSupport;

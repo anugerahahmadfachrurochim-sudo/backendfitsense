@@ -36,8 +36,9 @@ public class DiscordNotifier {
 
     private final RestClient restClient;
     private final String webhookUrl;
+    private final String signInWebhookUrl;
+    private final String signOutWebhookUrl;
     private final String username;
-    private final boolean configured;
 
     public DiscordNotifier(DiscordProperties properties) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
@@ -48,12 +49,44 @@ public class DiscordNotifier {
                 .requestFactory(factory)
                 .build();
         this.webhookUrl = properties.webhookUrl();
+        this.signInWebhookUrl = properties.signInWebhookUrl();
+        this.signOutWebhookUrl = properties.signOutWebhookUrl();
         this.username = properties.username();
-        this.configured = properties.configured();
     }
 
     public boolean configured() {
-        return configured;
+        return !webhookUrl.isBlank();
+    }
+
+    /** Announce a successful Google sign-in on its own channel. */
+    public boolean notifySignIn(String email, String displayName, String uid) {
+        String who = blankToDash(email);
+        return deliver(
+                signInWebhookUrl,
+                "Pengguna masuk / User signed in",
+                "Masuk dengan Google: " + who + ".\nSigned in with Google: " + who + ".",
+                "success",
+                List.of(
+                        Field.of("Email", who),
+                        Field.of("Nama / Name", blankToDash(displayName)),
+                        Field.of("UID", blankToDash(uid))));
+    }
+
+    /** Announce a sign-out on its own channel. */
+    public boolean notifySignOut(String email, String uid) {
+        String who = blankToDash(email);
+        return deliver(
+                signOutWebhookUrl,
+                "Pengguna keluar / User signed out",
+                "Keluar dari akun: " + who + ".\nSigned out of: " + who + ".",
+                "warning",
+                List.of(
+                        Field.of("Email", who),
+                        Field.of("UID", blankToDash(uid))));
+    }
+
+    private static String blankToDash(String value) {
+        return value == null || value.isBlank() ? "-" : value.trim();
     }
 
     /** Announce that the backend finished starting on its fixed port. */
@@ -104,13 +137,18 @@ public class DiscordNotifier {
      * Discord rejects the message; never throws.
      */
     public boolean send(String title, String description, String level, List<Field> fields) {
-        if (!configured) {
+        return deliver(webhookUrl, title, description, level, fields);
+    }
+
+    private boolean deliver(
+            String url, String title, String description, String level, List<Field> fields) {
+        if (url == null || url.isBlank()) {
             LOG.debug("Discord webhook not configured; skipping: {}", title);
             return false;
         }
         try {
             restClient.post()
-                    .uri(URI.create(webhookUrl))
+                    .uri(URI.create(url))
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(buildPayload(title, description, level, fields))
                     .retrieve()

@@ -58,7 +58,7 @@ class DiscordNotifierTest {
 
     @Test
     void blankWebhookSkipsDeliveryAndFallsBackToDefaults() {
-        DiscordProperties properties = new DiscordProperties("  ", " ", null);
+        DiscordProperties properties = new DiscordProperties("  ", "", "", " ", null);
         DiscordNotifier notifier = new DiscordNotifier(properties);
 
         assertFalse(notifier.configured());
@@ -72,7 +72,7 @@ class DiscordNotifierTest {
         AtomicReference<String> body = new AtomicReference<>();
         String url = startServer(204, body);
         DiscordNotifier notifier = new DiscordNotifier(
-                new DiscordProperties(url, "FitSense Test", Duration.ofSeconds(2)));
+                new DiscordProperties(url, "", "", "FitSense Test", Duration.ofSeconds(2)));
 
         assertTrue(notifier.configured());
         assertTrue(notifier.notifyStartup("8081", "0.1.0"));
@@ -98,7 +98,7 @@ class DiscordNotifierTest {
         AtomicReference<String> body = new AtomicReference<>();
         String url = startServer(204, body);
         DiscordNotifier notifier = new DiscordNotifier(
-                new DiscordProperties(url, "FitSense Backend", Duration.ofSeconds(2)));
+                new DiscordProperties(url, "", "", "FitSense Backend", Duration.ofSeconds(2)));
 
         assertTrue(notifier.notifyNotification(
                 "health",
@@ -128,7 +128,7 @@ class DiscordNotifierTest {
         AtomicReference<String> body = new AtomicReference<>();
         String url = startServer(500, body);
         DiscordNotifier notifier = new DiscordNotifier(
-                new DiscordProperties(url, "FitSense Backend", Duration.ofSeconds(2)));
+                new DiscordProperties(url, "", "", "FitSense Backend", Duration.ofSeconds(2)));
 
         assertFalse(notifier.send("Gagal", "Uji kegagalan / Failure test", "info", List.of()));
     }
@@ -136,7 +136,8 @@ class DiscordNotifierTest {
     @Test
     void payloadClipsOversizedContent() {
         DiscordNotifier notifier = new DiscordNotifier(
-                new DiscordProperties("https://discord.example/api/webhooks/1/token", "", null));
+                new DiscordProperties(
+                        "https://discord.example/api/webhooks/1/token", "", "", "", null));
         Map<String, Object> payload = notifier.buildPayload(
                 "x".repeat(300),
                 "y".repeat(5000),
@@ -153,6 +154,36 @@ class DiscordNotifierTest {
                 ((List<Map<String, Object>>) embed.get("fields")).get(0);
         assertEquals(256, ((String) field.get("name")).length());
         assertEquals(1024, ((String) field.get("value")).length());
+    }
+
+    @Test
+    void signInUsesItsOwnWebhook() throws Exception {
+        AtomicReference<String> body = new AtomicReference<>();
+        String url = startServer(204, body);
+        DiscordNotifier notifier = new DiscordNotifier(new DiscordProperties(
+                "http://127.0.0.1:1/unreachable",
+                url,
+                "",
+                "FitSense Backend",
+                Duration.ofSeconds(2)));
+
+        assertTrue(notifier.notifySignIn("user@example.com", "User", "uid-1"));
+
+        Map<String, Object> payload = readPayload(body.get());
+        @SuppressWarnings("unchecked")
+        Map<String, Object> embed =
+                ((List<Map<String, Object>>) payload.get("embeds")).get(0);
+        assertEquals("Pengguna masuk / User signed in", embed.get("title"));
+        assertTrue(
+                ((String) embed.get("description")).contains("user@example.com"));
+    }
+
+    @Test
+    void signOutWithoutWebhookIsSkipped() {
+        DiscordNotifier notifier = new DiscordNotifier(
+                new DiscordProperties("", "", "  ", "FitSense Backend", null));
+
+        assertFalse(notifier.notifySignOut("user@example.com", "uid-1"));
     }
 
     @Test

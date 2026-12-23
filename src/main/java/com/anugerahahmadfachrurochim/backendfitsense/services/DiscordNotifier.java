@@ -60,29 +60,34 @@ public class DiscordNotifier {
 
     /** Announce a successful Google sign-in on its own channel. */
     public boolean notifySignIn(String email, String displayName, String uid) {
-        String who = blankToDash(email);
+        String account = blankToDash(displayName);
+        String id = blankToDash(uid);
         return deliver(
                 signInWebhookUrl,
                 "Pengguna masuk / User signed in",
-                "Masuk dengan Google: " + who + ".\nSigned in with Google: " + who + ".",
+                "Masuk dengan Google (Firebase): " + account + " [" + id + "].\n"
+                        + "Signed in with Google (Firebase): " + account + " [" + id + "].",
                 "success",
                 List.of(
-                        Field.of("Email", who),
-                        Field.of("Nama / Name", blankToDash(displayName)),
-                        Field.of("UID", blankToDash(uid))));
+                        Field.of("Akun Google / Google account", account),
+                        Field.of("Firebase UID", id),
+                        Field.of("Email", blankToDash(email))));
     }
 
     /** Announce a sign-out on its own channel. */
-    public boolean notifySignOut(String email, String uid) {
-        String who = blankToDash(email);
+    public boolean notifySignOut(String email, String displayName, String uid) {
+        String account = blankToDash(displayName);
+        String id = blankToDash(uid);
         return deliver(
                 signOutWebhookUrl,
                 "Pengguna keluar / User signed out",
-                "Keluar dari akun: " + who + ".\nSigned out of: " + who + ".",
+                "Keluar dari akun Google (Firebase): " + account + " [" + id + "].\n"
+                        + "Signed out of Google (Firebase): " + account + " [" + id + "].",
                 "warning",
                 List.of(
-                        Field.of("Email", who),
-                        Field.of("UID", blankToDash(uid))));
+                        Field.of("Akun Google / Google account", account),
+                        Field.of("Firebase UID", id),
+                        Field.of("Email", blankToDash(email))));
     }
 
     private static String blankToDash(String value) {

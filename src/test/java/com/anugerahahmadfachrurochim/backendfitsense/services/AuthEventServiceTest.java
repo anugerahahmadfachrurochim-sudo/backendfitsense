@@ -29,7 +29,7 @@ class AuthEventServiceTest {
 
         service.handle(
                 "uid-1", new AuthEventInput("sign_out", "a@b.c", null), "id");
-        verify(discord).notifySignOut("a@b.c", "uid-1");
+        verify(discord).notifySignOut("a@b.c", null, "uid-1");
     }
 
     @Test

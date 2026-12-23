@@ -29,7 +29,8 @@ public class AuthEventService {
         String event = input.event() == null ? "" : input.event().trim().toLowerCase();
         boolean notified = switch (event) {
             case "sign_in" -> discord.notifySignIn(input.email(), input.displayName(), uid);
-            case "sign_out" -> discord.notifySignOut(input.email(), uid);
+            case "sign_out" -> discord.notifySignOut(
+                    input.email(), input.displayName(), uid);
             default -> throw ApiException.badRequest(
                     messages.get("validation_auth_event", locale));
         };

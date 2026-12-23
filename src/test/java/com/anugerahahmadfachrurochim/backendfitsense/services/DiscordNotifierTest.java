@@ -174,8 +174,10 @@ class DiscordNotifierTest {
         Map<String, Object> embed =
                 ((List<Map<String, Object>>) payload.get("embeds")).get(0);
         assertEquals("Pengguna masuk / User signed in", embed.get("title"));
-        assertTrue(
-                ((String) embed.get("description")).contains("user@example.com"));
+        String description = (String) embed.get("description");
+        assertTrue(description.contains("Google (Firebase)"));
+        assertTrue(description.contains("User"));
+        assertTrue(description.contains("uid-1"));
     }
 
     @Test
@@ -183,7 +185,7 @@ class DiscordNotifierTest {
         DiscordNotifier notifier = new DiscordNotifier(
                 new DiscordProperties("", "", "  ", "FitSense Backend", null));
 
-        assertFalse(notifier.notifySignOut("user@example.com", "uid-1"));
+        assertFalse(notifier.notifySignOut("user@example.com", "User", "uid-1"));
     }
 
     @Test

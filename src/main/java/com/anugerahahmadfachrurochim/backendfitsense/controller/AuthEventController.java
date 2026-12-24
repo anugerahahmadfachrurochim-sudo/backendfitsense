@@ -1,8 +1,10 @@
 package com.anugerahahmadfachrurochim.backendfitsense.controller;
 
 import com.anugerahahmadfachrurochim.backendfitsense.http.AuthContextResolver;
+import com.anugerahahmadfachrurochim.backendfitsense.models.AuthContext;
 import com.anugerahahmadfachrurochim.backendfitsense.models.AuthEventInput;
 import com.anugerahahmadfachrurochim.backendfitsense.services.AuthEventService;
+import com.anugerahahmadfachrurochim.backendfitsense.utils.ClientIp;
 import com.anugerahahmadfachrurochim.backendfitsense.utils.LocaleSupport;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
@@ -27,7 +29,11 @@ public class AuthEventController {
     @PostMapping
     public Map<String, Object> create(
             HttpServletRequest request, @RequestBody AuthEventInput input) {
+        AuthContext context = auth.resolve(request);
         return service.handle(
-                auth.resolve(request).uid(), input, LocaleSupport.code(request));
+                context,
+                input,
+                ClientIp.resolve(request),
+                LocaleSupport.code(request));
     }
 }

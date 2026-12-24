@@ -167,7 +167,13 @@ class DiscordNotifierTest {
                 "FitSense Backend",
                 Duration.ofSeconds(2)));
 
-        assertTrue(notifier.notifySignIn("user@example.com", "User", "uid-1"));
+        assertTrue(notifier.notifySignIn(
+                "user@example.com",
+                "Google User",
+                "Anugerah Ahmad",
+                "anugerah",
+                "uid-1",
+                "203.0.113.5"));
 
         Map<String, Object> payload = readPayload(body.get());
         @SuppressWarnings("unchecked")
@@ -176,8 +182,60 @@ class DiscordNotifierTest {
         assertEquals("Pengguna masuk / User signed in", embed.get("title"));
         String description = (String) embed.get("description");
         assertTrue(description.contains("Google (Firebase)"));
-        assertTrue(description.contains("User"));
+        assertTrue(description.contains("Google User"));
         assertTrue(description.contains("uid-1"));
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> fields =
+                (List<Map<String, Object>>) embed.get("fields");
+        assertEquals(5, fields.size());
+        assertEquals("Account Google", fields.get(0).get("name"));
+        assertEquals("Google User", fields.get(0).get("value"));
+        assertEquals("Full Name", fields.get(1).get("name"));
+        assertEquals("Anugerah Ahmad", fields.get(1).get("value"));
+        assertEquals("Username", fields.get(2).get("name"));
+        assertEquals("anugerah", fields.get(2).get("value"));
+        assertEquals("Email", fields.get(3).get("name"));
+        assertEquals("user@example.com", fields.get(3).get("value"));
+        assertEquals("IP Address", fields.get(4).get("name"));
+        assertEquals("203.0.113.5", fields.get(4).get("value"));
+    }
+
+    @Test
+    void signOutCarriesTheSameRequestedFields() throws Exception {
+        AtomicReference<String> body = new AtomicReference<>();
+        String url = startServer(204, body);
+        DiscordNotifier notifier = new DiscordNotifier(new DiscordProperties(
+                "",
+                "",
+                url,
+                "FitSense Backend",
+                Duration.ofSeconds(2)));
+
+        assertTrue(notifier.notifySignOut(
+                "user@example.com",
+                "Google User",
+                "Anugerah Ahmad",
+                "anugerah",
+                "uid-1",
+                "198.51.100.7"));
+
+        Map<String, Object> payload = readPayload(body.get());
+        @SuppressWarnings("unchecked")
+        Map<String, Object> embed =
+                ((List<Map<String, Object>>) payload.get("embeds")).get(0);
+        assertEquals("Pengguna keluar / User signed out", embed.get("title"));
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> fields =
+                (List<Map<String, Object>>) embed.get("fields");
+        assertEquals(5, fields.size());
+        assertEquals("Account Google", fields.get(0).get("name"));
+        assertEquals("Google User", fields.get(0).get("value"));
+        assertEquals("Full Name", fields.get(1).get("name"));
+        assertEquals("Anugerah Ahmad", fields.get(1).get("value"));
+        assertEquals("anugerah", fields.get(2).get("value"));
+        assertEquals("user@example.com", fields.get(3).get("value"));
+        assertEquals("IP Address", fields.get(4).get("name"));
+        assertEquals("198.51.100.7", fields.get(4).get("value"));
     }
 
     @Test
@@ -185,7 +243,8 @@ class DiscordNotifierTest {
         DiscordNotifier notifier = new DiscordNotifier(
                 new DiscordProperties("", "", "  ", "FitSense Backend", null));
 
-        assertFalse(notifier.notifySignOut("user@example.com", "User", "uid-1"));
+        assertFalse(notifier.notifySignOut(
+                "user@example.com", "User", "Full Name", "user", "uid-1", "127.0.0.1"));
     }
 
     @Test

@@ -59,8 +59,14 @@ public class DiscordNotifier {
     }
 
     /** Announce a successful Google sign-in on its own channel. */
-    public boolean notifySignIn(String email, String displayName, String uid) {
-        String account = blankToDash(displayName);
+    public boolean notifySignIn(
+            String email,
+            String displayName,
+            String fullName,
+            String username,
+            String uid,
+            String ipAddress) {
+        String account = firstNonBlank(displayName, fullName, email);
         String id = blankToDash(uid);
         return deliver(
                 signInWebhookUrl,
@@ -68,15 +74,18 @@ public class DiscordNotifier {
                 "Masuk dengan Google (Firebase): " + account + " [" + id + "].\n"
                         + "Signed in with Google (Firebase): " + account + " [" + id + "].",
                 "success",
-                List.of(
-                        Field.of("Akun Google / Google account", account),
-                        Field.of("Firebase UID", id),
-                        Field.of("Email", blankToDash(email))));
+                authFields(email, displayName, fullName, username, ipAddress));
     }
 
     /** Announce a sign-out on its own channel. */
-    public boolean notifySignOut(String email, String displayName, String uid) {
-        String account = blankToDash(displayName);
+    public boolean notifySignOut(
+            String email,
+            String displayName,
+            String fullName,
+            String username,
+            String uid,
+            String ipAddress) {
+        String account = firstNonBlank(displayName, fullName, email);
         String id = blankToDash(uid);
         return deliver(
                 signOutWebhookUrl,
@@ -84,10 +93,28 @@ public class DiscordNotifier {
                 "Keluar dari akun Google (Firebase): " + account + " [" + id + "].\n"
                         + "Signed out of Google (Firebase): " + account + " [" + id + "].",
                 "warning",
-                List.of(
-                        Field.of("Akun Google / Google account", account),
-                        Field.of("Firebase UID", id),
-                        Field.of("Email", blankToDash(email))));
+                authFields(email, displayName, fullName, username, ipAddress));
+    }
+
+    private static List<Field> authFields(
+            String email,
+            String displayName,
+            String fullName,
+            String username,
+            String ipAddress) {
+        return List.of(
+                Field.of("Account Google", blankToDash(displayName)),
+                Field.of("Full Name", blankToDash(fullName)),
+                Field.of("Username", blankToDash(username)),
+                Field.of("Email", blankToDash(email)),
+                Field.of("IP Address", blankToDash(ipAddress)));
+    }
+
+    private static String firstNonBlank(String... values) {
+        for (String value : values) {
+            if (value != null && !value.isBlank()) return value.trim();
+        }
+        return "-";
     }
 
     private static String blankToDash(String value) {

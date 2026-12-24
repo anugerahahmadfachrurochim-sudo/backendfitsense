@@ -133,7 +133,7 @@ UPDATE
     SET page = EXCLUDED.page, section = EXCLUDED.section, content_type = EXCLUDED.content_type, title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, body = EXCLUDED.body, points = EXCLUDED.points, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
-VALUES ('settings-content-id-settings.hero', 'settings.hero', 'settings', 'overview', 'hero', 'id', 'Pusat pengaturan',
+VALUES ('settings-content-id-settings.hero', 'settings.hero', 'settings', 'overview', 'hero', 'id', 'Pusat Pengaturan',
         'Kelola akun FitSense, preferensi, dan kontrol datamu.',
         'Preferensi lokal tersimpan di perangkat ini. Aksi profil dan akun memakai layanan terhubung saat tersedia, sedangkan konten bantuan dimuat dari backend agar dapat diperbarui tanpa merilis ulang aplikasi.',
         '[{"body": "Bahasa, tema, dan switch notifikasi disimpan di perangkat.", "title": "Preferensi lokal"}, {"body": "Profil dan aktivitas disinkronkan melalui layanan backend saat koneksi tersedia.", "title": "Data akun"}, {"body": "Buka halaman domain dari satu pusat navigasi yang ringkas.", "title": "Kontrol terpusat"}]',
@@ -193,7 +193,7 @@ UPDATE
     SET page = EXCLUDED.page, section = EXCLUDED.section, content_type = EXCLUDED.content_type, title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, body = EXCLUDED.body, points = EXCLUDED.points, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
-VALUES ('settings-content-en-settings.hero', 'settings.hero', 'settings', 'overview', 'hero', 'en', 'Settings center',
+VALUES ('settings-content-en-settings.hero', 'settings.hero', 'settings', 'overview', 'hero', 'en', 'Settings Center',
         'Manage your FitSense account, preferences, and data controls.',
         'Local preferences remain on this device. Profile and account actions use connected services when available, while help content is loaded from the backend so it can be updated without releasing a new app build.',
         '[{"body": "Language, theme, and notification switches are stored on the device.", "title": "Local preferences"}, {"body": "Profile and activity sync through backend services when connectivity is available.", "title": "Account data"}, {"body": "Open each domain from one concise navigation hub.", "title": "Central control"}]',
@@ -926,7 +926,7 @@ UPDATE
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
 VALUES ('settings-content-id-help.faq.heading', 'help.faq.heading', 'help', 'faq', 'section', 'id',
-        'Pertanyaan yang sering ditanyakan', 'Jawaban terstruktur untuk pertanyaan akun dan kesehatan.',
+        'Pertanyaan Yang Sering Ditanyakan', 'Jawaban terstruktur untuk pertanyaan akun dan kesehatan.',
         'Setiap jawaban menjelaskan langkah yang dapat dilakukan dan batasan yang perlu dipahami. Gunakan informasi ini sebagai panduan awal, bukan sebagai pengganti instruksi tenaga profesional untuk kondisi medis.',
         '[{"body": "Pelajari cara memperbarui data serta mengelola akses akun.", "title": "Profil dan akun"}, {"body": "Pahami perbedaan preferensi aplikasi dan izin sistem.", "title": "Notifikasi"}, {"body": "Kenali batas skrining, ekspor data, dan penghapusan akun.", "title": "Kesehatan dan privasi"}]',
         18, 'settings-v1', true, '2026-12-14 01:45:35.384411+07',
@@ -946,7 +946,7 @@ UPDATE
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
 VALUES ('settings-content-en-help.faq.heading', 'help.faq.heading', 'help', 'faq', 'section', 'en',
-        'Frequently asked questions', 'Structured answers for common account and health questions.',
+        'Frequently Asked Questions', 'Structured answers for common account and health questions.',
         'Each answer explains the steps you can take and the limits you should understand. Use this information as an initial guide, not as a substitute for professional instructions about a medical condition.',
         '[{"body": "Learn how to update data and manage account access.", "title": "Profile and account"}, {"body": "Understand the difference between app preferences and system permission.", "title": "Notifications"}, {"body": "Learn about screening limits, data export, and account deletion.", "title": "Health and privacy"}]',
         18, 'settings-v1', true, '2026-12-14 01:45:35.384411+07',
@@ -956,7 +956,7 @@ UPDATE
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
 VALUES ('settings-content-id-help.faq.profile', 'help.faq.profile', 'help', 'faq', 'faq', 'id',
-        'Bagaimana cara mengubah profil?', 'Buka Profil, pilih Edit profil, ubah field yang diperlukan, lalu simpan.',
+        'Bagaimana Cara Mengubah Profil?', 'Buka Profil, pilih Edit profil, ubah field yang diperlukan, lalu simpan.',
         'Field yang tersimpan akan dikirim ke backend menggunakan locale aktif. Jika koneksi gagal, aplikasi dapat menyimpan perubahan ke antrean lokal sesuai dukungan repository dan akan mencoba sinkronisasi saat online.',
         '[{"body": "Buka halaman Profil dari navigasi utama.", "title": "Langkah 1"}, {"body": "Tekan Edit profil dan lengkapi field yang tersedia.", "title": "Langkah 2"}, {"body": "Tekan Simpan perubahan dan periksa pesan hasilnya.", "title": "Langkah 3"}]',
         20, 'settings-v1', true, '2026-12-14 01:45:35.384411+07',
@@ -966,7 +966,7 @@ UPDATE
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
 VALUES ('settings-content-en-help.faq.profile', 'help.faq.profile', 'help', 'faq', 'faq', 'en',
-        'How do I change my profile?', 'Open Profile, choose Edit profile, change the needed fields, and save.',
+        'How Do I Change My Profile?', 'Open Profile, choose Edit profile, change the needed fields, and save.',
         'Saved fields are sent to the backend using the active locale. If the connection fails, the app may queue changes through the repository and retry when online.',
         '[{"body": "Open Profile from the main navigation.", "title": "Step 1"}, {"body": "Tap Edit profile and complete the available fields.", "title": "Step 2"}, {"body": "Tap Save changes and read the result message.", "title": "Step 3"}]',
         20, 'settings-v1', true, '2026-12-14 01:45:35.384411+07',
@@ -976,7 +976,7 @@ UPDATE
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
 VALUES ('settings-content-id-help.faq.notifications', 'help.faq.notifications', 'help', 'faq', 'faq', 'id',
-        'Mengapa notifikasi tidak muncul?',
+        'Mengapa Notifikasi Tidak Muncul?',
         'Periksa switch FitSense, izin sistem, mode Jangan Ganggu, baterai, dan koneksi.',
         'Preferensi lokal yang aktif belum tentu berarti sistem operasi mengizinkan notifikasi. Periksa pengaturan aplikasi pada perangkat dan pastikan layanan push sudah tersedia untuk environment yang kamu gunakan.',
         '[{"body": "Pastikan notifikasi aplikasi tidak diblokir oleh sistem.", "title": "Periksa izin"}, {"body": "Mode Jangan Ganggu atau hemat baterai dapat menunda pengiriman.", "title": "Periksa mode perangkat"}]',
@@ -987,7 +987,7 @@ UPDATE
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
 VALUES ('settings-content-en-help.faq.notifications', 'help.faq.notifications', 'help', 'faq', 'faq', 'en',
-        'Why are notifications not appearing?',
+        'Why Are Notifications Not Appearing?',
         'Check FitSense switches, system permission, Do Not Disturb, battery settings, and connectivity.',
         'An enabled local preference does not guarantee that the operating system will show a notification. Check app settings on the device and make sure push services are configured for the environment.',
         '[{"body": "Make sure app notifications are not blocked by the system.", "title": "Check permission"}, {"body": "Do Not Disturb and battery saver can delay delivery.", "title": "Check device modes"}]',
@@ -998,7 +998,7 @@ UPDATE
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
 VALUES ('settings-content-id-help.faq.health', 'help.faq.health', 'help', 'faq', 'faq', 'id',
-        'Apakah hasil kesehatan adalah diagnosis?',
+        'Apakah Hasil Kesehatan Adalah Diagnosis?',
         'Tidak. Hasil FitSense adalah skrining dan edukasi berbasis data yang tersedia.',
         'Sistem dapat abstain ketika data tidak cukup, stale, tidak valid, atau bertentangan. Hasil tidak boleh digunakan untuk memulai, menghentikan, atau mengubah terapi. Untuk gejala berat atau memburuk, cari pertolongan medis.',
         '[{"body": "Bawa catatan dan pertanyaan ke tenaga kesehatan bila diperlukan.", "title": "Gunakan sebagai konteks"}, {"body": "Jangan menunggu aplikasi untuk keadaan darurat.", "title": "Prioritaskan keselamatan"}]',
@@ -1009,7 +1009,7 @@ UPDATE
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
 VALUES ('settings-content-en-help.faq.health', 'help.faq.health', 'help', 'faq', 'faq', 'en',
-        'Are health results diagnoses?', 'No. FitSense results are screening and education based on available data.',
+        'Are Health Results Diagnoses?', 'No. FitSense results are screening and education based on available data.',
         'The system can abstain when data is insufficient, stale, invalid, or conflicting. Results must not be used to start, stop, or change treatment. Seek medical help for severe or worsening symptoms.',
         '[{"body": "Bring records and questions to a healthcare professional when needed.", "title": "Use as context"}, {"body": "Do not wait for the app during an emergency.", "title": "Prioritize safety"}]',
         40, 'settings-v1', true, '2026-12-14 01:45:35.384411+07',
@@ -1019,7 +1019,7 @@ UPDATE
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
 VALUES ('settings-content-id-help.faq.privacy', 'help.faq.privacy', 'help', 'faq', 'faq', 'id',
-        'Bagaimana cara menghapus data?', 'Gunakan Ekspor data sebelum memilih Hapus akun di Privasi & keamanan.',
+        'Bagaimana Cara Menghapus Data?', 'Gunakan Ekspor data sebelum memilih Hapus akun di Privasi & keamanan.',
         'Hapus akun memerlukan konfirmasi dan dapat meminta login ulang Firebase. Setelah berhasil, aplikasi menghapus jalur lokal yang tersedia dan mengembalikanmu ke autentikasi.',
         '[{"body": "Minta ekspor bila kamu masih membutuhkan riwayat.", "title": "Simpan dulu"}, {"body": "Penghapusan permanen tidak dapat dibatalkan.", "title": "Konfirmasi"}]',
         50, 'settings-v1', true, '2026-12-14 01:45:35.384411+07',
@@ -1029,7 +1029,7 @@ UPDATE
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
 VALUES ('settings-content-en-help.faq.privacy', 'help.faq.privacy', 'help', 'faq', 'faq', 'en',
-        'How do I delete my data?', 'Use Export data before choosing Delete account in Privacy & security.',
+        'How Do I Delete My Data?', 'Use Export data before choosing Delete account in Privacy & security.',
         'Account deletion requires confirmation and may require a recent Firebase login. After success, the app clears available local paths and returns you to authentication.',
         '[{"body": "Request an export if you still need history.", "title": "Save first"}, {"body": "Permanent deletion cannot be undone.", "title": "Confirm"}]',
         50, 'settings-v1', true, '2026-12-14 01:45:35.384411+07',
@@ -1038,7 +1038,7 @@ UPDATE
     SET page = EXCLUDED.page, section = EXCLUDED.section, content_type = EXCLUDED.content_type, title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, body = EXCLUDED.body, points = EXCLUDED.points, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
-VALUES ('settings-content-id-help.support', 'help.support', 'help', 'support', 'item', 'id', 'Hubungi dukungan',
+VALUES ('settings-content-id-help.support', 'help.support', 'help', 'support', 'item', 'id', 'Hubungi Dukungan',
         'Kirim pertanyaan dengan email akun dan langkah yang sudah dicoba.',
         'Alamat dukungan: support@fitsense.app. Jelaskan perangkat, versi aplikasi, bahasa aktif, waktu kejadian, dan pesan error yang terlihat. Hapus token, password, dan data pribadi yang tidak diperlukan dari lampiran.',
         '[{"body": "Sertakan langkah reproduksi dan apakah masalah terjadi online atau offline.", "title": "Masalah teknis"}, {"body": "Sertakan jenis data dan waktu pencatatan tanpa mengirim rahasia akun.", "title": "Masalah data"}]',
@@ -1048,7 +1048,7 @@ UPDATE
     SET page = EXCLUDED.page, section = EXCLUDED.section, content_type = EXCLUDED.content_type, title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, body = EXCLUDED.body, points = EXCLUDED.points, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
-VALUES ('settings-content-en-help.support', 'help.support', 'help', 'support', 'item', 'en', 'Contact support',
+VALUES ('settings-content-en-help.support', 'help.support', 'help', 'support', 'item', 'en', 'Contact Support',
         'Send your account email and the steps you already tried.',
         'Support email: support@fitsense.app. Include device, app version, active language, time of occurrence, and visible error text. Remove tokens, passwords, and unnecessary personal information from attachments.',
         '[{"body": "Include reproduction steps and whether it happens online or offline.", "title": "Technical issue"}, {"body": "Include the data type and recording time without sending account secrets.", "title": "Data issue"}]',
@@ -1078,7 +1078,7 @@ UPDATE
     SET page = EXCLUDED.page, section = EXCLUDED.section, content_type = EXCLUDED.content_type, title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, body = EXCLUDED.body, points = EXCLUDED.points, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
-VALUES ('settings-content-en-licenses.hero', 'licenses.hero', 'licenses', 'overview', 'hero', 'en', 'Open source licenses',
+VALUES ('settings-content-en-licenses.hero', 'licenses.hero', 'licenses', 'overview', 'hero', 'en', 'Open Source Licenses',
         '',
         'This app bundles the open source software listed below with their licenses. Tap a package to read the full terms.',
         '[]', 10, 'settings-v1', true, '2026-12-20 09:00:00+07',
@@ -1096,7 +1096,7 @@ UPDATE
     SET page = EXCLUDED.page, section = EXCLUDED.section, content_type = EXCLUDED.content_type, title = EXCLUDED.title, subtitle = EXCLUDED.subtitle, body = EXCLUDED.body, points = EXCLUDED.points, sort_order = EXCLUDED.sort_order, version = EXCLUDED.version, is_active = EXCLUDED.is_active, updated_at = EXCLUDED.updated_at;
 INSERT INTO public.localized_content (id, content_key, page, section, content_type, locale, title, subtitle, body,
                                       points, sort_order, version, is_active, created_at, updated_at)
-VALUES ('settings-content-id-licenses.hero', 'licenses.hero', 'licenses', 'overview', 'hero', 'id', 'Lisensi open source',
+VALUES ('settings-content-id-licenses.hero', 'licenses.hero', 'licenses', 'overview', 'hero', 'id', 'Lisensi Open Source',
         '',
         'Aplikasi ini menyertakan perangkat lunak open source berikut beserta lisensinya. Ketuk salah satu paket untuk membaca ketentuan lengkapnya.',
         '[]', 10, 'settings-v1', true, '2026-12-20 09:00:00+07',

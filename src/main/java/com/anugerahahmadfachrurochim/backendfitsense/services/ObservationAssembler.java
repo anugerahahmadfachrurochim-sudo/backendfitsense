@@ -6,6 +6,7 @@ import com.anugerahahmadfachrurochim.backendfitsense.models.User;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.BodyMetricRepository;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.HealthMeasurementRepository;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.UserRepository;
+import com.anugerahahmadfachrurochim.backendfitsense.repositories.UserBodyProfileRepository;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -62,14 +63,17 @@ public class ObservationAssembler {
     private final UserRepository users;
     private final HealthMeasurementRepository measurements;
     private final BodyMetricRepository bodyMetrics;
+    private final UserBodyProfileRepository bodyProfiles;
 
     public ObservationAssembler(
             UserRepository users,
             HealthMeasurementRepository measurements,
-            BodyMetricRepository bodyMetrics) {
+            BodyMetricRepository bodyMetrics,
+            UserBodyProfileRepository bodyProfiles) {
         this.users = users;
         this.measurements = measurements;
         this.bodyMetrics = bodyMetrics;
+        this.bodyProfiles = bodyProfiles;
     }
 
     /** One validated-shape observation for the user, never null. */
@@ -119,6 +123,30 @@ public class ObservationAssembler {
                 observation.put("waist_cm", metric.waistCm());
             }
         }
+
+        // The dedicated profile is the source of truth for personalization.
+        bodyProfiles.find(uid).ifPresent(profile -> {
+            put(observation, "height_cm", profile.heightCm());
+            put(observation, "body_weight_kg", profile.weightKg());
+            put(observation, "waist_cm", profile.waistCm());
+            Integer profileAge = age(profile.birthDate());
+            if (profileAge != null) {
+                observation.put("age_years", profileAge);
+            }
+            String profileSex = sex(profile.gender());
+            if (profileSex != null) {
+                observation.put("sex", profileSex);
+            }
+            if (profile.fitnessLevel() != null) {
+                observation.put("fitness_level", profile.fitnessLevel());
+            }
+            if (profile.handDominance() != null) {
+                observation.put("hand_dominance", profile.handDominance());
+            }
+            if (profile.exerciseTarget() != null) {
+                observation.put("exercise_target", profile.exerciseTarget());
+            }
+        });
 
         observation.put("observed_at", OffsetDateTime.now().toString());
         observation.put("source", "manual");

@@ -13,14 +13,17 @@ class GoalPlanValidatorTest {
     private final GoalPlanValidator validator = new GoalPlanValidator();
 
     @Test
-    void acceptsOnlyTheThreeSupportedGoals() {
+    void acceptsDynamicGoalSlugsButRejectsInvalidFormat() {
         assertNull(validator.goal("gain_weight"));
         assertNull(validator.goal("gain_muscle"));
         assertNull(validator.goal("lose_weight"));
+        assertNull(validator.goal("running"));
+        assertNull(validator.goal("badminton-endurance"));
 
-        FieldError invalid = validator.goal("unknown");
-        assertNotNull(invalid);
-        assertEquals("goal", invalid.field());
+        assertNotNull(validator.goal(""));
+        assertNotNull(validator.goal("UPPERCASE"));
+        assertNotNull(validator.goal("bad goal"));
+        assertNotNull(validator.goal("x".repeat(65)));
     }
 
     @Test

@@ -63,6 +63,7 @@ public class MlClient {
         }
     }
 
+
     public Map<String, Object> predictMotion(Map<String, Object> window) {
         try {
             RestClient.RequestBodySpec request = restClient
@@ -80,6 +81,32 @@ public class MlClient {
         } catch (RestClientException exception) {
             throw new MlUnavailableException(
                     "The ML motion fallback service is unavailable.", exception);
+        }
+    }
+
+    public Map<String, Object> goalPlan(Map<String, Object> observation, String locale) {
+        try {
+            RestClient.RequestBodySpec request = restClient
+                    .post()
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/goal-plan")
+                            .queryParam("locale", locale)
+                            .build())
+                    .contentType(MediaType.APPLICATION_JSON);
+            if (apiKey != null && !apiKey.isBlank()) {
+                request.header("x-api-key", apiKey);
+            }
+            Map<String, Object> response = request
+                    .body(observation)
+                    .retrieve()
+                    .body(MAP_TYPE);
+            if (response == null) {
+                throw new MlUnavailableException("The ML service returned an empty goal plan.", null);
+            }
+            return response;
+        } catch (RestClientException exception) {
+            throw new MlUnavailableException(
+                    "The ML goal-plan service is unavailable.", exception);
         }
     }
 }

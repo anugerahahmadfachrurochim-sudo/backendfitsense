@@ -1,5 +1,6 @@
 package com.anugerahahmadfachrurochim.backendfitsense.services;
 
+import com.anugerahahmadfachrurochim.backendfitsense.models.HealthAlert;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.HealthAlertRepository;
 import com.anugerahahmadfachrurochim.backendfitsense.localization.Messages;
 
@@ -25,7 +26,7 @@ public class HeartRateAlertService {
         this.notifications = notifications;
     }
 
-    public void maybeCreate(String uid, double value, OffsetDateTime detectedAt) {
+    public HealthAlert maybeCreate(String uid, double value, OffsetDateTime detectedAt, String locale) {
         String severity;
         String titleKey;
         String messageKey;
@@ -58,6 +59,10 @@ public class HeartRateAlertService {
         String titleEn = messages.get(titleKey, "en");
         String messageId = messages.get(messageKey, "id");
         String messageEn = messages.get(messageKey, "en");
+        String actionId = messages.get(actionKey, "id");
+        String actionEn = messages.get(actionKey, "en");
+        String disclaimerId = messages.get("hr_disclaimer", "id");
+        String disclaimerEn = messages.get("hr_disclaimer", "en");
         alerts.insert(
                 alertId,
                 uid,
@@ -67,10 +72,10 @@ public class HeartRateAlertService {
                 titleEn,
                 messageId,
                 messageEn,
-                messages.get(actionKey, "id"),
-                messages.get(actionKey, "en"),
-                messages.get("hr_disclaimer", "id"),
-                messages.get("hr_disclaimer", "en"),
+                actionId,
+                actionEn,
+                disclaimerId,
+                disclaimerEn,
                 detectedAt);
         notifications.createOnce(
                 "alert-" + alertId,
@@ -82,5 +87,15 @@ public class HeartRateAlertService {
                 messageEn,
                 "health",
                 detectedAt);
+        boolean isEn = "en".equalsIgnoreCase(locale);
+        return new HealthAlert(
+                alertId,
+                "heart_rate",
+                severity,
+                isEn ? titleEn : titleId,
+                isEn ? messageEn : messageId,
+                isEn ? actionEn : actionId,
+                isEn ? disclaimerEn : disclaimerId,
+                detectedAt == null ? null : detectedAt.toString());
     }
 }

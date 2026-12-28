@@ -18,6 +18,7 @@ import com.anugerahahmadfachrurochim.backendfitsense.localization.Messages;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -121,18 +122,19 @@ public class HealthService {
         String source = input.source() == null ? "manual" : input.source();
         boolean compatibility = input.metric() == null;
         String firstId = "";
+        List<HealthAlert> createdAlerts = new ArrayList<>();
         for (HealthMetricRow row : rows) {
             String id = UUID.randomUUID().toString();
             if (firstId.isEmpty()) firstId = id;
             measurementRepository.insert(id, uid, row, source, recordedAt);
             if (row.metric().startsWith("heart_rate")) {
-                heartRateAlerts.maybeCreate(uid, row.value(), recordedAt);
+                createdAlerts.add(heartRateAlerts.maybeCreate(uid, row.value(), recordedAt, locale));
             }
         }
 
         Map<String, Object> response = new LinkedHashMap<>();
         if (compatibility) {
-            response.put("alerts", List.of());
+            response.put("alerts", createdAlerts);
         } else {
             HealthMetricRow first = rows.getFirst();
             response.put("id", firstId);
@@ -141,7 +143,7 @@ public class HealthService {
             response.put("unit", first.unit());
             response.put("source", source);
             response.put("recordedAt", recordedAt.toString());
-            response.put("alerts", List.of());
+            response.put("alerts", createdAlerts);
         }
 
         if (hasKey(idempotencyKey)) {

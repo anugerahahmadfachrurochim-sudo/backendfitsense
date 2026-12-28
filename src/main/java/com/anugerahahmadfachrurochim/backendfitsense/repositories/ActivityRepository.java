@@ -57,14 +57,15 @@ public class ActivityRepository {
             OffsetDateTime startedAt,
             int durationMinutes,
             double calories,
-            Integer averageHeartRate) {
+            Integer averageHeartRate,
+            String source) {
         jdbc.sql("""
                         INSERT INTO activities (
                             id, uid, kind, title, started_at, duration_minutes, calories,
                             average_heart_rate, source
                         ) VALUES (
                             :id, :uid, :kind, :title, :startedAt, :durationMinutes, :calories,
-                            :averageHeartRate, 'manual'
+                            :averageHeartRate, :source
                         )
                         """)
                 .param("id", id)
@@ -75,6 +76,7 @@ public class ActivityRepository {
                 .param("durationMinutes", durationMinutes)
                 .param("calories", calories)
                 .param("averageHeartRate", averageHeartRate)
+                .param("source", source)
                 .update();
     }
 

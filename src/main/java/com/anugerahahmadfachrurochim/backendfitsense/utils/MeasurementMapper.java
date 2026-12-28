@@ -48,6 +48,18 @@ public class MeasurementMapper {
         if (input.sleepMinutes() != null) {
             rows.add(new HealthMetricRow("sleep_minutes", input.sleepMinutes(), "min"));
         }
+        if (input.oxygenSaturation() != null) {
+            rows.add(new HealthMetricRow("oxygen_saturation", input.oxygenSaturation(), "%"));
+        }
+        if (input.steps() != null) {
+            rows.add(new HealthMetricRow("steps", input.steps(), "steps"));
+        }
+        if (input.calories() != null) {
+            rows.add(new HealthMetricRow("calories", input.calories(), "kcal"));
+        }
+        if (input.distanceMeters() != null) {
+            rows.add(new HealthMetricRow("distance_meters", input.distanceMeters(), "m"));
+        }
         return rows;
     }
 
@@ -56,6 +68,10 @@ public class MeasurementMapper {
             case "heart_rate", "resting_heart_rate" -> "bpm";
             case "weight" -> "kg";
             case "sleep_minutes" -> "min";
+            case "oxygen_saturation" -> "%";
+            case "steps" -> "steps";
+            case "calories" -> "kcal";
+            case "distance_meters" -> "m";
             default -> "";
         };
     }

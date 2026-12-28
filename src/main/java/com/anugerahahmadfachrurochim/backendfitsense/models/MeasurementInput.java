@@ -13,5 +13,9 @@ public record MeasurementInput(
         Double heartRate,
         Double restingHeartRate,
         Double weightKg,
-        Double sleepMinutes) {
+        Double sleepMinutes,
+        Double oxygenSaturation,
+        Double steps,
+        Double calories,
+        Double distanceMeters) {
 }

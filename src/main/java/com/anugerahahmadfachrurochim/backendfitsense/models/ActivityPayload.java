@@ -10,5 +10,6 @@ public record ActivityPayload(
         String startedAt,
         int durationMinutes,
         Double calories,
-        Integer averageHeartRate) {
+        Integer averageHeartRate,
+        String source) {
 }

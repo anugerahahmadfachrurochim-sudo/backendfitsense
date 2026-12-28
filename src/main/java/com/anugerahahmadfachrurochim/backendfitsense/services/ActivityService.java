@@ -13,7 +13,9 @@ import com.anugerahahmadfachrurochim.backendfitsense.utils.JsonHash;
 import java.time.OffsetDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -21,6 +23,9 @@ import tools.jackson.databind.ObjectMapper;
 
 @Service
 public class ActivityService {
+
+    private static final Set<String> ALLOWED_SOURCES = Set.of(
+            "manual", "wearable", "health_connect", "apple_health", "strava", "garmin", "sensor");
 
     private final ActivityRepository repository;
     private final ActivityValidator validator;
@@ -77,6 +82,7 @@ public class ActivityService {
         }
 
         String kind = validator.normalizeKind(payload);
+        String source = normalizeSource(payload.source());
         double calories = payload.calories() == null
                 ? payload.durationMinutes() * 5.0
                 : payload.calories();
@@ -92,7 +98,8 @@ public class ActivityService {
                 startedAt,
                 payload.durationMinutes(),
                 calories,
-                payload.averageHeartRate());
+                payload.averageHeartRate(),
+                source);
 
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("id", id);
@@ -102,12 +109,18 @@ public class ActivityService {
         response.put("durationMinutes", payload.durationMinutes());
         response.put("calories", calories);
         response.put("averageHeartRate", payload.averageHeartRate());
-        response.put("source", "manual");
+        response.put("source", source);
 
         if (hasKey(idempotencyKey)) {
             idempotency.store(uid, idempotencyKey, hash, objectMapper.writeValueAsString(response));
         }
         return response;
+    }
+
+    private static String normalizeSource(String source) {
+        if (source == null || source.isBlank()) return "manual";
+        String candidate = source.trim().toLowerCase(Locale.ROOT);
+        return ALLOWED_SOURCES.contains(candidate) ? candidate : "manual";
     }
 
     private OffsetDateTime parse(String value) {

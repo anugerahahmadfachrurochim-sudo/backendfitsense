@@ -4,6 +4,7 @@ import com.anugerahahmadfachrurochim.backendfitsense.http.AuthContextResolver;
 import com.anugerahahmadfachrurochim.backendfitsense.models.MotionPredictionRequest;
 import com.anugerahahmadfachrurochim.backendfitsense.services.MlClient;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.ActivityPredictionRepository;
+import com.anugerahahmadfachrurochim.backendfitsense.utils.LocaleSupport;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -35,6 +36,7 @@ public class MotionPredictionController {
             @RequestBody MotionPredictionRequest request) {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("window_id", request.windowId());
+        payload.put("locale", LocaleSupport.code(httpRequest));
         payload.put("samples", request.toMlSample(request.samples()));
         Map<String, Object> result = new LinkedHashMap<>(mlClient.predictMotion(payload));
         result.putIfAbsent("windowId", request.windowId());

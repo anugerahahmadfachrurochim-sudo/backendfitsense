@@ -32,6 +32,10 @@ public class MeasurementValidator {
                 throw ApiException.validation(
                         "value", messages.get("validation_sleep_max", locale));
             }
+            if ("oxygen_saturation".equals(row.metric()) && (row.value() < 50 || row.value() > 100)) {
+                throw ApiException.validation(
+                        "value", messages.get("validation_spo2_range", locale));
+            }
         }
     }
 }

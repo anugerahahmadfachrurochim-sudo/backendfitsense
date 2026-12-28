@@ -2,10 +2,14 @@ package com.anugerahahmadfachrurochim.backendfitsense.services;
 
 import com.anugerahahmadfachrurochim.backendfitsense.http.ApiException;
 import com.anugerahahmadfachrurochim.backendfitsense.localization.Messages;
+import com.anugerahahmadfachrurochim.backendfitsense.models.BodyMetric;
 import com.anugerahahmadfachrurochim.backendfitsense.models.FieldError;
+import com.anugerahahmadfachrurochim.backendfitsense.models.User;
 import com.anugerahahmadfachrurochim.backendfitsense.models.UserBodyProfile;
+import com.anugerahahmadfachrurochim.backendfitsense.repositories.BodyMetricRepository;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.GoalPlanRepository;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.UserBodyProfileRepository;
+import com.anugerahahmadfachrurochim.backendfitsense.repositories.UserRepository;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -18,6 +22,8 @@ public class GoalPlanService {
 
     private final GoalPlanRepository repository;
     private final UserBodyProfileRepository profileRepository;
+    private final UserRepository userRepository;
+    private final BodyMetricRepository bodyMetricRepository;
     private final GoalPlanValidator validator;
     private final MlClient mlClient;
     private final Messages messages;
@@ -25,11 +31,15 @@ public class GoalPlanService {
     public GoalPlanService(
             GoalPlanRepository repository,
             UserBodyProfileRepository profileRepository,
+            UserRepository userRepository,
+            BodyMetricRepository bodyMetricRepository,
             GoalPlanValidator validator,
             MlClient mlClient,
             Messages messages) {
         this.repository = repository;
         this.profileRepository = profileRepository;
+        this.userRepository = userRepository;
+        this.bodyMetricRepository = bodyMetricRepository;
         this.validator = validator;
         this.mlClient = mlClient;
         this.messages = messages;
@@ -112,31 +122,71 @@ public class GoalPlanService {
         }
     }
 
+    private void addUser(Map<String, Object> observation, User user) {
+        if (user.heightCm() != null) observation.put("height_cm", user.heightCm());
+        if (user.weightKg() != null) observation.put("body_weight_kg", user.weightKg());
+        String sex = normalizeSex(user.gender());
+        if (sex != null) observation.put("sex", sex);
+        if (user.birthDate() != null && !user.birthDate().isBlank()) {
+            observation.put("birth_date", user.birthDate());
+        }
+    }
+
     private void addProfile(Map<String, Object> observation, UserBodyProfile profile) {
         if (profile.heightCm() != null) observation.put("height_cm", profile.heightCm());
         if (profile.weightKg() != null) observation.put("body_weight_kg", profile.weightKg());
         if (profile.waistCm() != null) observation.put("waist_cm", profile.waistCm());
-        if (profile.gender() != null) observation.put("sex", profile.gender());
-        if (profile.birthDate() != null) observation.put("birth_date", profile.birthDate());
+        String sex = normalizeSex(profile.gender());
+        if (sex != null) observation.put("sex", sex);
+        if (profile.birthDate() != null && !profile.birthDate().isBlank()) {
+            observation.put("birth_date", profile.birthDate());
+        }
         if (profile.fitnessLevel() != null) {
             observation.put("fitness_level", profile.fitnessLevel());
         }
         if (profile.exerciseTarget() != null) {
             observation.put("exercise_target", profile.exerciseTarget());
         }
-        Double bmi = computeBmi(profile.heightCm(), profile.weightKg());
-        if (bmi != null) observation.put("bmi", bmi);
-        Integer age = computeAgeYears(profile.birthDate());
-        if (age != null) observation.put("age_years", age);
     }
 
     private Map<String, Object> observation(String uid, String goal) {
         Map<String, Object> observation = new HashMap<>();
         if (goal != null) observation.put("goal", goal);
+        // Onboarding and Edit Profile store height/weight on the user record,
+        // while Body Metrics stores the dedicated body profile. Merge both so a
+        // filled profile is never reported as incomplete.
+        userRepository.findById(uid).ifPresent(user -> addUser(observation, user));
+        List<BodyMetric> metrics = bodyMetricRepository.list(uid);
+        for (BodyMetric metric : metrics) {
+            if (metric.weightKg() != null && metric.weightKg() > 0) {
+                observation.put("body_weight_kg", metric.weightKg());
+                break;
+            }
+        }
         profileRepository.find(uid).ifPresent(profile -> addProfile(observation, profile));
+        Double heightCm = asDouble(observation.get("height_cm"));
+        Double weightKg = asDouble(observation.get("body_weight_kg"));
+        Double bmi = computeBmi(heightCm, weightKg);
+        if (bmi != null) observation.put("bmi", bmi);
+        Object birthDate = observation.remove("birth_date");
+        Integer age = computeAgeYears(birthDate instanceof String value ? value : null);
+        if (age != null) observation.put("age_years", age);
         // Context for ML/service: this request is for personalized program selection.
         observation.put("source", "mobile_goal_plan");
         return observation;
+    }
+
+    private static String normalizeSex(String gender) {
+        if (gender == null) return null;
+        String value = gender.trim().toLowerCase();
+        return switch (value) {
+            case "male", "female", "other" -> value;
+            default -> null;
+        };
+    }
+
+    private static Double asDouble(Object value) {
+        return value instanceof Number number ? number.doubleValue() : null;
     }
 
     private static Double computeBmi(Double heightCm, Double weightKg) {

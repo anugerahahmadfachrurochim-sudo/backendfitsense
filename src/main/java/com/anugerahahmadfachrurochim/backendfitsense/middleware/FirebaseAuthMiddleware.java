@@ -1,6 +1,8 @@
 package com.anugerahahmadfachrurochim.backendfitsense.middleware;
 
+import com.anugerahahmadfachrurochim.backendfitsense.models.WearLinkModels.TokenIdentity;
 import com.anugerahahmadfachrurochim.backendfitsense.properties.FirebaseProperties;
+import com.anugerahahmadfachrurochim.backendfitsense.services.WearLinkService;
 
 import com.anugerahahmadfachrurochim.backendfitsense.models.ApiErrorResponse;
 import com.anugerahahmadfachrurochim.backendfitsense.models.AuthContext;
@@ -38,16 +40,19 @@ public class FirebaseAuthMiddleware extends OncePerRequestFilter {
 
     private final FirebaseProperties properties;
     private final JwtDecoder jwtDecoder;
+    private final WearLinkService wearLinkService;
     private final Messages messages;
     private final ObjectMapper objectMapper;
 
     public FirebaseAuthMiddleware(
             FirebaseProperties properties,
             JwtDecoder jwtDecoder,
+            WearLinkService wearLinkService,
             Messages messages,
             ObjectMapper objectMapper) {
         this.properties = properties;
         this.jwtDecoder = jwtDecoder;
+        this.wearLinkService = wearLinkService;
         this.messages = messages;
         this.objectMapper = objectMapper;
     }
@@ -80,11 +85,25 @@ public class FirebaseAuthMiddleware extends OncePerRequestFilter {
 
     private boolean isPublic(HttpServletRequest request) {
         String path = request.getRequestURI();
+        if ("POST".equalsIgnoreCase(request.getMethod())
+                && "/api/wear/link/exchange".equals(path)) {
+            return true;
+        }
         return PUBLIC_PATHS.contains(path)
                 || PUBLIC_PREFIXES.stream().anyMatch(path::startsWith);
     }
 
     private AuthContext authenticate(HttpServletRequest request) {
+        String header = request.getHeader("Authorization");
+        if (header != null && header.startsWith("Bearer ")) {
+            String token = header.substring("Bearer ".length()).trim();
+            if (WearLinkService.isWearToken(token)) {
+                TokenIdentity identity = wearLinkService.authenticateDeviceToken(token)
+                        .orElseThrow(() -> new AuthFailure(messages.get("auth_invalid_token", request)));
+                return new AuthContext(identity.uid(), identity.email(), true);
+            }
+        }
+
         if (properties.authSkipVerification()) {
             String uid = request.getHeader("x-dev-uid");
             if (uid == null || uid.isBlank()) {
@@ -93,7 +112,6 @@ public class FirebaseAuthMiddleware extends OncePerRequestFilter {
             return new AuthContext(uid, uid + "@example.com", true);
         }
 
-        String header = request.getHeader("Authorization");
         if (header == null || !header.startsWith("Bearer ")) {
             throw new AuthFailure(messages.get("auth_missing_token", request));
         }

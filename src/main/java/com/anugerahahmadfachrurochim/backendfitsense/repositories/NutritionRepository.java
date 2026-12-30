@@ -80,13 +80,16 @@ public class NutritionRepository {
     public Optional<NutritionEntry> insert(
             String uid, String id, NutritionInput input, OffsetDateTime consumedAt) {
         String mealType = input.mealType() == null ? "snack" : input.mealType();
+        String source = input.source() == null || input.source().isBlank()
+                ? "manual"
+                : input.source().trim().toLowerCase();
         return jdbc.sql("""
                         INSERT INTO nutrition_entries (
                             id, uid, meal_type, name, calories, protein_g, carbs_g, fat_g,
-                            serving_size, consumed_at
+                            serving_size, consumed_at, source
                         ) VALUES (
                             :id, :uid, :mealType, :name, :calories, :proteinG, :carbsG, :fatG,
-                            :servingSize, :consumedAt
+                            :servingSize, :consumedAt, :source
                         )
                         RETURNING %s
                         """.formatted(COLUMNS))
@@ -100,6 +103,7 @@ public class NutritionRepository {
                 .param("fatG", input.fatG() == null ? 0.0 : input.fatG())
                 .param("servingSize", input.servingSize())
                 .param("consumedAt", consumedAt)
+                .param("source", source)
                 .query(this::map)
                 .optional();
     }

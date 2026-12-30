@@ -27,7 +27,8 @@ public class DatabaseSeeder implements ApplicationRunner {
             "localized_content.sql",
             "app_text.sql",
             "notifications_text.sql",
-            "wear_text.sql");
+            "wear_text.sql",
+            "food_catalog.sql");
 
     private final DataSource dataSource;
     private final boolean enabled;

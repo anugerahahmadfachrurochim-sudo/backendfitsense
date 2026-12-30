@@ -136,6 +136,61 @@ public class ActivityService {
         return key != null && !key.isBlank();
     }
 
+    public String exportGpx(String uid, String id, String locale) {
+        Activity activity = repository
+                .findById(uid, id)
+                .orElseThrow(() -> ApiException.notFound(messages.get("not_found_activity", locale)));
+        String desc = messages.get(
+                "gpx_description",
+                locale,
+                activity.durationMinutes(),
+                Math.round(activity.calories()),
+                activity.source());
+        return buildGpx(activity, desc);
+    }
+
+    public static String buildGpx(Activity activity) {
+        return buildGpx(
+                activity,
+                "Duration: %d min | Calories: %.0f kcal | Source: %s"
+                        .formatted(activity.durationMinutes(), activity.calories(), activity.source()));
+    }
+
+    public static String buildGpx(Activity activity, String description) {
+        String name = escapeXml(activity.title() == null || activity.title().isBlank()
+                ? activity.kind()
+                : activity.title());
+        String type = escapeXml(activity.kind() == null ? "other" : activity.kind());
+        String time = escapeXml(activity.startedAt() == null
+                ? OffsetDateTime.now().toString()
+                : activity.startedAt());
+        String desc = escapeXml(description == null ? "" : description);
+        return """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <gpx version="1.1" creator="FitSense" xmlns="http://www.topografix.com/GPX/1/1">
+                  <metadata>
+                    <name>%s</name>
+                    <desc>%s</desc>
+                    <time>%s</time>
+                  </metadata>
+                  <trk>
+                    <name>%s</name>
+                    <type>%s</type>
+                    <trkseg/>
+                  </trk>
+                </gpx>
+                """.formatted(name, desc, time, name, type);
+    }
+
+    private static String escapeXml(String value) {
+        return value
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;")
+                .replace("'", "&apos;");
+    }
+
     public void delete(String uid, String id) {
         repository.delete(uid, id);
     }

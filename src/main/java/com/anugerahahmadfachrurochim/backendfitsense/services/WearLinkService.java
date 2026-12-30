@@ -1,6 +1,7 @@
 package com.anugerahahmadfachrurochim.backendfitsense.services;
 
 import com.anugerahahmadfachrurochim.backendfitsense.http.ApiException;
+import com.anugerahahmadfachrurochim.backendfitsense.localization.Messages;
 import com.anugerahahmadfachrurochim.backendfitsense.models.AuthContext;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WearLinkModels.ExchangeResponse;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WearLinkModels.LinkedDevice;
@@ -36,11 +37,13 @@ public class WearLinkService {
     private static final int MAX_FAILED_ATTEMPTS = 10;
 
     private final WearLinkRepository repository;
+    private final Messages messages;
     private final SecureRandom random = new SecureRandom();
     private final Map<String, Deque<Instant>> failedAttemptsByIp = new ConcurrentHashMap<>();
 
-    public WearLinkService(WearLinkRepository repository) {
+    public WearLinkService(WearLinkRepository repository, Messages messages) {
         this.repository = repository;
+        this.messages = messages;
     }
 
     public static boolean isWearToken(String token) {
@@ -64,14 +67,14 @@ public class WearLinkService {
 
     @Transactional
     public ExchangeResponse exchangePairingCode(
-            String rawCode, String deviceName, String clientIp) {
+            String rawCode, String deviceName, String clientIp, String locale) {
         String ipKey = clientIp == null || clientIp.isBlank() ? "unknown" : clientIp;
-        checkRateLimit(ipKey);
+        checkRateLimit(ipKey, locale);
 
         String normalized = rawCode == null ? "" : rawCode.replaceAll("\\s+", "");
         if (!normalized.matches("\\d{6}")) {
             recordFailure(ipKey);
-            throw ApiException.validation("code", "Enter a valid 6-digit pairing code.");
+            throw ApiException.validation("code", messages.get("validation_pairing_code_format", locale));
         }
 
         Optional<PairingCodeRecord> consumed = repository.consumeCode(sha256Hex(normalized));
@@ -80,7 +83,7 @@ public class WearLinkService {
             throw new ApiException(
                     HttpStatus.BAD_REQUEST,
                     "INVALID_PAIRING_CODE",
-                    "Pairing code is invalid or expired.");
+                    messages.get("invalid_pairing_code", locale));
         }
 
         PairingCodeRecord owner = consumed.get();
@@ -113,19 +116,19 @@ public class WearLinkService {
         return repository.listActiveDevices(uid);
     }
 
-    public LinkedDevice revokeDevice(String uid, String id) {
+    public LinkedDevice revokeDevice(String uid, String id, String locale) {
         return repository.revokeDevice(uid, id)
-                .orElseThrow(() -> ApiException.notFound("Linked Wear OS device not found."));
+                .orElseThrow(() -> ApiException.notFound(messages.get("not_found_wear_device", locale)));
     }
 
-    public void revokeByToken(String rawToken) {
+    public void revokeByToken(String rawToken, String locale) {
         if (!isWearToken(rawToken)) {
-            throw ApiException.badRequest("Only a linked Wear OS token can unlink itself.");
+            throw ApiException.badRequest(messages.get("wear_unlink_token_only", locale));
         }
         repository.revokeByTokenHash(sha256Hex(rawToken));
     }
 
-    private void checkRateLimit(String ipKey) {
+    private void checkRateLimit(String ipKey, String locale) {
         Deque<Instant> attempts = failedAttemptsByIp.get(ipKey);
         if (attempts == null) return;
         Instant cutoff = Instant.now().minus(RATE_WINDOW);
@@ -137,7 +140,7 @@ public class WearLinkService {
                 throw new ApiException(
                         HttpStatus.TOO_MANY_REQUESTS,
                         "TOO_MANY_ATTEMPTS",
-                        "Too many failed pairing attempts. Try again later.");
+                        messages.get("too_many_pairing_attempts", locale));
             }
         }
     }

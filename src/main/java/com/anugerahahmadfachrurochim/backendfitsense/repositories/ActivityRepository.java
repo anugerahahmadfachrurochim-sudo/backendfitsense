@@ -4,6 +4,7 @@ import com.anugerahahmadfachrurochim.backendfitsense.models.Activity;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -78,6 +79,34 @@ public class ActivityRepository {
                 .param("averageHeartRate", averageHeartRate)
                 .param("source", source)
                 .update();
+    }
+
+    public Optional<Activity> findById(String uid, String id) {
+        return jdbc.sql("""
+                        SELECT id, uid, kind, title, started_at, duration_minutes, calories,
+                               average_heart_rate, source, created_at
+                        FROM activities
+                        WHERE id::text = :id AND uid = :uid
+                        LIMIT 1
+                        """)
+                .param("id", id)
+                .param("uid", uid)
+                .query((rs, rowNum) -> {
+                    OffsetDateTime startedAt =
+                            rs.getObject("started_at", OffsetDateTime.class);
+                    return new Activity(
+                            rs.getString("id"),
+                            rs.getString("kind"),
+                            rs.getString("title"),
+                            startedAt == null ? null : startedAt.toString(),
+                            rs.getInt("duration_minutes"),
+                            rs.getDouble("calories"),
+                            rs.getObject("average_heart_rate") == null
+                                    ? null
+                                    : rs.getInt("average_heart_rate"),
+                            rs.getString("source"));
+                })
+                .optional();
     }
 
     public int delete(String uid, String id) {

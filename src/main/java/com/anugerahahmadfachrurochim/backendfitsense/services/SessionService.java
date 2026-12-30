@@ -22,9 +22,15 @@ public class SessionService {
     }
 
     public UserSession touch(
-            String uid, String deviceId, String deviceName, String platform, String ipAddress) {
+            String uid,
+            String deviceId,
+            String deviceName,
+            String platform,
+            String ipAddress,
+            String locale) {
         if (deviceId == null || deviceId.isBlank()) {
-            throw ApiException.validation("deviceId", "deviceId is required");
+            throw ApiException.validation(
+                    "deviceId", messages.get("validation_device_id_required", locale));
         }
         String id = uid + ":" + deviceId.trim();
         return repository

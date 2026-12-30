@@ -11,5 +11,6 @@ public record NutritionInput(
         Double carbsG,
         Double fatG,
         String servingSize,
-        String consumedAt) {
+        String consumedAt,
+        String source) {
 }

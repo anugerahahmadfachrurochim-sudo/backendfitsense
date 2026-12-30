@@ -210,7 +210,7 @@ public class WorkoutService {
                 .map(title -> localized(title.title(), title.titleEn(), locale))
                 .filter(title -> !title.isEmpty())
                 .orElse(input.planId().trim());
-        String activityTitle = ("en".equals(locale) ? "Workout " : "Latihan ") + planTitle;
+        String activityTitle = messages.get("workout_activity_title", locale, planTitle);
         repository.insertActivity(
                 UUID.randomUUID().toString(),
                 uid,

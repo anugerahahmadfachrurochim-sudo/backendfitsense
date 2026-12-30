@@ -1,135 +1,117 @@
 package com.anugerahahmadfachrurochim.backendfitsense.services;
 
+import com.anugerahahmadfachrurochim.backendfitsense.localization.Messages;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutExercise;
 import com.anugerahahmadfachrurochim.backendfitsense.models.WorkoutPlan;
-
 import java.util.List;
-
 import org.springframework.stereotype.Component;
 
 /**
- * Demo plans used only when the database has no workout catalog yet.
+ * Fallback plans used only when the database has no workout catalog yet.
+ * All user-facing copy comes from {@link Messages}.
  */
 @Component
 public class WorkoutDefaults {
 
+    private final Messages messages;
+
+    public WorkoutDefaults(Messages messages) {
+        this.messages = messages;
+    }
+
     public List<WorkoutPlan> plans(String locale) {
-        boolean english = "en".equals(locale);
         WorkoutPlan beginner = new WorkoutPlan(
                 "plan-beginner-full-body",
-                english ? "Full Body Beginner" : "Latihan Seluruh Tubuh Pemula",
-                english
-                        ? "Full-body training for beginners."
-                        : "Latihan seluruh tubuh untuk pemula.",
+                messages.get("workout_default_beginner_title", locale),
+                messages.get("workout_default_beginner_desc", locale),
                 25,
                 "beginner",
                 true,
                 "home",
-                english ? "Beginner full body" : "Seluruh tubuh pemula",
+                messages.get("workout_default_beginner_focus", locale),
                 0,
                 List.of(
                         new WorkoutExercise(
                                 "ex-squat",
-                                english ? "Bodyweight Squat" : "Squat Berat Badan",
-                                english
-                                        ? "3 sets of squats with an upright posture."
-                                        : "3 set squat dengan postur tegak.",
+                                messages.get("workout_default_squat_name", locale),
+                                messages.get("workout_default_squat_desc", locale),
                                 3,
                                 12,
                                 null,
                                 60,
                                 "strength",
-                                english ? "Quads, glutes" : "Paha depan, bokong",
-                                english ? "Bodyweight" : "Berat badan",
+                                messages.get("workout_default_squat_muscles", locale),
+                                messages.get("workout_default_squat_equipment", locale),
                                 "beginner",
-                                english
-                                        ? "Keep the knees over the toes."
-                                        : "Lutut mengikuti arah ujung kaki.",
+                                messages.get("workout_default_squat_tips", locale),
                                 5.0, List.of(), 0, 0),
                         new WorkoutExercise(
                                 "ex-pushup",
                                 "Push Up",
-                                english
-                                        ? "3 sets of push-ups; knees may touch the floor."
-                                        : "3 set push up, lutut boleh menyentuh lantai.",
+                                messages.get("workout_default_pushup_desc", locale),
                                 3,
                                 10,
                                 null,
                                 60,
                                 "strength",
-                                english ? "Chest, triceps" : "Dada, trisep",
-                                english ? "Bodyweight" : "Berat badan",
+                                messages.get("workout_default_pushup_muscles", locale),
+                                messages.get("workout_default_squat_equipment", locale),
                                 "beginner",
-                                english
-                                        ? "Keep the body in one straight line."
-                                        : "Jaga tubuh dalam satu garis lurus.",
+                                messages.get("workout_default_pushup_tips", locale),
                                 8.0, List.of(), 0, 0),
                         new WorkoutExercise(
                                 "ex-plank",
                                 "Plank",
-                                english ? "Hold the plank position." : "Tahan posisi plank.",
+                                messages.get("workout_default_plank_desc", locale),
                                 3,
                                 1,
                                 30,
                                 45,
                                 "core",
-                                english ? "Core" : "Inti tubuh",
-                                english ? "Bodyweight" : "Berat badan",
+                                messages.get("workout_default_plank_muscles", locale),
+                                messages.get("workout_default_squat_equipment", locale),
                                 "beginner",
-                                english
-                                        ? "Brace the abs and do not let the hips sag."
-                                        : "Kencangkan perut dan jangan menurunkan pinggul.",
+                                messages.get("workout_default_plank_tips", locale),
                                 3.8, List.of(), 0, 0)));
         WorkoutPlan cardio = new WorkoutPlan(
                 "plan-cardio-light",
-                english ? "Light Cardio" : "Kardio Ringan",
-                english
-                        ? "Light cardio for everyday fitness."
-                        : "Kardio ringan untuk kebugaran harian.",
+                messages.get("workout_default_cardio_title", locale),
+                messages.get("workout_default_cardio_desc", locale),
                 20,
                 "beginner",
                 false,
                 "cardio",
-                english ? "Light cardiovascular" : "Kardiovaskular ringan",
+                messages.get("workout_default_cardio_focus", locale),
                 0,
                 List.of(
                         new WorkoutExercise(
                                 "ex-jog",
-                                english ? "Jogging in Place" : "Jogging di Tempat",
-                                english
-                                        ? "Light jogging at a steady rhythm."
-                                        : "Jogging ringan dengan ritme stabil.",
+                                messages.get("workout_default_jog_name", locale),
+                                messages.get("workout_default_jog_desc", locale),
                                 1,
                                 1,
                                 600,
                                 60,
                                 "cardio",
-                                english ? "Cardiovascular" : "Kardiovaskular",
-                                english ? "Bodyweight" : "Berat badan",
+                                messages.get("workout_default_jog_muscles", locale),
+                                messages.get("workout_default_squat_equipment", locale),
                                 "beginner",
-                                english
-                                        ? "Let the arms swing naturally."
-                                        : "Lengan ikut bergerak santai.",
+                                messages.get("workout_default_jog_tips", locale),
                                 6.0, List.of(), 0, 0),
                         new WorkoutExercise(
                                 "ex-jack",
                                 "Jumping Jack",
-                                english
-                                        ? "Do jumping jacks at a comfortable rhythm."
-                                        : "Lakukan jumping jack dengan ritme nyaman.",
+                                messages.get("workout_default_jack_desc", locale),
                                 3,
                                 20,
                                 null,
                                 45,
                                 "cardio",
-                                english ? "Cardiovascular" : "Kardiovaskular",
-                                english ? "Bodyweight" : "Berat badan",
+                                messages.get("workout_default_jog_muscles", locale),
+                                messages.get("workout_default_squat_equipment", locale),
                                 "beginner",
-                                english
-                                        ? "Land lightly on the balls of your feet."
-                                        : "Mendarat ringan di ujung kaki.",
+                                messages.get("workout_default_jack_tips", locale),
                                 8.0, List.of(), 0, 0)));
         return List.of(beginner, cardio);
     }
 }
-

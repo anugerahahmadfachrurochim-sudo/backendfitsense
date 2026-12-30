@@ -109,4 +109,48 @@ public class MlClient {
                     "The ML goal-plan service is unavailable.", exception);
         }
     }
+
+    public Map<String, Object> analyzeSleep(Map<String, Object> payload) {
+        return postJson("/sleep/analyze", payload, "The ML sleep analysis service is unavailable.");
+    }
+
+    public Map<String, Object> analyzeMindfulness(Map<String, Object> payload) {
+        return postJson(
+                "/mindfulness/analyze",
+                payload,
+                "The ML mindfulness analysis service is unavailable.");
+    }
+
+    public Map<String, Object> analyzeHydrationNutrition(Map<String, Object> payload) {
+        return postJson(
+                "/nutrition/analyze",
+                payload,
+                "The ML hydration & nutrition service is unavailable.");
+    }
+
+    public Map<String, Object> analyzeActivity(Map<String, Object> payload) {
+        return postJson(
+                "/activity/analyze",
+                payload,
+                "The ML activity performance service is unavailable.");
+    }
+
+    private Map<String, Object> postJson(String path, Map<String, Object> body, String errorMessage) {
+        try {
+            RestClient.RequestBodySpec request = restClient
+                    .post()
+                    .uri(path)
+                    .contentType(MediaType.APPLICATION_JSON);
+            if (apiKey != null && !apiKey.isBlank()) {
+                request.header("x-api-key", apiKey);
+            }
+            Map<String, Object> response = request.body(body).retrieve().body(MAP_TYPE);
+            if (response == null) {
+                throw new MlUnavailableException(errorMessage, null);
+            }
+            return response;
+        } catch (RestClientException exception) {
+            throw new MlUnavailableException(errorMessage, exception);
+        }
+    }
 }

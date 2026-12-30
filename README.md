@@ -17,6 +17,47 @@ di `http://127.0.0.1:8082` (lihat `src/main/resources/application-local.properti
 | Backend Spring Boot | 8081 |
 | ML service | 8082 |
 
+## Full-stack local development
+
+The mobile app and Wear OS watch use this Spring Boot API. It stores account,
+health, activity, sleep, mindfulness, nutrition, and wearable records in
+PostgreSQL, then calls the Python ML API for AI/ML predictions. The Flutter
+client sends the active ID/EN locale with every request and queues writes when
+the device is offline.
+
+Start the local database from the repository root:
+
+```powershell
+docker compose -f backendfitsense/compose.yaml up -d postgres
+```
+
+In a second terminal, start the ML API:
+
+```powershell
+cd ml
+python -m pip install -r requirements.txt
+python -m src.api.main
+```
+
+In a third terminal, start this backend:
+
+```powershell
+$env:DATABASE_USER = "postgres"
+$env:DATABASE_PASSWORD = "fitsense_local"
+$env:AUTH_SKIP_VERIFICATION = "true"  # local development only
+$env:ML_BASE_URL = "http://127.0.0.1:8082"
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
+```
+
+The Flutter app connects to `http://10.0.2.2:8081` on an Android emulator.
+For a physical phone or watch, configure the computer's LAN address on the
+device, for example `http://192.168.1.20:8081`; allow inbound port 8081 on the
+computer. Use HTTPS and Firebase token verification outside local development.
+
+The Compose file starts only PostgreSQL and persists its data in the
+`fitsense-postgres` volume. Remove that volume only when you intentionally want
+to reset the local database.
+
 Alur refresh: **backendfitsense → ml → mobile → backendfitsense → ml → mobile**.
 Backend memanggil ML untuk intelligence, mobile memuat ulang data dari backend,
 lalu siklus berulang saat pengguna me-refresh layar.

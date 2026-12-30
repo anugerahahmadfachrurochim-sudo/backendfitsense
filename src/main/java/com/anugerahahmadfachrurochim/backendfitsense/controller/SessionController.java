@@ -38,7 +38,8 @@ public class SessionController {
                 text(body.get("deviceId")),
                 text(body.get("deviceName")),
                 text(body.get("platform")),
-                request.getRemoteAddr());
+                request.getRemoteAddr(),
+                LocaleSupport.code(request));
     }
 
     @GetMapping

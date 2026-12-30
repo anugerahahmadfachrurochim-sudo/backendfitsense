@@ -7,6 +7,7 @@ import com.anugerahahmadfachrurochim.backendfitsense.models.WearLinkModels.Linke
 import com.anugerahahmadfachrurochim.backendfitsense.models.WearLinkModels.PairingCodeResponse;
 import com.anugerahahmadfachrurochim.backendfitsense.services.WearLinkService;
 import com.anugerahahmadfachrurochim.backendfitsense.utils.ClientIp;
+import com.anugerahahmadfachrurochim.backendfitsense.utils.LocaleSupport;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -51,7 +52,8 @@ public class WearLinkController {
         return service.exchangePairingCode(
                 text(body.get("code")),
                 text(body.get("deviceName")),
-                ClientIp.resolve(request));
+                ClientIp.resolve(request),
+                LocaleSupport.code(request));
     }
 
     @GetMapping("/devices")
@@ -68,13 +70,13 @@ public class WearLinkController {
         String token = header != null && header.startsWith("Bearer ")
                 ? header.substring("Bearer ".length()).trim()
                 : "";
-        service.revokeByToken(token);
+        service.revokeByToken(token, LocaleSupport.code(request));
         return Map.of("unlinked", true);
     }
 
     @DeleteMapping("/devices/{id}")
     public LinkedDevice revokeDevice(HttpServletRequest request, @PathVariable String id) {
-        return service.revokeDevice(auth.resolve(request).uid(), id);
+        return service.revokeDevice(auth.resolve(request).uid(), id, LocaleSupport.code(request));
     }
 
     private static String text(Object value) {

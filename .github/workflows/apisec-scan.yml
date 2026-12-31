@@ -1,0 +1,33 @@
+name: APIsec Scan
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  apisec:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check APIsec credentials
+        id: config
+        env:
+          APISEC_USERNAME: ${{ secrets.APISEC_USERNAME }}
+          APISEC_PASSWORD: ${{ secrets.APISEC_PASSWORD }}
+          APISEC_PROJECT: ${{ vars.APISEC_PROJECT }}
+        run: |
+          if [ -n "$APISEC_USERNAME" ] && [ -n "$APISEC_PASSWORD" ] && [ -n "$APISEC_PROJECT" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "ready=false" >> "$GITHUB_OUTPUT"; echo 'Configure APISEC_USERNAME, APISEC_PASSWORD, and APISEC_PROJECT to enable this workflow.'; fi
+      - uses: actions/checkout@v7
+        if: steps.config.outputs.ready == 'true'
+      - name: Run APIsec scan
+        if: steps.config.outputs.ready == 'true'
+        uses: apisec-inc/apisec-run-scan@v1.0.6
+        with:
+          apisec-username: ${{ secrets.APISEC_USERNAME }}
+          apisec-password: ${{ secrets.APISEC_PASSWORD }}
+          apisec-project: ${{ vars.APISEC_PROJECT }}
+          sarif-result-file: apisec-results.sarif
+      - name: Upload APIsec findings to GitHub code scanning
+        if: always() && hashFiles('apisec-results.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: apisec-results.sarif

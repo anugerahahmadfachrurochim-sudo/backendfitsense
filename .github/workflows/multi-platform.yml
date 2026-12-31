@@ -1,0 +1,28 @@
+name: Backend multi-platform tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master, '1.0.0']
+  pull_request:
+    branches: [main, master, '1.0.0']
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        java-version: ['27']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java-version }}
+          cache: maven
+      - name: Run Maven tests
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then ./mvnw.cmd -B test; else chmod +x ./mvnw && ./mvnw -B test; fi

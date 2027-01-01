@@ -8,6 +8,8 @@ import com.anugerahahmadfachrurochim.backendfitsense.models.User;
 import com.anugerahahmadfachrurochim.backendfitsense.repositories.UserRepository;
 import java.util.LinkedHashMap;
 import java.util.Map;
+
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 /**
@@ -34,7 +36,7 @@ public class AuthEventService {
 
     public Map<String, Object> handle(
             AuthContext context,
-            AuthEventInput input,
+            @NonNull     AuthEventInput input,
             String ipAddress,
             String locale) {
         String event = input == null || input.event() == null
@@ -46,7 +48,7 @@ public class AuthEventService {
         }
         String uid = context == null ? null : context.uid();
         User profile = uid == null || uid.isBlank()
-                ? null
+                ? null  
                 : users.findById(uid).orElse(null);
         String email = resolvedEmail(context, profile, input);
         String displayName = input.displayName();
@@ -74,7 +76,7 @@ public class AuthEventService {
 
     private static String resolvedEmail(
             AuthContext context, User profile, AuthEventInput input) {
-        String verified = Boolean.TRUE.equals(context == null ? null : context.emailVerified())
+        String verified = context != null && Boolean.TRUE.equals(context.emailVerified())
                 ? context.email()
                 : null;
         return firstNonBlank(

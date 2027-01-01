@@ -62,7 +62,6 @@ public class GoalPlanService {
         return plan;
     }
 
-    @SuppressWarnings("unchecked")
     public Map<String, Object> getProgress(String uid, String goal, String locale) {
         Map<String, Object> plan = get(uid, goal, locale);
         Object progress = plan.get("progress");

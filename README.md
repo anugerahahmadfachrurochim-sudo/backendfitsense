@@ -34,7 +34,7 @@ docker compose -f backendfitsense/compose.yaml up -d postgres
 In a second terminal, start the ML API:
 
 ```powershell
-cd ml
+cd machine-learning-fitsense
 python -m pip install -r requirements.txt
 python -m src.api.main
 ```

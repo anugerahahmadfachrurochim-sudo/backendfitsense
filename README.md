@@ -122,3 +122,19 @@ Urutannya diatur `FactoryRunner` (`01_UserFactory` → `10_InsightFactory`).
 - `GET /api/notifications`, `GET/PUT/DELETE /api/notifications/{id}`
 
 Frontend Web/Inertia lama tidak diporting; API ini dipakai aplikasi mobile.
+
+## Documentation map
+
+- [Documentation index](docs/README.md)
+- [Architecture and request lifecycle](docs/architecture.md)
+- [Use case, class, activity and sequence diagrams](docs/diagrams.md)
+- [Database tables and migration workflow](docs/database.md)
+- [API domains and contract rules](docs/api.md)
+- [Development, profiles, testing and troubleshooting](docs/development.md)
+- [Jekyll documentation site](docs-site/index.md)
+
+## Operational boundaries
+
+The backend owns authorization, user-scoped persistence and orchestration. Phone/watch clients do not access PostgreSQL directly. ML is a downstream service; failed or rejected inference must remain explicit. Local auth skipping and factory demo records are for development only. Keep database credentials, Firebase service credentials, ML keys and Discord webhook URLs outside Git.
+
+All user-facing server text should have Indonesian and English variants, while API codes and IDs remain stable across locales. Health and AI-derived results are educational and must not be presented as diagnosis or medical advice.

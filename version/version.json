@@ -1,0 +1,12 @@
+{
+  "name": "FitSense Backend API",
+  "package": "backendfitsense",
+  "versionScheme": "Semantic Versioning 2.0.0 (MAJOR.MINOR.PATCH)",
+  "major": 1,
+  "minor": 0,
+  "patch": 0,
+  "version": "1.0.0",
+  "branch": "1.0.0",
+  "gitTag": "v1.0.0",
+  "updatedAt": "2027-01-02"
+}

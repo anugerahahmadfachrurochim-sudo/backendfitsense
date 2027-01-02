@@ -2,9 +2,9 @@ name: Java with Maven
 on:
   workflow_dispatch:
   push:
-    paths: ['src/**', 'pom.xml', 'mvnw', '.github/workflows/java-maven.yml']
+    paths: ['src/**', 'pom.xml', 'mvnw', '.github/workflows/java-maven.yaml']
   pull_request:
-    paths: ['src/**', 'pom.xml', 'mvnw', '.github/workflows/java-maven.yml']
+    paths: ['src/**', 'pom.xml', 'mvnw', '.github/workflows/java-maven.yaml']
 permissions:
   contents: read
 jobs:

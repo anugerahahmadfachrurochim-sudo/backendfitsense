@@ -27,4 +27,4 @@ MAJOR.MINOR.PATCH
 ## Yang wajib dilakukan saat MINOR naik
 
 - [ ] Reset PATCH ke `0`: `X.Y.0`.
-- [ ] Jalankan `pwsh version/bump.ps1 -Part minor -Message "..."` agar branch rilis `X.Y.0` dan tag `vX.Y.0` dibuat dan diverifikasi.
+- [ ] Jalankan `version/bump.exe -Part minor -Message "..."` agar branch rilis `X.Y.0` dan tag `vX.Y.0` dibuat dan diverifikasi.

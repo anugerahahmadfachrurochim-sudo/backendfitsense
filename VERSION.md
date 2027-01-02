@@ -131,5 +131,5 @@ Jika ragu antara dua pilihan, pilih yang lebih tinggi dampaknya bagi konsumen AP
 ## Checklist sebelum rilis
 
 - [ ] Tentukan jenis perubahan (MAJOR / MINOR / PATCH).
-- [ ] Jalankan `pwsh version/bump.ps1 -Part <major|minor|patch> -Message "..."` (otomatis memperbarui `version/version.json`, `pom.xml`, `VERSION.md`, `version/*.md`, menjalankan test, membuat branch rilis `X.Y.Z`, commit, annotated tag `vX.Y.Z`, verifikasi `version/verify.ps1`, dan push branch + tag).
-- [ ] Untuk verifikasi manual kapan saja, jalankan `pwsh version/verify.ps1 -Tag vX.Y.Z -CheckGit`.
+- [ ] Jalankan `version/bump.exe -Part <major|minor|patch> -Message "..."` (otomatis memperbarui `version/version.json`, `pom.xml`, `VERSION.md`, `version/*.md`, menjalankan test, membuat branch rilis `X.Y.Z`, commit, annotated tag `vX.Y.Z`, verifikasi `version/verify.exe`, dan push branch + tag).
+- [ ] Untuk verifikasi manual kapan saja, jalankan `version/verify.exe -Tag vX.Y.Z -CheckGit`.

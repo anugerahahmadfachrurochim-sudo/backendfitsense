@@ -20,7 +20,7 @@ jobs:
         if: steps.config.outputs.ready == 'true'
       - name: Run APIsec scan
         if: steps.config.outputs.ready == 'true'
-        uses: apisec-inc/apisec-run-scan@v1.0.6
+        uses: apisec-inc/apisec-run-scan@v1.0.7
         with:
           apisec-username: ${{ secrets.APISEC_USERNAME }}
           apisec-password: ${{ secrets.APISEC_PASSWORD }}
